@@ -25,13 +25,15 @@ SUBWORKFLOW TO INITIALISE PIPELINE
 
 workflow PIPELINE_INITIALISATION {
     take:
-    help                              // boolean: Display help message and exit
-    help_full                         // boolean: Show the full help message
-    monochrome_logs                   // boolean: Do not use coloured log outputs
-    nextflow_cli_args                 // array: List of positional nextflow CLI args
-    outdir                            // string: The output directory where the results will be saved
-    show_hidden                       // boolean: Show hidden parameters in the help message
-    validate_params                   // boolean: Boolean whether to validate parameters against the schema at runtime
+    help // boolean: Display help message and exit
+    help_full // boolean: Show the full help message
+    monochrome_logs // boolean: Do not use coloured log outputs
+    nextflow_cli_args // array: List of positional nextflow CLI args
+    outdir // string: The output directory where the results will be saved
+    show_hidden // boolean: Show hidden parameters in the help message
+    validate_params // boolean: Boolean whether to validate parameters against the schema at runtime
+    val_annotsv_annotations
+    val_annotsv_info_fields
     val_cnv_excluded_regions
     val_cnv_expected_xx_cn
     val_cnv_expected_xy_cn
@@ -95,7 +97,7 @@ workflow PIPELINE_INITIALISATION {
     val_variant_consequences_svs
     val_vep_cache
     val_vep_plugin_files
-    version                           // boolean: Display version and exit
+    version // boolean: Display version and exit
 
     main:
     //
@@ -284,6 +286,7 @@ workflow PIPELINE_INITIALISATION {
     //
     // Custom validation for pipeline parameters
     //
+    validateAnnotSVInfoFields(val_annotsv_info_fields, val_annotsv_annotations)
     validateInputParameters(parameterStatus, workflowSkips, workflowDependencies, fileDependencies)
     validatePacBioLicense(val_phaser, val_str_caller, val_sv_callers, val_sv_callers_to_run, val_sv_callers_to_merge, val_skip_call_paralogs, val_mitochondrial_caller, val_skip_portello, val_skip_kivvi)
     validateWorkflowCompatibility(val_str_caller, val_skip_repeat_annotation, val_snv_caller, val_snv_calling_processes, val_skip_sv_calling, val_sv_callers_to_run, val_skip_snv_calling, val_cnv_expected_xy_cn, val_cnv_expected_xx_cn, val_cnv_excluded_regions, val_skip_phasing, val_phaser, val_sv_callers_to_merge, val_skip_portello, val_create_hificnv_maf_track, val_create_sawfish_maf_track)
@@ -395,12 +398,12 @@ SUBWORKFLOW FOR PIPELINE COMPLETION
 
 workflow PIPELINE_COMPLETION {
     take:
-    email           //  string: email address
-    email_on_fail   //  string: email address sent on pipeline failure
+    email //  string: email address
+    email_on_fail //  string: email address sent on pipeline failure
     plaintext_email // boolean: Send plain-text email instead of HTML
-    outdir          //    path: Path to output directory where results will be published
+    outdir //    path: Path to output directory where results will be published
     monochrome_logs // boolean: Disable ANSI colour codes in log output
-    multiqc_report  //  string: Path to MultiQC report
+    multiqc_report //  string: Path to MultiQC report
 
     main:
     summary_params = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
@@ -440,6 +443,18 @@ FUNCTIONS
 //
 def validateInputParameters(statusMap, workflowMap, workflowDependencies, fileDependencies) {
     validateParameterCombinations(statusMap, workflowMap, workflowDependencies, fileDependencies)
+}
+
+def validateAnnotSVInfoFields(info_fields, annotations) {
+    if (!info_fields) {
+        return null
+    }
+    if (!annotations) {
+        error("--annotsv_info_fields requires --annotsv_annotations.")
+    }
+    if (!(info_fields ==~ /\s*[A-Za-z_][A-Za-z0-9_.]*(\s*,\s*[A-Za-z_][A-Za-z0-9_.]*)*\s*/)) {
+        error("--annotsv_info_fields must contain a comma-delimited list of valid INFO IDs.")
+    }
 }
 
 //

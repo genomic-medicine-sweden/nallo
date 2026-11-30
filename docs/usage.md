@@ -492,6 +492,8 @@ The following additional files are required:
 
 To add AnnotSV reports, pass `--annotsv_annotations /path/to/Annotations` with the directory containing the installed [AnnotSV human annotations](https://github.com/lgmgeo/AnnotSV#quick-installation) for GRCh38. AnnotSV runs on each family's VEP-annotated SV VCF before clinical filtering and ranking, and writes separate TSV reports. It is disabled when the option is omitted or `--skip_sv_annotation` is set.
 
+To copy selected annotations from the whole-variant (`full`) TSV rows to the family SV VCF, pass `--annotsv_info_fields ACMG_class`. Separate multiple column names with commas, for example `ACMG_class,AnnotSV_ranking_score`. Nallo defines new INFO fields as scalar strings and keeps existing INFO definitions. Omit this option for TSV reports only. The TSV and VCF must agree on chromosome naming and variant representation for bcftools to match a row. AnnotSV may change these, including when reporting a rescued breakend or a sequence-resolved deletion.
+
 The SVDB matching settings used when annotating against the databases are set with the parameters below.
 
 | Parameter                       | Description                                                                                   | Default |

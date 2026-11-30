@@ -1,9 +1,10 @@
-include { ANNOTSV_ANNOTSV                 } from '../../../modules/nf-core/annotsv/annotsv/main'
-include { SVDB_QUERY                      } from '../../../modules/nf-core/svdb/query/main'
-include { ENSEMBLVEP_VEP as ENSEMBLVEP_SV } from '../../../modules/nf-core/ensemblvep/vep/main'
-include { PREPARE_ANNOTSV_ANNOTATIONS     } from '../../../modules/local/prepare_annotsv_annotations/main'
-include { HTSLIB_BGZIPTABIX               } from '../../../modules/nf-core/htslib/bgziptabix/main'
-include { BCFTOOLS_ANNOTATE               } from '../../../modules/nf-core/bcftools/annotate/main'
+include { ANNOTSV_ANNOTSV                   } from '../../../modules/nf-core/annotsv/annotsv/main'
+include { SVDB_QUERY                        } from '../../../modules/nf-core/svdb/query/main'
+include { ENSEMBLVEP_VEP as ENSEMBLVEP_SV   } from '../../../modules/nf-core/ensemblvep/vep/main'
+include { GAWK as GAWK_EXTRACT_ANNOTSV_FULL } from '../../../modules/nf-core/gawk/main'
+include { CSVTK_SORT                        } from '../../../modules/nf-core/csvtk/sort/main'
+include { HTSLIB_BGZIPTABIX                 } from '../../../modules/nf-core/htslib/bgziptabix/main'
+include { BCFTOOLS_ANNOTATE                 } from '../../../modules/nf-core/bcftools/annotate/main'
 
 workflow ANNOTATE_SVS {
     take:
@@ -15,7 +16,7 @@ workflow ANNOTATE_SVS {
     ch_vep_extra_files // channel: [mandatory] [ path(files) ]
     val_annotate_annotsv // bool: [mandatory] should AnnotSV annotate family SVs
     ch_annotsv_annotations // channel: [optional] [ val(meta), path(annotations directory) ]
-    val_annotsv_info_fields // string: [optional] comma-delimited AnnotSV TSV columns to copy to INFO
+    val_annotsv_info_fields // string: validated comma-delimited AnnotSV TSV column names to copy to INFO
 
     main:
     ch_svdb_in = ch_sv_dbs.multiMap { filename, in_freq_info_key, in_allele_count_info_key, out_freq_info_key, out_allele_count_info_key ->
@@ -52,19 +53,7 @@ workflow ANNOTATE_SVS {
     ch_annotated_tbi = ENSEMBLVEP_SV.out.tbi
     ch_annotsv_tsv = channel.empty()
 
-    if (val_annotsv_info_fields && !val_annotate_annotsv) {
-        error("--annotsv_info_fields requires --annotsv_annotations.")
-    }
-
     if (val_annotate_annotsv) {
-        def info_fields = []
-        if (val_annotsv_info_fields) {
-            info_fields = val_annotsv_info_fields.split(',', -1).collect { field -> field.trim() }.unique()
-            if (info_fields.any { field -> !(field ==~ /[A-Za-z_][A-Za-z0-9_.]*/) }) {
-                error("--annotsv_info_fields must contain a comma-delimited list of valid INFO IDs.")
-            }
-        }
-
         ch_vep_indexed = ENSEMBLVEP_SV.out.vcf.join(ENSEMBLVEP_SV.out.tbi, failOnMismatch: true, failOnDuplicate: true)
         ANNOTSV_ANNOTSV(
             ch_vep_indexed.map { meta, vcf, tbi -> [meta, vcf, tbi, []] },
@@ -75,20 +64,46 @@ workflow ANNOTATE_SVS {
         )
         ch_annotsv_tsv = ANNOTSV_ANNOTSV.out.tsv.mix(ANNOTSV_ANNOTSV.out.unannotated_tsv)
 
-        if (info_fields) {
-            PREPARE_ANNOTSV_ANNOTATIONS(
-                ENSEMBLVEP_SV.out.vcf.join(ANNOTSV_ANNOTSV.out.tsv, failOnMismatch: true, failOnDuplicate: true),
-                info_fields.join(','),
-                file("${projectDir}/assets/annotsv/prepare_table.awk", checkIfExists: true),
+        if (val_annotsv_info_fields) {
+            def info_fields = val_annotsv_info_fields.split(',').collect { field -> field.trim() }.unique()
+            def header_lines = info_fields.collect { field ->
+                "##INFO=<ID=${field},Number=1,Type=String,Description=\"Annotation sourced from AnnotSV TSV\">"
+            }
+            ch_annotsv_header = channel.value(header_lines.join('\n'))
+                .collectFile(name: 'header.txt', newLine: true)
+                .first()
+
+            GAWK_EXTRACT_ANNOTSV_FULL(
+                ANNOTSV_ANNOTSV.out.tsv.map { meta, tsv -> [meta, tsv, 'tsv'] },
+                [],
+                false,
             )
+
+            def match_columns = [SV_chrom: 'CHROM', SV_start: 'POS', REF: 'REF', ALT: 'ALT', ID: '~ID']
+            ch_annotsv_columns = GAWK_EXTRACT_ANNOTSV_FULL.out.output
+                .collectFile(newLine: true) { meta, tsv ->
+                    def header = tsv.withReader { reader -> reader.readLine() }
+                    def tsv_columns = header ? header.split('\t', -1).toList() : match_columns.keySet().toList() + info_fields
+                    def missing = (match_columns.keySet().toList() + info_fields) - tsv_columns
+                    if (missing) {
+                        error("AnnotSV TSV for ${meta.id} is missing columns: ${missing.join(', ')}")
+                    }
+                    def column_names = tsv_columns.collect { col ->
+                        match_columns.get(col) ?: (col in info_fields ? "+INFO/${col}" : '-')
+                    }
+                    ["${meta.id}.columns.txt", column_names.join('\n')]
+                }
+                .map { columns -> [columns.name.replaceFirst(/\.columns\.txt$/, ''), columns] }
+
+            CSVTK_SORT(GAWK_EXTRACT_ANNOTSV_FULL.out.output, 'tsv', 'tsv')
             HTSLIB_BGZIPTABIX(
-                PREPARE_ANNOTSV_ANNOTATIONS.out.table.map { meta, table -> [meta, table, [], []] },
+                CSVTK_SORT.out.sorted.map { meta, tsv -> [meta, tsv, [], []] },
                 'compress',
                 true,
-                'tab',
+                'tsv',
             )
             BCFTOOLS_ANNOTATE(
-                ch_vep_indexed.join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true).join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true).join(PREPARE_ANNOTSV_ANNOTATIONS.out.definitions, failOnMismatch: true, failOnDuplicate: true).map { meta, vcf, tbi, table, index, columns, header -> [meta, vcf, tbi, table, index, columns, header, []] }
+                ch_vep_indexed.join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true).join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true).map { meta, vcf, tbi, table, index -> [meta.id, meta, vcf, tbi, table, index] }.join(ch_annotsv_columns, failOnMismatch: true, failOnDuplicate: true).combine(ch_annotsv_header).map { _id, meta, vcf, tbi, table, index, columns, header -> [meta, vcf, tbi, table, index, columns, header, []] }
             )
             ch_annotated_vcf = BCFTOOLS_ANNOTATE.out.vcf
             ch_annotated_tbi = BCFTOOLS_ANNOTATE.out.tbi

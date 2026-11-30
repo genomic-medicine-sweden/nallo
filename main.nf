@@ -428,6 +428,8 @@ workflow {
         params.outdir,
         params.show_hidden,
         params.validate_params,
+        params.annotsv_annotations,
+        params.annotsv_info_fields,
         params.cnv_excluded_regions,
         params.cnv_expected_xx_cn,
         params.cnv_expected_xy_cn,
