@@ -483,11 +483,6 @@
                         "git_sha": "d47037a36629d6abfdd58720800263e04741f4fa",
                         "installed_by": ["modules"]
                     },
-                    "tabix/bgziptabix": {
-                        "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
-                        "installed_by": ["vcf_filter_bcftools_ensemblvep"]
-                    },
                     "tagbam": {
                         "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
