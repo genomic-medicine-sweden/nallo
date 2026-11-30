@@ -474,5 +474,29 @@
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
         }
+    },
+    "Test AnnotSV with mock resources": {
+        "content": [
+            [
+                "ANNOTSV_ANNOTSV (FAM)",
+                "BCFTOOLS_ANNOTATE (FAM)",
+                "CSVTK_SORT (FAM)",
+                "ENSEMBLVEP_SV (FAM)",
+                "GAWK_SELECT_ANNOTSV_FIELDS (FAM)",
+                "HTSLIB_BGZIPTABIX (FAM)",
+                "SVDB_QUERY (FAM)"
+            ],
+            [
+                "FAM_svs_annotated_research.vcf.gz",
+                "FAM_svs_annotated_research.vcf.gz.tbi",
+                "FAM_svs_unphased.vcf.gz",
+                "FAM_svs_unphased.vcf.gz.tbi"
+            ]
+        ],
+        "timestamp": "2026-11-30T20:14:01.706494413",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.3"
+        }
     }
 }
