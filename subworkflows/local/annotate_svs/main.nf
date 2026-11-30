@@ -1,10 +1,10 @@
-include { ANNOTSV_ANNOTSV                   } from '../../../modules/nf-core/annotsv/annotsv/main'
-include { SVDB_QUERY                        } from '../../../modules/nf-core/svdb/query/main'
-include { ENSEMBLVEP_VEP as ENSEMBLVEP_SV   } from '../../../modules/nf-core/ensemblvep/vep/main'
+include { ANNOTSV_ANNOTSV                    } from '../../../modules/nf-core/annotsv/annotsv/main'
+include { SVDB_QUERY                         } from '../../../modules/nf-core/svdb/query/main'
+include { ENSEMBLVEP_VEP as ENSEMBLVEP_SV    } from '../../../modules/nf-core/ensemblvep/vep/main'
 include { GAWK as GAWK_SELECT_ANNOTSV_FIELDS } from '../../../modules/nf-core/gawk/main'
-include { CSVTK_SORT                        } from '../../../modules/nf-core/csvtk/sort/main'
-include { HTSLIB_BGZIPTABIX                 } from '../../../modules/nf-core/htslib/bgziptabix/main'
-include { BCFTOOLS_ANNOTATE                 } from '../../../modules/nf-core/bcftools/annotate/main'
+include { CSVTK_SORT                         } from '../../../modules/nf-core/csvtk/sort/main'
+include { HTSLIB_BGZIPTABIX                  } from '../../../modules/nf-core/htslib/bgziptabix/main'
+include { BCFTOOLS_ANNOTATE                  } from '../../../modules/nf-core/bcftools/annotate/main'
 
 workflow ANNOTATE_SVS {
     take:
@@ -79,23 +79,20 @@ workflow ANNOTATE_SVS {
                 .first()
 
             def required_columns = ['Annotation_mode', 'SV_chrom', 'SV_start', 'REF', 'ALT', 'ID'] + info_fields
-            ch_annotsv_for_import = ANNOTSV_ANNOTSV.out.tsv
-                .map { meta, tsv ->
-                    def header = tsv.withReader { reader -> reader.readLine() }
-                    if (header) {
-                        def missing = required_columns - header.split('\t', -1).toList()
-                        if (missing) {
-                            error("AnnotSV TSV for ${meta.id} is missing columns: ${missing.join(', ')}")
-                        }
+            ch_annotsv_for_import = ANNOTSV_ANNOTSV.out.tsv.map { meta, tsv ->
+                def header = tsv.withReader { reader -> reader.readLine() }
+                if (header) {
+                    def missing = required_columns - header.split('\t', -1).toList()
+                    if (missing) {
+                        error("AnnotSV TSV for ${meta.id} is missing columns: ${missing.join(', ')}")
                     }
-                    [meta, tsv]
                 }
+                [meta, tsv]
+            }
 
             def selected_fields = info_fields.join(',')
             GAWK_SELECT_ANNOTSV_FIELDS(
-                ENSEMBLVEP_SV.out.vcf
-                    .join(ch_annotsv_for_import, failOnMismatch: true, failOnDuplicate: true)
-                    .map { meta, vcf, tsv -> [meta + [annotsv_info_fields: selected_fields], [vcf, tsv], 'tsv'] },
+                ENSEMBLVEP_SV.out.vcf.join(ch_annotsv_for_import, failOnMismatch: true, failOnDuplicate: true).map { meta, vcf, tsv -> [meta + [annotsv_info_fields: selected_fields], [vcf, tsv], 'tsv'] },
                 [],
                 false,
             )
@@ -111,12 +108,7 @@ workflow ANNOTATE_SVS {
                 'tsv',
             )
             BCFTOOLS_ANNOTATE(
-                ch_vep_indexed
-                    .join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true)
-                    .join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true)
-                    .combine(ch_annotsv_columns)
-                    .combine(ch_annotsv_header)
-                    .map { meta, vcf, tbi, table, index, columns, header -> [meta, vcf, tbi, table, index, columns, header, []] },
+                ch_vep_indexed.join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true).join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true).combine(ch_annotsv_columns).combine(ch_annotsv_header).map { meta, vcf, tbi, table, index, columns, header -> [meta, vcf, tbi, table, index, columns, header, []] }
             )
             ch_annotated_vcf = BCFTOOLS_ANNOTATE.out.vcf
             ch_annotated_tbi = BCFTOOLS_ANNOTATE.out.tbi
