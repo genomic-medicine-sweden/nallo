@@ -232,6 +232,11 @@
                     "exists": true,
                     "description": "Path to the installed AnnotSV annotations directory for GRCh38. Providing it enables family-level AnnotSV TSV reports."
                 },
+                "annotsv_info_fields": {
+                    "type": "string",
+                    "pattern": "^\\s*[A-Za-z_][A-Za-z0-9_.]*(\\s*,\\s*[A-Za-z_][A-Za-z0-9_.]*)*\\s*$",
+                    "description": "Comma-delimited AnnotSV TSV columns to add as INFO fields in the family SV VCF. Requires --annotsv_annotations."
+                },
                 "stranger_repeat_catalog": {
                     "type": "string",
                     "description": "A variant catalog json-file for stranger",
