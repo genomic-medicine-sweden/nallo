@@ -400,7 +400,6 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     somalier_relate_html                = NALLO.out.somalier_relate_html                // channel: [ val(meta), path(html) ]
     somalier_relate_pairs               = NALLO.out.somalier_relate_pairs               // channel: [ val(meta), path(pairs.tsv) ]
     somalier_relate_samples             = NALLO.out.somalier_relate_samples             // channel: [ val(meta), path(samples.tsv) ]
-    annotsv_tsv                         = NALLO.out.annotsv_tsv                         // channel: [ val(meta), path(tsv) ]
     svs_per_family_and_caller_tbi       = NALLO.out.svs_per_family_and_caller_tbi       // channel: [ val(meta), path(tbi) ]
     svs_per_family_and_caller_vcf       = NALLO.out.svs_per_family_and_caller_vcf       // channel: [ val(meta), path(vcf) ]
     svs_per_family_merged_tbi           = NALLO.out.svs_per_family_merged_tbi           // channel: [ val(meta), path(tbi) ]
@@ -808,7 +807,6 @@ workflow {
     snvs_sample                    = ch_snvs_sample                                                // channel: [ val(meta), path(vcf/tbi) ]
     somalier_relate                = ch_somalier_relate                                            // channel: [ val(meta), path(html/pairs/samples) ]
     svs_per_family                 = ch_svs_per_family                                             // channel: [ val(meta), path(vcf.gz/tbi) ]
-    annotsv_tsv                    = GENOMICMEDICINESWEDEN_NALLO.out.annotsv_tsv                   // channel: [ val(meta), path(tsv) ]
     svs_per_family_and_caller      = ch_svs_per_family_and_caller                                  // channel: [ val(meta), path(vcf/tbi) ]
     svs_per_family_merged          = ch_svs_per_family_merged                                      // channel: [ val(meta), path(vcf/tbi) ]
     visualization_tracks           = ch_visualization_tracks                                       // channel: [ val(meta), path(bw,combined.bw/hap1.bw/hap2.bw) ]
@@ -964,9 +962,6 @@ output {
     svs_per_family_and_caller {
         path { meta, _file -> "svs/family/${meta.id}/" }
         enabled params.publish_unannotated_family_svs
-    }
-    annotsv_tsv {
-        path { meta, _file -> "svs/family/${meta.id}/" }
     }
     svs_per_family_merged {
         path { meta, _file -> "svs/family/${meta.id}/" }

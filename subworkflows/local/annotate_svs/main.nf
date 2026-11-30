@@ -8,14 +8,14 @@ include { BCFTOOLS_ANNOTATE                  } from '../../../modules/nf-core/bc
 
 workflow ANNOTATE_SVS {
     take:
-    ch_vcf // channel: [mandatory] [ val(meta), path(vcf) ]
-    ch_fasta // channel: [mandatory] [ val(meta), path(fasta) ]
-    ch_sv_dbs // channel: [mandatory] [ val(meta), path(csv) ]
-    ch_vep_cache // channel: [mandatory] [ val(meta), path(cache) ]
-    val_vep_cache_version // string: [mandatory] default: 116
-    ch_vep_extra_files // channel: [mandatory] [ path(files) ]
-    val_annotate_annotsv // bool: [mandatory] should AnnotSV annotate family SVs
-    ch_annotsv_annotations // channel: [optional] [ val(meta), path(annotations directory) ]
+    ch_vcf                  // channel: [mandatory] [ val(meta), path(vcf) ]
+    ch_fasta                // channel: [mandatory] [ val(meta), path(fasta) ]
+    ch_sv_dbs               // channel: [mandatory] [ val(meta), path(csv) ]
+    ch_vep_cache            // channel: [mandatory] [ val(meta), path(cache) ]
+    val_vep_cache_version   // string: [mandatory] default: 116
+    ch_vep_extra_files      // channel: [mandatory] [ path(files) ]
+    val_annotate_annotsv    // bool: [mandatory] should AnnotSV annotate family SVs
+    ch_annotsv_annotations  // channel: [optional] [ val(meta), path(annotations directory) ]
     val_annotsv_info_fields // string: validated comma-delimited AnnotSV TSV column names to copy to INFO
 
     main:
@@ -51,7 +51,6 @@ workflow ANNOTATE_SVS {
 
     ch_annotated_vcf = ENSEMBLVEP_SV.out.vcf
     ch_annotated_tbi = ENSEMBLVEP_SV.out.tbi
-    ch_annotsv_tsv = channel.empty()
 
     if (val_annotate_annotsv) {
         ch_vep_indexed = ENSEMBLVEP_SV.out.vcf.join(ENSEMBLVEP_SV.out.tbi, failOnMismatch: true, failOnDuplicate: true)
@@ -62,7 +61,6 @@ workflow ANNOTATE_SVS {
             [[], []],
             [[], []],
         )
-        ch_annotsv_tsv = ANNOTSV_ANNOTSV.out.tsv.mix(ANNOTSV_ANNOTSV.out.unannotated_tsv)
 
         if (val_annotsv_info_fields) {
             def info_fields = val_annotsv_info_fields.split(',').collect { field -> field.trim() }.unique()
@@ -116,7 +114,6 @@ workflow ANNOTATE_SVS {
     }
 
     emit:
-    vcf         = ch_annotated_vcf // channel: [ val(meta), path(vcf) ]
-    tbi         = ch_annotated_tbi // channel: [ val(meta), path(tbi) ]
-    annotsv_tsv = ch_annotsv_tsv // channel: [ val(meta), path(tsv) ]
+    vcf = ch_annotated_vcf // channel: [ val(meta), path(vcf) ]
+    tbi = ch_annotated_tbi // channel: [ val(meta), path(tbi) ]
 }

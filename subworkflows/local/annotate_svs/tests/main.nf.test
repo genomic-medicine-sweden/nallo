@@ -208,7 +208,7 @@ nextflow_workflow {
 
     }
 
-    test("Stub AnnotSV reports with annotations configured") {
+    test("Stub AnnotSV without selected INFO fields") {
 
         tag "annotate_svs"
         options "-stub"
@@ -242,7 +242,8 @@ nextflow_workflow {
                 { assert workflow.success },
                 { assert workflow.out.vcf.size() == 1 },
                 { assert workflow.out.tbi.size() == 1 },
-                { assert workflow.out.annotsv_tsv.collect { meta, tsv -> file(tsv).name }.sort() == ['test.tsv', 'test.unannotated.tsv'] }
+                { assert workflow.trace.succeeded().any { task -> task.name.contains('ANNOTSV_ANNOTSV') } },
+                { assert file(workflow.out.vcf[0][1]).name == 'test.vcf.gz' },
             )
         }
 
@@ -285,7 +286,6 @@ nextflow_workflow {
                 { assert file(workflow.out.vcf[0][1]).name == 'test_vep_annotsv.vcf.gz' },
                 { assert file(workflow.out.tbi[0][1]).name == 'test_vep_annotsv.vcf.gz.tbi' },
                 { assert !workflow.out.vcf[0][0].containsKey('annotsv_info_fields') },
-                { assert workflow.out.annotsv_tsv.collect { meta, tsv -> file(tsv).name }.sort() == ['test.tsv', 'test.unannotated.tsv'] }
             )
         }
 

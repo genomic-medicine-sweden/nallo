@@ -230,7 +230,7 @@
                     "type": "string",
                     "format": "directory-path",
                     "exists": true,
-                    "description": "Path to the installed AnnotSV annotations directory for GRCh38. Providing it enables family-level AnnotSV TSV reports."
+                    "description": "Path to the installed AnnotSV annotations directory for GRCh38. Providing it enables AnnotSV for family SVs."
                 },
                 "annotsv_info_fields": {
                     "type": "string",
