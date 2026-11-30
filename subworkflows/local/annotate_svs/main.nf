@@ -1,7 +1,7 @@
 include { ANNOTSV_ANNOTSV                   } from '../../../modules/nf-core/annotsv/annotsv/main'
 include { SVDB_QUERY                        } from '../../../modules/nf-core/svdb/query/main'
 include { ENSEMBLVEP_VEP as ENSEMBLVEP_SV   } from '../../../modules/nf-core/ensemblvep/vep/main'
-include { GAWK as GAWK_EXTRACT_ANNOTSV_FULL } from '../../../modules/nf-core/gawk/main'
+include { GAWK as GAWK_SELECT_ANNOTSV_FIELDS } from '../../../modules/nf-core/gawk/main'
 include { CSVTK_SORT                        } from '../../../modules/nf-core/csvtk/sort/main'
 include { HTSLIB_BGZIPTABIX                 } from '../../../modules/nf-core/htslib/bgziptabix/main'
 include { BCFTOOLS_ANNOTATE                 } from '../../../modules/nf-core/bcftools/annotate/main'
@@ -73,29 +73,37 @@ workflow ANNOTATE_SVS {
                 .collectFile(name: 'header.txt', newLine: true)
                 .first()
 
-            GAWK_EXTRACT_ANNOTSV_FULL(
-                ANNOTSV_ANNOTSV.out.tsv.map { meta, tsv -> [meta, tsv, 'tsv'] },
+            def column_names = ['CHROM', 'POS', 'REF', 'ALT', '~ID'] + info_fields.collect { field -> "+INFO/${field}" }
+            ch_annotsv_columns = channel.value(column_names.join('\n'))
+                .collectFile(name: 'columns.txt', newLine: true)
+                .first()
+
+            def required_columns = ['Annotation_mode', 'SV_chrom', 'SV_start', 'REF', 'ALT', 'ID'] + info_fields
+            ch_annotsv_for_import = ANNOTSV_ANNOTSV.out.tsv
+                .map { meta, tsv ->
+                    def header = tsv.withReader { reader -> reader.readLine() }
+                    if (header) {
+                        def missing = required_columns - header.split('\t', -1).toList()
+                        if (missing) {
+                            error("AnnotSV TSV for ${meta.id} is missing columns: ${missing.join(', ')}")
+                        }
+                    }
+                    [meta, tsv]
+                }
+
+            def selected_fields = info_fields.join(',')
+            GAWK_SELECT_ANNOTSV_FIELDS(
+                ENSEMBLVEP_SV.out.vcf
+                    .join(ch_annotsv_for_import, failOnMismatch: true, failOnDuplicate: true)
+                    .map { meta, vcf, tsv -> [meta + [annotsv_info_fields: selected_fields], [vcf, tsv], 'tsv'] },
                 [],
                 false,
             )
-
-            def match_columns = [SV_chrom: 'CHROM', SV_start: 'POS', REF: 'REF', ALT: 'ALT', ID: '~ID']
-            ch_annotsv_columns = GAWK_EXTRACT_ANNOTSV_FULL.out.output
-                .collectFile(newLine: true) { meta, tsv ->
-                    def header = tsv.withReader { reader -> reader.readLine() }
-                    def tsv_columns = header ? header.split('\t', -1).toList() : match_columns.keySet().toList() + info_fields
-                    def missing = (match_columns.keySet().toList() + info_fields) - tsv_columns
-                    if (missing) {
-                        error("AnnotSV TSV for ${meta.id} is missing columns: ${missing.join(', ')}")
-                    }
-                    def column_names = tsv_columns.collect { col ->
-                        match_columns.get(col) ?: (col in info_fields ? "+INFO/${col}" : '-')
-                    }
-                    ["${meta.id}.columns.txt", column_names.join('\n')]
-                }
-                .map { columns -> [columns.name.replaceFirst(/\.columns\.txt$/, ''), columns] }
-
-            CSVTK_SORT(GAWK_EXTRACT_ANNOTSV_FULL.out.output, 'tsv', 'tsv')
+            CSVTK_SORT(
+                GAWK_SELECT_ANNOTSV_FIELDS.out.output.map { meta, tsv -> [meta - meta.subMap(['annotsv_info_fields']), tsv] },
+                'tsv',
+                'tsv',
+            )
             HTSLIB_BGZIPTABIX(
                 CSVTK_SORT.out.sorted.map { meta, tsv -> [meta, tsv, [], []] },
                 'compress',
@@ -103,7 +111,12 @@ workflow ANNOTATE_SVS {
                 'tsv',
             )
             BCFTOOLS_ANNOTATE(
-                ch_vep_indexed.join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true).join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true).map { meta, vcf, tbi, table, index -> [meta.id, meta, vcf, tbi, table, index] }.join(ch_annotsv_columns, failOnMismatch: true, failOnDuplicate: true).combine(ch_annotsv_header).map { _id, meta, vcf, tbi, table, index, columns, header -> [meta, vcf, tbi, table, index, columns, header, []] }
+                ch_vep_indexed
+                    .join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true)
+                    .join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true)
+                    .combine(ch_annotsv_columns)
+                    .combine(ch_annotsv_header)
+                    .map { meta, vcf, tbi, table, index, columns, header -> [meta, vcf, tbi, table, index, columns, header, []] },
             )
             ch_annotated_vcf = BCFTOOLS_ANNOTATE.out.vcf
             ch_annotated_tbi = BCFTOOLS_ANNOTATE.out.tbi
