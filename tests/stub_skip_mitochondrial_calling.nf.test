@@ -12,7 +12,7 @@ nextflow_pipeline {
 
         when {
             params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/8cf6216b9cbf96f6bcfc918610182708e3796ad9/'
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/'
                 input                        = "$projectDir/assets/samplesheet_fastq.csv"
                 outdir                       = "$outputDir"
                 skip_annotate_paralogs       = true
@@ -57,7 +57,7 @@ nextflow_pipeline {
 
         when {
             params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/8cf6216b9cbf96f6bcfc918610182708e3796ad9/'
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/'
                 input                        = "$projectDir/assets/samplesheet_fastq.csv"
                 outdir                       = "$outputDir"
                 skip_annotate_paralogs       = true
@@ -102,7 +102,7 @@ nextflow_pipeline {
 
         when {
             params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/8cf6216b9cbf96f6bcfc918610182708e3796ad9/'
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/'
                 input                        = "$projectDir/assets/samplesheet_fastq.csv"
                 outdir                       = "$outputDir"
                 skip_annotate_paralogs       = true
@@ -134,6 +134,51 @@ nextflow_pipeline {
             assertAll(
                 { assert workflow.success },
                 { assert !versions.containsKey('MITORSAW_HAPLOTYPE') },
+                { assert snapshot(
+                    workflow.trace.succeeded().size(),
+                    versions,
+                    stable_name
+                ).match() }
+            )
+        }
+    }
+
+    test("Test skip_mitochondrial_calling without genmod_score_config_snvs_mito") {
+        options "-stub"
+
+        when {
+            params {
+                pipelines_testdata_base_path  = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/8cf6216b9cbf96f6bcfc918610182708e3796ad9/'
+                input                         = "$projectDir/assets/samplesheet_fastq.csv"
+                outdir                        = "$outputDir"
+                skip_annotate_paralogs        = true
+                skip_call_paralogs            = true
+                skip_chromograph              = true
+                skip_genome_assembly          = true
+                skip_portello                 = true
+                skip_methylation_annotation   = true
+                skip_methylation_calling      = true
+                skip_mitochondrial_calling    = true
+                genmod_score_config_snvs_mito = null
+                skip_peddy                    = true
+                skip_phasing                  = true
+                skip_prepare_gens_input       = true
+                skip_qc                       = true
+                skip_repeat_annotation        = true
+                skip_repeat_calling           = true
+                skip_sambamba_depth           = true
+                skip_kivvi                    = true
+            }
+        }
+
+        then {
+            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            def versions = removeNextflowVersion("$outputDir/pipeline_info/nallo_software_mqc_versions.yml")
+            assertAll(
+                { assert workflow.success },
+                { assert !versions.containsKey('MITORSAW_HAPLOTYPE') },
+                // ranking runs even without mitochondrial calling
+                { assert versions.containsKey('GENMOD_SCORE') },
                 { assert snapshot(
                     workflow.trace.succeeded().size(),
                     versions,

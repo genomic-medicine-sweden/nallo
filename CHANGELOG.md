@@ -3,7 +3,37 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.13.0dev - [XXXX-XX-XX]
+## 0.14.0dev - [XXXX-XX-XX]
+
+### Added
+
+- [#1361](https://github.com/genomic-medicine-sweden/nallo/pull/1361) - Added branching and release management guidelines to the contribution guidelines
+
+### Changed
+
+- [#1359](https://github.com/genomic-medicine-sweden/nallo/pull/1359) - Updated version to 0.14.0dev
+- [#1333](https://github.com/genomic-medicine-sweden/nallo/pull/1333) - Updated bcftools/view and adapted local subworkflows to `bcftools/view` index output and migrated phasing GTF compression to `htslib/bgziptabix`, preserving TBI indexes and output names.
+- [#1310](https://github.com/genomic-medicine-sweden/nallo/pull/1310) - Update bcftools modules, adapt to unified index outputs and remove the obsolete concat version-pin patch
+- [#1341](https://github.com/genomic-medicine-sweden/nallo/pull/1341) - Updated commit hash for test dataset paths to include qs and qe tags in test BAM files
+- [#1361](https://github.com/genomic-medicine-sweden/nallo/pull/1361) - Updated the branch protection workflow to allow PRs to `main` from `release/*` branches, and added `.github/workflows/branch.yml` to `files_unchanged` in `.nf-core.yml` to ignore it during linting
+
+### Removed
+
+### Fixed
+
+### Parameters
+
+| Old parameter | New parameter |
+| ------------- | ------------- |
+|               |               |
+
+### Module updates
+
+| Tool | Old version | New version |
+| ---- | ----------- | ----------- |
+|      |             |             |
+
+## 0.13.0 - [2026-11-24]
 
 ### Added
 
@@ -56,7 +86,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1287](https://github.com/genomic-medicine-sweden/nallo/pull/1287) - Added Kivvi for FSHD analysis (calls long D4Z4 repeats for FSHD resolution and KIV2 repeats for LPA)
 - [#1286](https://github.com/genomic-medicine-sweden/nallo/pull/1286) - Added `--paraphase_config` param to allow custom configuration of paraphase
 - [#1307](https://github.com/genomic-medicine-sweden/nallo/pull/1307) - Added `--trgt_spanning_repeats_output_format` parameter to control the output format of TRGT separately from the general alignment format. The default takes the same value as the general alignment output format.
-- [#1361](https://github.com/genomic-medicine-sweden/nallo/pull/1361) - Added branching and release management guidelines to the contribution guidelines
+- [#1353](https://github.com/genomic-medicine-sweden/nallo/pull/1353) - Added `genmod_score_config_snvs_mito = null` to vcf stub test.
 
 ### Changed
 
@@ -165,8 +195,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1308](https://github.com/genomic-medicine-sweden/nallo/pull/1308) - Updated trgt to 5.1.0
 - [#1322](https://github.com/genomic-medicine-sweden/nallo/pull/1322) - Updated all nf-core modules that don't include version bumps
 - [#1342](https://github.com/genomic-medicine-sweden/nallo/pull/1342) - Updated `paraphase` to 4.1.0 and `paraphrase` to 0.3.0
+- [#1346](https://github.com/genomic-medicine-sweden/nallo/pull/1346) - Updated all remaining nf-core modules. For more details about what was changed, see PR description.
 - [#1351](https://github.com/genomic-medicine-sweden/nallo/pull/1351) - `--genmod_score_config_snvs_mito` is now only required when neither `--skip_rank_variants` nor `--skip_mitochondrial_calling` is set
-- [#1361](https://github.com/genomic-medicine-sweden/nallo/pull/1361) - Updated the branch protection workflow to allow PRs to `main` from `release/*` branches, and added `.github/workflows/branch.yml` to `files_unchanged` in `.nf-core.yml` to ignore it during linting
+- [#1353](https://github.com/genomic-medicine-sweden/nallo/pull/1353) - Fixed mitochondrial ranking being initialized when `--skip_mitochondrial_calling` was enabled, causing an error when `--genmod_score_config_snvs_mito` was omitted.
+- [#1356](https://github.com/genomic-medicine-sweden/nallo/pull/1356) - Updated version to 0.13.0
 
 ### Removed
 
@@ -185,6 +217,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1245](https://github.com/genomic-medicine-sweden/nallo/pull/1245) - Updated VEP from 110 to 116.1; removed the local downgrade patch; updated default `vep_cache_version` to 116
 - [#1245](https://github.com/genomic-medicine-sweden/nallo/pull/1245) - Updated `ensemblvep/filtervep` and `vcf_filter_bcftools_ensemblvep` to current nf-core/modules versions; `vcf_filter_bcftools_ensemblvep` now uses `htslib/bgziptabix` instead of `tabix/bgziptabix`
 - [#1260](https://github.com/genomic-medicine-sweden/nallo/pull/1260) - Removed `--premapped` parameter; use the `aligned_bam` samplesheet column instead
+- [#1350](https://github.com/genomic-medicine-sweden/nallo/pull/1350) - Removed unused `ext.prefix`, `ext.suffix = 'tsv|txt|vcf'` and unused processes from configs after updating all the nf-core modules
 
 ### Fixed
 
@@ -215,6 +248,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1335](https://github.com/genomic-medicine-sweden/nallo/pull/1335) - Fixed missing snapshots updates after Longphase update
 - [#1319](https://github.com/genomic-medicine-sweden/nallo/pull/1319) - Fixed paraphrase output rows changing order between runs: Paraphase JSONs are now sorted by sample name within each family
 - [#1332](https://github.com/genomic-medicine-sweden/nallo/pull/1332) - Fixed `SVDB_QUERY` failing with `KeyError: 'END'` when `SVDB_MERGE` clustered a `<TRA>` record with `BND` records from other callers, by updating the SVDB modules to 2.12.2
+- [#1355](https://github.com/genomic-medicine-sweden/nallo/pull/1355) - Fixed CADD annotation to use the BGZF output matching its tabix index instead of the original CADD gzip file. Fixed annotate_cadd config to use args2 from `HTSLIB_BGZIPTABIX` instead of args.
 
 ### Parameters
 
@@ -263,7 +297,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Tool                           | Old version | New version |
 | ------------------------------ | ----------- | ----------- |
-| sentieon-cli/dnascope-longread | 1.5.2       | 2.0.0       |
+| sentieon-cli/dnascope-longread | 1.5.2       | 2.0.1       |
 | hiphase                        | 1.4.0       | 1.6.0       |
 | echtvar/anno                   | 0.2.2       | 0.2.4       |
 | portello                       |             | 0.7.0       |
@@ -297,6 +331,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | trgt/merge                     | 5.0.0       | 5.1.0       |
 | paraphase                      | 3.5.0       | 4.1.0       |
 | paraphrase                     | 0.2.0       | 0.3.0       |
+| cramino                        | 1.1.0       | 2.0.0       |
+| csvtk                          | 0.31.0      | 0.37.0      |
+| ensemblvep                     | 116.1       | 116.3       |
+| find                           |             | 4.6.0       |
+| pigz                           |             | 2.8         |
+| gatk4                          | 4.6.2       | 4.7.0       |
+| htslib                         | 1.24        | 1.25        |
+| minimap2                       | 2.29-r1283  | 2.30-r1287  |
+| mosdepth                       | 0.3.11      | 0.3.14      |
+| gzip                           |             | 1.14        |
+| sniffles                       | 2.8.0       | 2.8.1       |
+| samtools                       | 1.23.1      | 1.25        |
+| tiddit                         | 3.9.4       | 3.9.7       |
+| tabix/tabix                    | 1.21        |             |
 
 > [!NOTE]
 > Version has been updated if both old and new version information is present.
