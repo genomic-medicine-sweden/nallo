@@ -57,7 +57,6 @@ nextflow_pipeline {
     }
 
     test("Test AnnotSV with mock resources") {
-        tag "stub_annotsv"
         options "-stub"
 
         when {
@@ -94,19 +93,21 @@ nextflow_pipeline {
         }
 
         then {
-            assert workflow.success
-            def annotation_tasks = workflow.trace.succeeded()
-                .findAll { task -> task.name.contains(':ANNOTATE_SVS:') }
-                .collect { task -> task.name.tokenize(':').last() }
-                .sort()
-            def family_outputs = getAllFilesFromDir("$outputDir/svs/family/FAM", relative: true).sort()
+            // stable_name: All files + folders in ${params.outdir}/ with a stable name
+            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            def versions = removeNextflowVersion("$outputDir/pipeline_info/nallo_software_mqc_versions.yml")
             assertAll(
-                { assert annotation_tasks.any { task -> task.startsWith('ANNOTSV_ANNOTSV ') } },
-                { assert annotation_tasks.any { task -> task.startsWith('BCFTOOLS_ANNOTATE ') } },
-                { assert family_outputs.contains('FAM_svs_annotated_research.vcf.gz') },
-                { assert family_outputs.contains('FAM_svs_annotated_research.vcf.gz.tbi') },
-                { assert !family_outputs.any { name -> name.endsWith('.tsv') } },
-                { assert snapshot(annotation_tasks, family_outputs).match() },
+                { assert workflow.success },
+                { assert versions.containsKey('ANNOTSV_ANNOTSV') },
+                { assert versions.containsKey('BCFTOOLS_ANNOTATE') },
+                { assert stable_name.contains('svs/family/FAM/FAM_svs_annotated_research.vcf.gz') },
+                { assert stable_name.contains('svs/family/FAM/FAM_svs_annotated_research.vcf.gz.tbi') },
+                { assert !stable_name.any { name -> name.startsWith('svs/family/FAM/') && name.endsWith('.tsv') } },
+                { assert snapshot(
+                    workflow.trace.succeeded().size(),
+                    versions,
+                    stable_name
+                ).match() }
             )
         }
     }
