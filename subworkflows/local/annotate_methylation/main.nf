@@ -17,14 +17,14 @@ workflow ANNOTATE_METHYLATION {
     main:
     // Per run: labels and genes
     GAWK_REGION_LABELS(
-        ch_regions,
+        ch_regions.map { meta, tsv -> [meta, tsv, 'tsv'] },
         [],
         false,
     )
 
     // Regions first: read as ARGV[1]
     GAWK_REGION_GENES(
-        ch_regions.combine(ch_map).map { meta, regions, _meta_map, map -> [meta, [regions, map]] },
+        ch_regions.combine(ch_map).map { meta, regions, _meta_map, map -> [meta, [regions, map], 'tsv'] },
         [],
         false,
     )
@@ -37,7 +37,7 @@ workflow ANNOTATE_METHYLATION {
         )
 
     GAWK_REGION_VALUES(
-        ch_region_values,
+        ch_region_values.map { meta, values -> [meta, values, 'tsv'] },
         [],
         false,
     )

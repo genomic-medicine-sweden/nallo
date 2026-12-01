@@ -8,21 +8,21 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_combined.bed.gz:md5,7e756f5347ddb54b78f6b0941ef24f77"
+                        "HG002_modkit_pileup_combined_indexed.bed.gz:md5,7e756f5347ddb54b78f6b0941ef24f77"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp1.bed.gz:md5,3f12cbd2e85a88df7247f78c3b5c5c2b"
+                        "HG002_modkit_pileup_hp1_indexed.bed.gz:md5,3f12cbd2e85a88df7247f78c3b5c5c2b"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp2.bed.gz:md5,41723af80e1ab93d156e1e89961343ac"
+                        "HG002_modkit_pileup_hp2_indexed.bed.gz:md5,41723af80e1ab93d156e1e89961343ac"
                     ]
                 ],
                 "1": [
@@ -31,21 +31,21 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_combined.bed.gz.tbi:md5,868af9e42725f6803e0ea0c994ce43d8"
+                        "HG002_modkit_pileup_combined_indexed.bed.gz.tbi:md5,868af9e42725f6803e0ea0c994ce43d8"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp1.bed.gz.tbi:md5,1cc886862cfefd686a2b6e479f5653df"
+                        "HG002_modkit_pileup_hp1_indexed.bed.gz.tbi:md5,1cc886862cfefd686a2b6e479f5653df"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp2.bed.gz.tbi:md5,eee7f62c330e0682680d09e68ce7e1a4"
+                        "HG002_modkit_pileup_hp2_indexed.bed.gz.tbi:md5,eee7f62c330e0682680d09e68ce7e1a4"
                     ]
                 ],
                 "2": [
@@ -80,21 +80,21 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_combined.bed.gz:md5,7e756f5347ddb54b78f6b0941ef24f77"
+                        "HG002_modkit_pileup_combined_indexed.bed.gz:md5,7e756f5347ddb54b78f6b0941ef24f77"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp1.bed.gz:md5,3f12cbd2e85a88df7247f78c3b5c5c2b"
+                        "HG002_modkit_pileup_hp1_indexed.bed.gz:md5,3f12cbd2e85a88df7247f78c3b5c5c2b"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp2.bed.gz:md5,41723af80e1ab93d156e1e89961343ac"
+                        "HG002_modkit_pileup_hp2_indexed.bed.gz:md5,41723af80e1ab93d156e1e89961343ac"
                     ]
                 ],
                 "bigwig": [
@@ -129,26 +129,26 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_combined.bed.gz.tbi:md5,868af9e42725f6803e0ea0c994ce43d8"
+                        "HG002_modkit_pileup_combined_indexed.bed.gz.tbi:md5,868af9e42725f6803e0ea0c994ce43d8"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp1.bed.gz.tbi:md5,1cc886862cfefd686a2b6e479f5653df"
+                        "HG002_modkit_pileup_hp1_indexed.bed.gz.tbi:md5,1cc886862cfefd686a2b6e479f5653df"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp2.bed.gz.tbi:md5,eee7f62c330e0682680d09e68ce7e1a4"
+                        "HG002_modkit_pileup_hp2_indexed.bed.gz.tbi:md5,eee7f62c330e0682680d09e68ce7e1a4"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-07T11:10:14.03275798",
+        "timestamp": "2026-12-01T13:27:09.782276544",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -163,7 +163,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "1": [
@@ -172,7 +172,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "2": [
@@ -187,7 +187,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "bigwig": [
@@ -202,12 +202,12 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-07T11:11:48.416700056",
+        "timestamp": "2026-12-01T13:28:25.673263681",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -222,7 +222,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "1": [
@@ -231,7 +231,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "2": [
@@ -246,7 +246,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "bigwig": [
@@ -261,12 +261,12 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-07T11:11:35.313515077",
+        "timestamp": "2026-12-01T13:28:15.073870057",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -281,7 +281,7 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "1": [
@@ -290,7 +290,7 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "2": [
@@ -305,7 +305,7 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "bigwig": [
@@ -320,12 +320,12 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-07T11:11:08.759582218",
+        "timestamp": "2026-12-01T13:27:53.962072087",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -367,7 +367,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-07T11:12:09.917128012",
+        "timestamp": "2026-12-01T13:28:41.56523649",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -382,7 +382,7 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "1": [
@@ -391,7 +391,7 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "2": [
@@ -406,7 +406,7 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "bigwig": [
@@ -421,12 +421,12 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-07T11:12:23.034088572",
+        "timestamp": "2026-12-01T13:28:51.833804866",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -500,7 +500,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,7e756f5347ddb54b78f6b0941ef24f77"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,7e756f5347ddb54b78f6b0941ef24f77"
                     ]
                 ],
                 "1": [
@@ -509,7 +509,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,868af9e42725f6803e0ea0c994ce43d8"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,868af9e42725f6803e0ea0c994ce43d8"
                     ]
                 ],
                 "2": [
@@ -530,7 +530,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,7e756f5347ddb54b78f6b0941ef24f77"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,7e756f5347ddb54b78f6b0941ef24f77"
                     ]
                 ],
                 "bigwig": [
@@ -551,12 +551,12 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,868af9e42725f6803e0ea0c994ce43d8"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,868af9e42725f6803e0ea0c994ce43d8"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-07T11:10:27.186304573",
+        "timestamp": "2026-12-01T13:27:20.803193868",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -571,21 +571,21 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_combined.bed.gz:md5,0cedc523ad93f257a8f686bb5b274759"
+                        "HG002_modkit_pileup_combined_indexed.bed.gz:md5,0cedc523ad93f257a8f686bb5b274759"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp1.bed.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_hp1_indexed.bed.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp2.bed.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_hp2_indexed.bed.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "1": [
@@ -594,21 +594,21 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_combined.bed.gz.tbi:md5,9dd2223a7e86f6df9d936778497c1e01"
+                        "HG002_modkit_pileup_combined_indexed.bed.gz.tbi:md5,9dd2223a7e86f6df9d936778497c1e01"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp1.bed.gz.tbi:md5,ec06685d85d15d8f118a789a9ccc42ad"
+                        "HG002_modkit_pileup_hp1_indexed.bed.gz.tbi:md5,ec06685d85d15d8f118a789a9ccc42ad"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp2.bed.gz.tbi:md5,ec06685d85d15d8f118a789a9ccc42ad"
+                        "HG002_modkit_pileup_hp2_indexed.bed.gz.tbi:md5,ec06685d85d15d8f118a789a9ccc42ad"
                     ]
                 ],
                 "2": [
@@ -629,21 +629,21 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_combined.bed.gz:md5,0cedc523ad93f257a8f686bb5b274759"
+                        "HG002_modkit_pileup_combined_indexed.bed.gz:md5,0cedc523ad93f257a8f686bb5b274759"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp1.bed.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_hp1_indexed.bed.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp2.bed.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_hp2_indexed.bed.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "bigwig": [
@@ -664,26 +664,26 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_combined.bed.gz.tbi:md5,9dd2223a7e86f6df9d936778497c1e01"
+                        "HG002_modkit_pileup_combined_indexed.bed.gz.tbi:md5,9dd2223a7e86f6df9d936778497c1e01"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp1.bed.gz.tbi:md5,ec06685d85d15d8f118a789a9ccc42ad"
+                        "HG002_modkit_pileup_hp1_indexed.bed.gz.tbi:md5,ec06685d85d15d8f118a789a9ccc42ad"
                     ],
                     [
                         {
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup_hp2.bed.gz.tbi:md5,ec06685d85d15d8f118a789a9ccc42ad"
+                        "HG002_modkit_pileup_hp2_indexed.bed.gz.tbi:md5,ec06685d85d15d8f118a789a9ccc42ad"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-07T11:10:42.468378296",
+        "timestamp": "2026-12-01T13:27:32.655112416",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -698,7 +698,7 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "1": [
@@ -707,7 +707,7 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "2": [
@@ -722,7 +722,7 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "bigwig": [
@@ -737,12 +737,12 @@
                             "id": "HG002",
                             "family_id": "FAM"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-07T11:11:22.154820536",
+        "timestamp": "2026-12-01T13:28:04.499232769",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -757,7 +757,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,0cedc523ad93f257a8f686bb5b274759"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,0cedc523ad93f257a8f686bb5b274759"
                     ]
                 ],
                 "1": [
@@ -766,7 +766,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,9dd2223a7e86f6df9d936778497c1e01"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,9dd2223a7e86f6df9d936778497c1e01"
                     ]
                 ],
                 "2": [
@@ -787,7 +787,7 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz:md5,0cedc523ad93f257a8f686bb5b274759"
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,0cedc523ad93f257a8f686bb5b274759"
                     ]
                 ],
                 "bigwig": [
@@ -808,12 +808,12 @@
                             "id": "HG002",
                             "family_id": "HG002"
                         },
-                        "HG002_modkit_pileup.bed.gz.tbi:md5,9dd2223a7e86f6df9d936778497c1e01"
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,9dd2223a7e86f6df9d936778497c1e01"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-07T11:10:55.702298182",
+        "timestamp": "2026-12-01T13:27:43.759082155",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"

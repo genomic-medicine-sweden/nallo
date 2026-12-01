@@ -1,9 +1,9 @@
 include { GAWK as GAWK_DMR_REGIONS    } from '../../../modules/nf-core/gawk/main'
 include { GAWK as GAWK_PILEUP_REGIONS } from '../../../modules/nf-core/gawk/main'
+include { HTSLIB_BGZIPTABIX           } from '../../../modules/nf-core/htslib/bgziptabix/main'
 include { MODKIT_BEDMETHYLTOBIGWIG    } from '../../../modules/nf-core/modkit/bedmethyltobigwig/main'
 include { MODKIT_DMR                  } from '../../../modules/nf-core/modkit/dmr/main'
 include { MODKIT_PILEUP               } from '../../../modules/nf-core/modkit/pileup/main'
-include { TABIX_TABIX                 } from '../../../modules/nf-core/tabix/tabix/main'
 
 workflow CALL_METHYLATION_MODKIT {
     take:
@@ -27,7 +27,7 @@ workflow CALL_METHYLATION_MODKIT {
     }
 
     GAWK_PILEUP_REGIONS(
-        ch_bed_branches.with_bed,
+        ch_bed_branches.with_bed.map { meta, bed -> [meta, bed, 'bed'] },
         [],
         false,
     )
@@ -48,8 +48,11 @@ workflow CALL_METHYLATION_MODKIT {
         .tap { ch_bedmethyl }
         .filter { _meta, bed -> gzNotEmptyBySize(bed) }
 
-    TABIX_TABIX(
-        ch_bedmethyl
+    HTSLIB_BGZIPTABIX(
+        ch_bedmethyl.map { meta, bed -> [meta, bed, [], []] },
+        'compress',
+        true,
+        'bed',
     )
 
     MODKIT_BEDMETHYLTOBIGWIG(
@@ -66,19 +69,19 @@ workflow CALL_METHYLATION_MODKIT {
     if (!val_skip_dmr) {
         // One BED row per region, named chrom:start-end
         GAWK_DMR_REGIONS(
-            ch_regions,
+            ch_regions.map { meta, tsv -> [meta, tsv, 'bed'] },
             [],
             false,
         )
 
         // Pair each bedMethyl with its index by file name, then pair hp1 with hp2 per sample
-        ch_bedmethyl_tbi = ch_bedmethyl
+        ch_bedmethyl_tbi = HTSLIB_BGZIPTABIX.out.output
             .map { meta, bed -> [bed.simpleName, meta, bed] }
-            .join(TABIX_TABIX.out.index.map { _meta, tbi -> [tbi.simpleName, tbi] })
+            .join(HTSLIB_BGZIPTABIX.out.index.map { _meta, tbi -> [tbi.simpleName, tbi] })
             .map { _name, meta, bed, tbi -> [meta, bed, tbi] }
             .branch { _meta, bed, _tbi ->
-                hp1: bed.name.endsWith('_hp1.bed.gz')
-                hp2: bed.name.endsWith('_hp2.bed.gz')
+                hp1: bed.name.endsWith('_hp1_indexed.bed.gz')
+                hp2: bed.name.endsWith('_hp2_indexed.bed.gz')
             }
 
         ch_dmr_input = ch_bedmethyl_tbi.hp1
@@ -99,8 +102,8 @@ workflow CALL_METHYLATION_MODKIT {
     }
 
     emit:
-    bed    = ch_bedmethyl                    // channel: [ val(meta), path(bed) ]
-    tbi    = TABIX_TABIX.out.index           // channel: [ val(meta), path(tbi) ]
+    bed    = HTSLIB_BGZIPTABIX.out.output    // channel: [ val(meta), path(bed) ]
+    tbi    = HTSLIB_BGZIPTABIX.out.index     // channel: [ val(meta), path(tbi) ]
     bigwig = MODKIT_BEDMETHYLTOBIGWIG.out.bw // channel: [ val(meta), path(bw) ]
     dmr    = ch_dmr                          // channel: [ val(meta), path(bed) ]
 }

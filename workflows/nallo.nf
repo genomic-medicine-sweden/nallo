@@ -75,8 +75,8 @@ include { SAMTOOLS_CALMD                                         } from '../modu
 include { MULTIQC                                                } from '../modules/nf-core/multiqc/main'
 include { PEDDY                                                  } from '../modules/nf-core/peddy/main'
 include { SPLITUBAM                                              } from '../modules/nf-core/splitubam/main'
-include { TABIX_TABIX as TABIX_VCF_ENTRY_SNV                     } from '../modules/nf-core/tabix/tabix/main'
-include { TABIX_TABIX as TABIX_VCF_ENTRY_SV                      } from '../modules/nf-core/tabix/tabix/main'
+include { HTSLIB_BGZIPTABIX as TABIX_VCF_ENTRY_SNV               } from '../modules/nf-core/htslib/bgziptabix/main'
+include { HTSLIB_BGZIPTABIX as TABIX_VCF_ENTRY_SV                } from '../modules/nf-core/htslib/bgziptabix/main'
 include { paramsSummaryMap                                       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc                                   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { softwareVersionsToYAML                                 } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -385,6 +385,7 @@ workflow NALLO {
         SAMTOOLS_MERGE(
             ch_aligned_for_merge,
             [[], [], [], []],
+            'bai',
         )
 
         ch_single_aligned_bam = ch_samplesheet_aligned_bams.single.transpose()
@@ -568,7 +569,12 @@ workflow NALLO {
             .map { meta, _reads -> [[id: meta.family_id], meta.snv_vcf] }
             .unique { meta, _vcf -> meta.id }
 
-        TABIX_VCF_ENTRY_SNV(ch_vcf_entry_family_snv_vcf)
+        TABIX_VCF_ENTRY_SNV(
+            ch_vcf_entry_family_snv_vcf.map { meta, vcf -> [meta, vcf, [], []] },
+            'compress',
+            true,
+            'vcf',
+        )
 
         ch_bam_bai_for_snv_calling = ch_bam_bai.filter { meta, _bam, _bai -> meta.entry_point != 'vcf' }
 
@@ -748,7 +754,12 @@ workflow NALLO {
             .map { meta, _reads -> [[id: meta.family_id], meta.sv_vcf] }
             .unique { meta, _vcf -> meta.id }
 
-        TABIX_VCF_ENTRY_SV(ch_vcf_entry_family_sv_vcf)
+        TABIX_VCF_ENTRY_SV(
+            ch_vcf_entry_family_sv_vcf.map { meta, vcf -> [meta, vcf, [], []] },
+            'compress',
+            true,
+            'vcf',
+        )
 
         ch_bam_bai_for_sv_calling = ch_bam_bai.filter { meta, _bam, _bai -> meta.entry_point != 'vcf' }
 
@@ -778,7 +789,7 @@ workflow NALLO {
         BCFTOOLS_SORT_SVS(VEP_PREP_SV.out.vcf)
 
         ch_sv_calls_all = BCFTOOLS_SORT_SVS.out.vcf
-            .join(BCFTOOLS_SORT_SVS.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+            .join(BCFTOOLS_SORT_SVS.out.index, failOnMismatch: true, failOnDuplicate: true)
             .mix(ch_sv_calls_branched.no_vep_prep)
 
         // Optionally filter to call regions
@@ -790,7 +801,7 @@ workflow NALLO {
                 [],
                 [],
             )
-            ch_sv_calls_filtered = BCFTOOLS_VIEW_SVS.out.vcf.join(BCFTOOLS_VIEW_SVS.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+            ch_sv_calls_filtered = BCFTOOLS_VIEW_SVS.out.vcf.join(BCFTOOLS_VIEW_SVS.out.index, failOnMismatch: true, failOnDuplicate: true)
         }
         else {
             ch_sv_calls_filtered = ch_sv_calls_all
@@ -882,10 +893,10 @@ workflow NALLO {
 
         // Mix called families (concatenated) with vcf entry families (already whole-genome)
         ch_phasing_snv_vcf = BCFTOOLS_CONCAT_PHASING.out.vcf.mix(ch_vcf_entry_phasing_vcf)
-        ch_phasing_snv_tbi = BCFTOOLS_CONCAT_PHASING.out.tbi.mix(ch_vcf_entry_phasing_tbi)
+        ch_phasing_snv_tbi = BCFTOOLS_CONCAT_PHASING.out.index.mix(ch_vcf_entry_phasing_tbi)
         // Publish only pipeline-produced VCFs (vcf entry files are user inputs, not republished)
         ch_snvs_family_joint_vcf = BCFTOOLS_CONCAT_PHASING.out.vcf
-        ch_snvs_family_joint_tbi = BCFTOOLS_CONCAT_PHASING.out.tbi
+        ch_snvs_family_joint_tbi = BCFTOOLS_CONCAT_PHASING.out.index
 
         // Provide a PED file to let whatshap activate pedigree phasing
         // Or pass 'empty_PED' if 'whatshap_pedigree_phasing==false'
@@ -930,7 +941,7 @@ workflow NALLO {
         // Targeted runs whose capture does not cover chrM produce an empty mito BED; call_mitochondrial_variants
         // skips those families, so without this check groupKey would wait for N+1 items and hang.
         ch_snv_vcf_tbi_nuclear_for_annotation = BCFTOOLS_VIEW_PHASING.out.vcf
-            .join(BCFTOOLS_VIEW_PHASING.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+            .join(BCFTOOLS_VIEW_PHASING.out.index, failOnMismatch: true, failOnDuplicate: true)
             .combine(ch_mito_nonempty)
             .combine(ch_vcf_entry_family_ids)
             .map { meta, vcf, tbi, mito_nonempty, vcf_ids_wrap ->
@@ -1098,7 +1109,7 @@ workflow NALLO {
         CHROMOGRAPH(
             ch_bam_bai,
             split_family_vcf_for_chromograph ? BCFTOOLS_VIEW_CHROMOGRAPH.out.vcf : channel.empty(),
-            split_family_vcf_for_chromograph ? BCFTOOLS_VIEW_CHROMOGRAPH.out.tbi : channel.empty(),
+            split_family_vcf_for_chromograph ? BCFTOOLS_VIEW_CHROMOGRAPH.out.index : channel.empty(),
             val_plot_chromograph_coverage,
             val_plot_chromograph_autozygosity,
         )
@@ -1164,15 +1175,19 @@ workflow NALLO {
             'snv',
             ch_genmod_score_config_snvs,
             ch_samplesheet,
-        ).mix(
-            buildRankVariantsInputChannel(
-                ch_snvs_vcf_mito,
-                SOMALIER_PED_FAMILY.out.ped,
-                'snv',
-                ch_genmod_score_config_snvs_mito,
-                ch_samplesheet,
-            )
         )
+
+        if (!val_skip_mitochondrial_calling) {
+            ch_snvs_to_rank = ch_snvs_to_rank.mix(
+                buildRankVariantsInputChannel(
+                    ch_snvs_vcf_mito,
+                    SOMALIER_PED_FAMILY.out.ped,
+                    'snv',
+                    ch_genmod_score_config_snvs_mito,
+                    ch_samplesheet,
+                )
+            )
+        }
 
         ch_svs_to_rank = buildRankVariantsInputChannel(
             ANN_CSQ_PLI_SVS.out.vcf.map { meta, vcf -> [meta + [family_id: meta.id], vcf] },

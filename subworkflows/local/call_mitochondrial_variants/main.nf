@@ -58,7 +58,7 @@ workflow CALL_MITOCHONDRIAL_VARIANTS {
         )
 
         ch_vcf = DEEPVARIANT_RUNDEEPVARIANT.out.vcf ?: channel.empty()
-        ch_tbi = DEEPVARIANT_RUNDEEPVARIANT.out.vcf_tbi ?: channel.empty()
+        ch_tbi = DEEPVARIANT_RUNDEEPVARIANT.out.vcf_index ?: channel.empty()
     }
 
     /*
@@ -75,7 +75,7 @@ workflow CALL_MITOCHONDRIAL_VARIANTS {
          */
 
         GAWK_STRIP_CONTIG_HEADER(
-            ch_vcf.map { meta, vcf -> [meta, [vcf]] },
+            ch_vcf.map { meta, vcf -> [meta, [vcf], 'vcf'] },
             [],
             false,
         )
@@ -127,7 +127,7 @@ workflow CALL_MITOCHONDRIAL_VARIANTS {
             sv: meta.variant_type == "sv"
         }
 
-        ch_mito_tbi_split = BCFTOOLS_VIEW_MITO.out.tbi.branch { meta, _tbi ->
+        ch_mito_tbi_split = BCFTOOLS_VIEW_MITO.out.index.branch { meta, _tbi ->
             snv: meta.variant_type == "snv"
             sv: meta.variant_type == "sv"
         }

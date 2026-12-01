@@ -1,34 +1,34 @@
 {
     "ONT_R10 preset with target_regions uses mosdepth region distribution for MultiQC": {
         "content": [
-            120,
+            118,
             {
                 "BCFTOOLS_CONCAT": {
-                    "bcftools": 1.21
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_CONCAT_PHASING": {
-                    "bcftools": 1.21
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_INDEX": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_MERGE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM_MULTISAMPLE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM_SINGLESAMPLE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_VIEW": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_VIEW_PHASING": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BEDTOOLS_MERGE": {
                     "bedtools": "2.31.1"
@@ -37,7 +37,7 @@
                     "bedtools": "2.31.1"
                 },
                 "CRAMINO": {
-                    "cramino": "1.1.0"
+                    "cramino": "2.0.0"
                 },
                 "DEEPVARIANT_RUNDEEPVARIANT": {
                     "deepvariant": "1.10.0"
@@ -46,7 +46,7 @@
                     "deepvariant": "1.10.0"
                 },
                 "FASTQC": {
-                    "fastqc": "0.12.1"
+                    "fastqc": "0.13.0"
                 },
                 "GAWK_DMR_REGIONS": {
                     "gawk": "5.3.1"
@@ -57,17 +57,15 @@
                 "GAWK_PILEUP_REGIONS": {
                     "gawk": "5.3.1"
                 },
-                "GAWK_REGION_GENES": {
-                    "gawk": "5.3.1"
-                },
-                "GAWK_REGION_LABELS": {
-                    "gawk": "5.3.1"
-                },
                 "GLNEXUS": {
-                    "glnexus": "1.4.3"
+                    "glnexus": "1.4.1"
                 },
                 "GUNZIP_FASTA": {
                     "gunzip": 1.13
+                },
+                "HTSLIB_BGZIPTABIX": {
+                    "htslib": 1.25,
+                    "xz": "5.8.3"
                 },
                 "LONGPHASE_HAPLOTAG": {
                     "longphase": "2.1.1"
@@ -76,16 +74,17 @@
                     "longphase": "2.1.1"
                 },
                 "MINIMAP2_ALIGN": {
-                    "minimap2": "2.29-r1283"
+                    "minimap2": "2.30-r1287"
                 },
                 "MINIMAP2_INDEX": {
-                    "minimap2": "2.29-r1283"
+                    "minimap2": "2.30-r1287"
                 },
                 "MODKIT_PILEUP": {
                     "modkit": "0.6.4"
                 },
                 "MOSDEPTH": {
-                    "mosdepth": "0.3.11"
+                    "gzip": 1.14,
+                    "mosdepth": "0.3.14"
                 },
                 "RELATE_RELATE": {
                     "somalier": "0.2.18"
@@ -97,16 +96,16 @@
                     "create_pedigree_file": 1.0
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": "1.23.1"
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": "1.23.1"
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_MERGE": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SOMALIER_EXTRACT": {
                     "somalier": "0.2.18"
@@ -121,13 +120,6 @@
                     "bgzip": "1.23.1",
                     "strdust": "0.16.0"
                 },
-                "TABIX_BGZIPTABIX": {
-                    "bgzip": 1.21,
-                    "tabix": 1.21
-                },
-                "TABIX_TABIX": {
-                    "tabix": 1.21
-                },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
                 },
@@ -135,7 +127,7 @@
                     "whatshap": 2.8
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.13.0dev"
+                    "genomic-medicine-sweden/nallo": "v0.14.0dev"
                 }
             },
             [
@@ -152,14 +144,14 @@
                 "methylation",
                 "methylation/pileup",
                 "methylation/pileup/HG002_ONT_A",
-                "methylation/pileup/HG002_ONT_A/HG002_ONT_A_modkit_pileup.bed.gz",
-                "methylation/pileup/HG002_ONT_A/HG002_ONT_A_modkit_pileup.bed.gz.tbi",
+                "methylation/pileup/HG002_ONT_A/HG002_ONT_A_modkit_pileup_indexed.bed.gz",
+                "methylation/pileup/HG002_ONT_A/HG002_ONT_A_modkit_pileup_indexed.bed.gz.tbi",
                 "methylation/pileup/HG002_ONT_B",
-                "methylation/pileup/HG002_ONT_B/HG002_ONT_B_modkit_pileup.bed.gz",
-                "methylation/pileup/HG002_ONT_B/HG002_ONT_B_modkit_pileup.bed.gz.tbi",
+                "methylation/pileup/HG002_ONT_B/HG002_ONT_B_modkit_pileup_indexed.bed.gz",
+                "methylation/pileup/HG002_ONT_B/HG002_ONT_B_modkit_pileup_indexed.bed.gz.tbi",
                 "methylation/pileup/HG002_ONT_C",
-                "methylation/pileup/HG002_ONT_C/HG002_ONT_C_modkit_pileup.bed.gz",
-                "methylation/pileup/HG002_ONT_C/HG002_ONT_C_modkit_pileup.bed.gz.tbi",
+                "methylation/pileup/HG002_ONT_C/HG002_ONT_C_modkit_pileup_indexed.bed.gz",
+                "methylation/pileup/HG002_ONT_C/HG002_ONT_C_modkit_pileup_indexed.bed.gz.tbi",
                 "multiqc",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/.stub",
@@ -279,13 +271,13 @@
                 "repeats/sample",
                 "repeats/sample/HG002_ONT_A",
                 "repeats/sample/HG002_ONT_A/HG002_ONT_A_strdust.vcf.gz",
-                "repeats/sample/HG002_ONT_A/HG002_ONT_A_strdust.vcf.gz.tbi",
+                "repeats/sample/HG002_ONT_A/HG002_ONT_A_strdust_indexed.vcf.gz.tbi",
                 "repeats/sample/HG002_ONT_B",
                 "repeats/sample/HG002_ONT_B/HG002_ONT_B_strdust.vcf.gz",
-                "repeats/sample/HG002_ONT_B/HG002_ONT_B_strdust.vcf.gz.tbi",
+                "repeats/sample/HG002_ONT_B/HG002_ONT_B_strdust_indexed.vcf.gz.tbi",
                 "repeats/sample/HG002_ONT_C",
                 "repeats/sample/HG002_ONT_C/HG002_ONT_C_strdust.vcf.gz",
-                "repeats/sample/HG002_ONT_C/HG002_ONT_C_strdust.vcf.gz.tbi",
+                "repeats/sample/HG002_ONT_C/HG002_ONT_C_strdust_indexed.vcf.gz.tbi",
                 "snvs",
                 "snvs/family",
                 "snvs/family/FAM",
@@ -306,7 +298,7 @@
                 "snvs/sample/HG002_ONT_C/HG002_ONT_C_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-10T20:40:01.679232309",
+        "timestamp": "2026-12-01T13:38:11.014205808",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"

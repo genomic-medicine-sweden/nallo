@@ -24,7 +24,7 @@ workflow CALL_METHYLATION_METHBAT {
 
     // One row per region; labels are added in ANNOTATE_METHYLATION
     GAWK_METHBAT_REGIONS(
-        ch_regions,
+        ch_regions.map { meta, tsv -> [meta, tsv, 'tsv'] },
         [],
         false,
     )
