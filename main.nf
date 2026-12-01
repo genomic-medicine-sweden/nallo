@@ -331,6 +331,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     methylation_methbat_hap2_index      = NALLO.out.methylation_methbat_hap2_index      // channel: [ val(meta), path(bed.gz.tbi) ]
     methylation_methbat_profiles        = NALLO.out.methylation_methbat_profiles        // channel: [ val(meta), path(region_profile) ]
     methylation_modkit_bed              = NALLO.out.methylation_modkit_bed              // channel: [ val(meta), path(bed.gz) ]
+    methylation_modkit_dmr              = NALLO.out.methylation_modkit_dmr              // channel: [ val(meta), path(bed) ]
     methylation_modkit_bigwig           = NALLO.out.methylation_modkit_bigwig           // channel: [ val(meta), path(bw) ]
     methylation_modkit_tbi              = NALLO.out.methylation_modkit_tbi              // channel: [ val(meta), path(bed.gz.tbi) ]
     mosdepth_global_dist                = NALLO.out.mosdepth_global_dist                // channel: [ val(meta), path(txt) ]
