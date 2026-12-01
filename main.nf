@@ -297,7 +297,6 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     aligned_reads_bam                   = NALLO.out.aligned_reads_bam                   // channel: [ val(meta), path(bam) ]
     aligned_reads_crai                  = NALLO.out.aligned_reads_crai                  // channel: [ val(meta), path(crai) ]
     aligned_reads_cram                  = NALLO.out.aligned_reads_cram                  // channel: [ val(meta), path(cram) ]
-    annotsv_tsv                         = NALLO.out.annotsv_tsv
     assembly_summary                    = NALLO.out.assembly_summary                    // channel: [ val(meta), path(assembly_summary) ]
     chromograph_plots                   = NALLO.out.chromograph_plots                   // channel: [ val(meta), path(png) ]
     cramino_phased_arrow                = NALLO.out.cramino_phased_arrow                // channel: [ val(meta), path("*.arrow") ]
