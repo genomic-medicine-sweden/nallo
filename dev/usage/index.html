@@ -2052,8 +2052,8 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </table>
 <p>Turned off with <code>--skip_phasing</code>.</p>
 <h4 id="methylation-calling">Methylation calling</h4>
-<p>This subworkflow relies on alignment and short variant calling subworkflows, but requires no additional files. By default, modkit is run when <code>--preset ONT_R10</code> is active, while methbat is run when <code>--preset revio</code> is active.</p>
-<p>If MethBat is used, the following files are required:</p>
+<p>This subworkflow relies on alignment and short variant calling subworkflows. By default, modkit is run when <code>--preset ONT_R10</code> is active, while methbat is run when <code>--preset revio</code> is active.</p>
+<p>Methylation annotation runs by default whenever a methylation caller runs, and requires phasing. It summarises methylation over the regions in <code>--methylation_regions</code>: methbat profiles each region, and with modkit, <code>modkit dmr</code> compares haplotype 1 with haplotype 2 in each region.</p>
 <table>
 <thead>
 <tr>
@@ -2063,12 +2063,12 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </thead>
 <tbody>
 <tr>
-<td><code>methbat_regions</code></td>
-<td>A tsv file with only regions of interest (<a href="https://github.com/PacificBiosciences/MethBat/blob/main/data/cpgIslandExt.sorted.hg38.tsv">example</a>), or with both regions and background cohort values (<a href="https://github.com/PacificBiosciences/MethBat/blob/main/data/meth_profile_model.tsv">example</a>), made with methbat build</td>
+<td><code>methylation_regions</code></td>
+<td>A tsv file with only regions of interest (<a href="https://github.com/PacificBiosciences/MethBat/blob/main/data/cpgIslandExt.sorted.hg38.tsv">example</a>), or with both regions and background cohort values (<a href="https://github.com/PacificBiosciences/MethBat/blob/main/data/meth_profile_model.tsv">example</a>), made with methbat build. Used by both methbat and modkit. Required with methbat, and with modkit unless <code>--skip_methylation_annotation</code> is set.</td>
 </tr>
 <tr>
 <td><code>methbat_map</code></td>
-<td>A tsv file mapping genomic regions to HGNC gene names and region types (e.g. imprinted regions, promoters), used to annotate methbat output. Required when <code>--skip_methylation_annotation</code> is not set.</td>
+<td>A tsv file mapping genomic regions to HGNC gene names and region types (e.g. imprinted regions, promoters), used to annotate methbat output. Required with methbat unless <code>--skip_methylation_annotation</code> is set.</td>
 </tr>
 </tbody>
 </table>
@@ -2087,7 +2087,7 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </tr>
 </tbody>
 </table>
-<p>Turned off with <code>--skip_methylation_calling</code>.</p>
+<p>Turned off with <code>--skip_methylation_calling</code>. Methylation annotation alone is turned off with <code>--skip_methylation_annotation</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>By default, samples are compared to the background cohort with the same sex as found in the sample metadata. If the background cohort tsv file does not contain MALE and FEMALE labels, this can be changed with <code>--methbat_male_label</code> and <code>--methbat_female_label</code>. Additional labels can be added with --profile-label through the <code>--extra_methbat_profile_options</code> parameter.</p>
@@ -2446,7 +2446,7 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When running with the <code>revio</code> preset, methbat is used instead of modkit. To limit the output profile, the input region file would need to be edited to contain only regions of interest and then passed with <code>--methbat_regions</code>.</p>
+<p>When running with the <code>revio</code> preset, methbat is used instead of modkit. To limit the output profile, the input region file would need to be edited to contain only regions of interest and then passed with <code>--methylation_regions</code>.</p>
 </div>
 <h3 id="parallelization">Parallelization</h3>
 <ul>
