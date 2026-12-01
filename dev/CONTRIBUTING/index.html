@@ -615,6 +615,62 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#branching-and-release-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branching and release management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Branching and release management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Releases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Releases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#release-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release branches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#adding-new-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -828,6 +884,12 @@
 <li><a href="#pipeline-tests">Pipeline tests</a></li>
 </ul>
 </li>
+<li><a href="#branching-and-release-management">Branching and release management</a><ul>
+<li><a href="#branches">Branches</a></li>
+<li><a href="#releases">Releases</a></li>
+<li><a href="#release-branches">Release branches</a></li>
+</ul>
+</li>
 <li><a href="#adding-new-tools">Adding new tools</a><ul>
 <li><a href="#1-update-citations">1. Update citations</a></li>
 <li><a href="#2-update-readmemd">2. Update <code>README.md</code></a></li>
@@ -934,6 +996,54 @@ To enforce these and ensure that all pipelines stay in sync, nf-core has develop
 <code>GitHub Actions</code> then runs the pipeline on this data to ensure that it exits successfully.
 If there are any test failures then the automated check has status set to fail.
 These tests are run both with the latest available version of <code>Nextflow</code> and also the minimum required version that is stated in the pipeline code.</p>
+<h3 id="branching-and-release-management">Branching and release management</h3>
+<p>We follow the nf-core branching model, with <code>dev</code> for development and <code>main</code> for the latest release. We add optional, temporary release branches to it so that <code>dev</code> never has to be frozen before a release.</p>
+<h4 id="branches">Branches</h4>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main</code></td>
+<td>Latest stable release. Only updated through releases and patches.</td>
+</tr>
+<tr>
+<td><code>dev</code></td>
+<td>Development and integration branch. Target for all regular PRs. Always open.</td>
+</tr>
+<tr>
+<td><code>release/&lt;version&gt;</code></td>
+<td>Optional, temporary branch for stabilizing a release (e.g. <code>release/0.14.0</code>).</td>
+</tr>
+<tr>
+<td><code>patch</code></td>
+<td>Fixes to the latest release, see <a href="#patch">Patch</a>.</td>
+</tr>
+<tr>
+<td>Feature branches</td>
+<td>Short-lived branches for individual changes, created from <code>dev</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Keep feature branches short-lived. Merge changes into <code>dev</code> when they are ready; don't hold them back for a particular release.</p>
+<h4 id="releases">Releases</h4>
+<p>Development is continuous and involves several teams and external contributors, so releases are not tied to fixed schedules or predefined scopes. For each release, the <code>genomic-medicine-sweden/nallo-devs</code> team agrees on a release responsible. That person decides when a release is warranted and what it should contain. GitHub Milestones may be used to communicate planned scope, but contributors don't need to assign their changes to milestones.</p>
+<p>Small releases can be made directly from <code>dev</code> following the <a href="https://nf-co.re/docs/checklists/pipeline_release">nf-core release procedure</a>. For releases that need a stabilization period or more extensive testing, use a release branch.</p>
+<p>After any release or patch, merge <code>main</code> back into <code>dev</code> so that no fixes are lost. Prefer merges over cherry-picking to keep a clear relationship between branches.</p>
+<h5 id="release-branches">Release branches</h5>
+<ol>
+<li>Create <code>release/&lt;version&gt;</code> from the agreed commit on <code>dev</code>.</li>
+<li>On the release branch, bump the version (<code>nf-core pipelines bump-version &lt;version&gt;</code>) and set the release date in <code>CHANGELOG.md</code>.</li>
+<li>On <code>dev</code>, bump to the next development version (e.g. <code>0.15.0dev</code>) and add a new section to the top of <code>CHANGELOG.md</code>. Changelog entries for PRs merged to <code>dev</code> from then on go in this new section.</li>
+<li>Test and validate on the release branch. Only bug fixes and release-specific adjustments go into the release branch, with changelog entries in the release's section. Features and other improvements target <code>dev</code>.</li>
+<li>Once approved, open a PR from <code>release/&lt;version&gt;</code> to <code>main</code>, merge it and create the GitHub release.</li>
+<li>Merge <code>main</code> back into <code>dev</code>, keeping the development version from <code>dev</code> on conflicts, and delete the release branch.</li>
+</ol>
+<p>Fixes from the release branch can also be merged into <code>dev</code> before the release if they are needed there earlier. Release branches should stay short-lived and must not turn into parallel development branches.</p>
 <h3 id="adding-new-tools">Adding new tools</h3>
 <h4 id="1-update-citations">1. Update citations</h4>
 <p>When adding a new tool to the pipeline, update <code>assets/software_references.yml</code> with the citation and bibliography.</p>
