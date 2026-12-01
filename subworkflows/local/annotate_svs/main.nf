@@ -109,7 +109,7 @@ workflow ANNOTATE_SVS {
                 ch_vep_indexed.join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true).join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true).combine(ch_annotsv_columns).combine(ch_annotsv_header).map { meta, vcf, tbi, table, index, columns, header -> [meta, vcf, tbi, table, index, columns, header, []] }
             )
             ch_annotated_vcf = BCFTOOLS_ANNOTATE.out.vcf
-            ch_annotated_tbi = BCFTOOLS_ANNOTATE.out.tbi
+            ch_annotated_tbi = BCFTOOLS_ANNOTATE.out.index
         }
     }
 
