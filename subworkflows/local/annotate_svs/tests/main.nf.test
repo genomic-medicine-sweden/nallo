@@ -249,7 +249,7 @@ nextflow_workflow {
 
     }
 
-    test("Stub AnnotSV merges selected INFO fields and emits a new index") {
+    test("Stub AnnotSV emits a new VCF and index when INFO fields are selected") {
 
         tag "annotate_svs"
         options "-stub"
