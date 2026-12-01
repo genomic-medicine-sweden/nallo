@@ -1,7 +1,7 @@
 {
     "samplesheet_multisample_ubam | --sv_callers sniffles1,debreak --sv_callers_to_run sniffles,sniffles1,debreak --phaser whatshap": {
         "content": [
-            424,
+            430,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -77,7 +77,10 @@
                 "CSVTK_CONCAT": {
                     "csvtk": "0.37.0"
                 },
-                "CSVTK_JOIN": {
+                "CSVTK_JOIN_REGION_GENES": {
+                    "csvtk": "0.37.0"
+                },
+                "CSVTK_JOIN_REGION_LABELS": {
                     "csvtk": "0.37.0"
                 },
                 "CSVTK_MUTATE2": {
@@ -132,6 +135,18 @@
                     "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_METHBAT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_REGION_GENES": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_REGION_LABELS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_REGION_VALUES": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_STRIP_CONTIG_HEADER": {
@@ -1365,15 +1380,15 @@
                 
             ]
         ],
-        "timestamp": "2026-12-01T10:07:46.564976027",
+        "timestamp": "2026-12-01T17:13:41.366823903",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     },
     "samplesheet_multisample_ubam": {
         "content": [
-            436,
+            442,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -1452,7 +1467,10 @@
                 "CSVTK_CONCAT": {
                     "csvtk": "0.37.0"
                 },
-                "CSVTK_JOIN": {
+                "CSVTK_JOIN_REGION_GENES": {
+                    "csvtk": "0.37.0"
+                },
+                "CSVTK_JOIN_REGION_LABELS": {
                     "csvtk": "0.37.0"
                 },
                 "CSVTK_MUTATE2": {
@@ -1510,6 +1528,18 @@
                     "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_METHBAT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_REGION_GENES": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_REGION_LABELS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_REGION_VALUES": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_STRIP_CONTIG_HEADER": {
@@ -2773,10 +2803,10 @@
                 
             ]
         ],
-        "timestamp": "2026-12-01T10:11:36.841903184",
+        "timestamp": "2026-12-01T17:18:41.845779707",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     }
 }

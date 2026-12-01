@@ -1,7 +1,7 @@
 {
     "test profile | --target_regions null --alignment_output_format cram": {
         "content": [
-            229,
+            233,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -80,7 +80,10 @@
                 "CSVTK_CONCAT": {
                     "csvtk": "0.37.0"
                 },
-                "CSVTK_JOIN": {
+                "CSVTK_JOIN_REGION_GENES": {
+                    "csvtk": "0.37.0"
+                },
+                "CSVTK_JOIN_REGION_LABELS": {
                     "csvtk": "0.37.0"
                 },
                 "CSVTK_MUTATE2": {
@@ -135,6 +138,18 @@
                     "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_METHBAT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_REGION_GENES": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_REGION_LABELS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_REGION_VALUES": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_STRIP_CONTIG_HEADER": {
@@ -817,7 +832,7 @@
                 ]
             ],
             [
-
+                
             ],
             [
                 [
@@ -866,13 +881,13 @@
                 ]
             ],
             [
-
+                
             ]
         ],
-        "timestamp": "2026-11-17T14:57:35.939128171",
+        "timestamp": "2026-12-01T17:28:29.239451911",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.3"
         }
     }
 }
