@@ -33,9 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Module updates
 
-| Tool       | Old version | New version |
-| ---------- | ----------- | ----------- |
-| modkit/dmr |             | 0.6.4       |
+| Tool            | Old version | New version |
+| --------------- | ----------- | ----------- |
+| modkit/dmr      |             | 0.6.4       |
 | annotsv/annotsv |             | 3.5.10      |
 
 ## 0.13.0 - [2026-11-24]
