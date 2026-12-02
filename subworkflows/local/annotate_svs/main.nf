@@ -1,10 +1,12 @@
-include { ANNOTSV_ANNOTSV                    } from '../../../modules/nf-core/annotsv/annotsv/main'
-include { SVDB_QUERY                         } from '../../../modules/nf-core/svdb/query/main'
-include { ENSEMBLVEP_VEP as ENSEMBLVEP_SV    } from '../../../modules/nf-core/ensemblvep/vep/main'
-include { GAWK as GAWK_SELECT_ANNOTSV_FIELDS } from '../../../modules/nf-core/gawk/main'
-include { CSVTK_SORT                         } from '../../../modules/nf-core/csvtk/sort/main'
-include { HTSLIB_BGZIPTABIX                  } from '../../../modules/nf-core/htslib/bgziptabix/main'
-include { BCFTOOLS_ANNOTATE                  } from '../../../modules/nf-core/bcftools/annotate/main'
+include { ANNOTSV_ANNOTSV                                     } from '../../../modules/nf-core/annotsv/annotsv/main'
+include { SVDB_QUERY                                          } from '../../../modules/nf-core/svdb/query/main'
+include { ENSEMBLVEP_VEP as ENSEMBLVEP_SV                     } from '../../../modules/nf-core/ensemblvep/vep/main'
+include { VCFEXPRESS as VCFEXPRESS_ADD_ANNOTSV_KEY            } from '../../../modules/nf-core/vcfexpress/main'
+include { GAWK as GAWK_SELECT_ANNOTSV_FIELDS                  } from '../../../modules/nf-core/gawk/main'
+include { CSVTK_SORT                                          } from '../../../modules/nf-core/csvtk/sort/main'
+include { HTSLIB_BGZIPTABIX                                   } from '../../../modules/nf-core/htslib/bgziptabix/main'
+include { BCFTOOLS_ANNOTATE as BCFTOOLS_IMPORT_ANNOTSV_FIELDS } from '../../../modules/nf-core/bcftools/annotate/main'
+include { BCFTOOLS_ANNOTATE as BCFTOOLS_STRIP_ANNOTSV_KEY     } from '../../../modules/nf-core/bcftools/annotate/main'
 
 workflow ANNOTATE_SVS {
     take:
@@ -53,9 +55,21 @@ workflow ANNOTATE_SVS {
     ch_annotated_tbi = ENSEMBLVEP_SV.out.tbi
 
     if (val_annotate_annotsv) {
-        ch_vep_indexed = ENSEMBLVEP_SV.out.vcf.join(ENSEMBLVEP_SV.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+        if (val_annotsv_info_fields) {
+            VCFEXPRESS_ADD_ANNOTSV_KEY(
+                ENSEMBLVEP_SV.out.vcf,
+                file("${projectDir}/assets/vcf_express_annotsv_key_prelude.lua", checkIfExists: true),
+                'vcf.gz',
+            )
+            ch_annotsv_input = VCFEXPRESS_ADD_ANNOTSV_KEY.out.vcf.map { meta, vcf -> [meta, vcf, [], []] }
+        }
+        else {
+            ch_annotsv_input = ENSEMBLVEP_SV.out.vcf
+                .join(ENSEMBLVEP_SV.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+                .map { meta, vcf, tbi -> [meta, vcf, tbi, []] }
+        }
         ANNOTSV_ANNOTSV(
-            ch_vep_indexed.map { meta, vcf, tbi -> [meta, vcf, tbi, []] },
+            ch_annotsv_input,
             ch_annotsv_annotations,
             [[], []],
             [[], []],
@@ -71,12 +85,12 @@ workflow ANNOTATE_SVS {
                 .collectFile(name: 'header.txt', newLine: true)
                 .first()
 
-            def column_names = ['CHROM', 'POS', 'REF', 'ALT', '~ID'] + info_fields.collect { field -> "+INFO/${field}" }
+            def column_names = ['CHROM', 'POS', '~STR'] + info_fields.collect { field -> "+INFO/${field}" }
             ch_annotsv_columns = channel.value(column_names.join('\n'))
                 .collectFile(name: 'columns.txt', newLine: true)
                 .first()
 
-            def required_columns = ['Annotation_mode', 'SV_chrom', 'SV_start', 'REF', 'ALT', 'ID'] + info_fields
+            def required_columns = ['Annotation_mode', 'INFO'] + info_fields
             ch_annotsv_for_import = ANNOTSV_ANNOTSV.out.tsv.map { meta, tsv ->
                 def header = tsv.withReader { reader -> reader.readLine() }
                 if (header) {
@@ -90,7 +104,7 @@ workflow ANNOTATE_SVS {
 
             def selected_fields = info_fields.join(',')
             GAWK_SELECT_ANNOTSV_FIELDS(
-                ENSEMBLVEP_SV.out.vcf.join(ch_annotsv_for_import, failOnMismatch: true, failOnDuplicate: true).map { meta, vcf, tsv -> [meta + [annotsv_info_fields: selected_fields], [vcf, tsv], 'tsv'] },
+                VCFEXPRESS_ADD_ANNOTSV_KEY.out.vcf.join(ch_annotsv_for_import, failOnMismatch: true, failOnDuplicate: true).map { meta, vcf, tsv -> [meta + [annotsv_info_fields: selected_fields], [vcf, tsv], 'tsv'] },
                 [],
                 false,
             )
@@ -105,11 +119,14 @@ workflow ANNOTATE_SVS {
                 true,
                 'tsv',
             )
-            BCFTOOLS_ANNOTATE(
-                ch_vep_indexed.join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true).join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true).combine(ch_annotsv_columns).combine(ch_annotsv_header).map { meta, vcf, tbi, table, index, columns, header -> [meta, vcf, tbi, table, index, columns, header, []] }
+            BCFTOOLS_IMPORT_ANNOTSV_FIELDS(
+                VCFEXPRESS_ADD_ANNOTSV_KEY.out.vcf.join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true).join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true).combine(ch_annotsv_columns).combine(ch_annotsv_header).map { meta, vcf, table, index, columns, header -> [meta, vcf, [], table, index, columns, header, []] }
             )
-            ch_annotated_vcf = BCFTOOLS_ANNOTATE.out.vcf
-            ch_annotated_tbi = BCFTOOLS_ANNOTATE.out.index
+            BCFTOOLS_STRIP_ANNOTSV_KEY(
+                BCFTOOLS_IMPORT_ANNOTSV_FIELDS.out.vcf.join(BCFTOOLS_IMPORT_ANNOTSV_FIELDS.out.index, failOnMismatch: true, failOnDuplicate: true).map { meta, vcf, tbi -> [meta, vcf, tbi, [], [], [], [], []] }
+            )
+            ch_annotated_vcf = BCFTOOLS_STRIP_ANNOTSV_KEY.out.vcf
+            ch_annotated_tbi = BCFTOOLS_STRIP_ANNOTSV_KEY.out.index
         }
     }
 

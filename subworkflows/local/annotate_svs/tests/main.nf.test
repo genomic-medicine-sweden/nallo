@@ -243,6 +243,7 @@ nextflow_workflow {
                 { assert workflow.out.vcf.size() == 1 },
                 { assert workflow.out.tbi.size() == 1 },
                 { assert workflow.trace.succeeded().any { task -> task.name.contains('ANNOTSV_ANNOTSV') } },
+                { assert !workflow.trace.succeeded().any { task -> task.name.contains('VCFEXPRESS_ADD_ANNOTSV_KEY') } },
                 { assert file(workflow.out.vcf[0][1]).name == 'test.vcf.gz' },
             )
         }

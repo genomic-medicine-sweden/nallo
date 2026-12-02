@@ -99,7 +99,9 @@ nextflow_pipeline {
             assertAll(
                 { assert workflow.success },
                 { assert versions.containsKey('ANNOTSV_ANNOTSV') },
-                { assert versions.containsKey('BCFTOOLS_ANNOTATE') },
+                { assert versions.containsKey('VCFEXPRESS_ADD_ANNOTSV_KEY') },
+                { assert versions.containsKey('BCFTOOLS_IMPORT_ANNOTSV_FIELDS') },
+                { assert versions.containsKey('BCFTOOLS_STRIP_ANNOTSV_KEY') },
                 { assert stable_name.contains('svs/family/FAM/FAM_svs_annotated_research.vcf.gz') },
                 { assert stable_name.contains('svs/family/FAM/FAM_svs_annotated_research.vcf.gz.tbi') },
                 { assert !stable_name.any { name -> name.startsWith('svs/family/FAM/') && name.endsWith('.tsv') } },

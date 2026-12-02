@@ -492,7 +492,7 @@ The following additional files are required:
 
 To enable AnnotSV, pass `--annotsv_annotations /path/to/Annotations` with the directory containing the installed [AnnotSV human annotations](https://github.com/lgmgeo/AnnotSV#quick-installation) for GRCh38. AnnotSV runs on each family's VEP-annotated SV VCF before clinical filtering and ranking. The TSV reports are available in the AnnotSV task work directory. AnnotSV is disabled when the option is omitted or `--skip_sv_annotation` is set.
 
-To copy selected annotations from the whole-variant (`full`) TSV rows to the family SV VCF, pass `--annotsv_info_fields ACMG_class`. Separate multiple column names with commas, for example `ACMG_class,AnnotSV_ranking_score`. Nallo defines new INFO fields as scalar strings and keeps existing INFO definitions. Nallo aligns `chr` prefixes with the input VCF before matching. Shifts in coordinates or changes to alleles, such as those from rescued breakends or sequence-resolved deletions, can still prevent a match.
+To copy selected annotations from the whole-variant (`full`) TSV rows to the family SV VCF, pass `--annotsv_info_fields ACMG_class`. Separate multiple column names with commas, for example `ACMG_class,AnnotSV_ranking_score`. Nallo uses a temporary record key so changes AnnotSV makes to positions or alleles do not interfere with the import. The output preserves the VEP SV records and adds the selected annotations as scalar String INFO fields, keeping existing INFO definitions and values. Nallo skips inferred partner breakpoints (`BNDrescue`) and warns if a record has multiple eligible `full` rows.
 
 The SVDB matching settings used when annotating against the databases are set with the parameters below.
 

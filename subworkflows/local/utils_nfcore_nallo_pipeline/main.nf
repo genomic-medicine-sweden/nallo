@@ -455,6 +455,9 @@ def validateAnnotSVInfoFields(info_fields, annotations) {
     if (!(info_fields ==~ /\s*[A-Za-z_][A-Za-z0-9_.]*(\s*,\s*[A-Za-z_][A-Za-z0-9_.]*)*\s*/)) {
         error("--annotsv_info_fields must contain a comma-delimited list of valid INFO IDs.")
     }
+    if (info_fields =~ /(^|,)\s*NALLO_ANNOTSV_KEY\s*(,|$)/) {
+        error("NALLO_ANNOTSV_KEY is reserved for matching AnnotSV records and cannot be selected in --annotsv_info_fields.")
+    }
 }
 
 //
