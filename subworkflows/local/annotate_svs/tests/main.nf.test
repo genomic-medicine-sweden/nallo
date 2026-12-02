@@ -131,7 +131,7 @@ nextflow_workflow {
 
         when {
             params {
-                vep_buffer_size_sv = '--buffer_size 50'
+                vep_buffer_size_sv = 50
                 extra_vep_options_sv = ''
             }
             workflow {
