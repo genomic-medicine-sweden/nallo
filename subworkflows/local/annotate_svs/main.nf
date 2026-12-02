@@ -77,6 +77,7 @@ workflow ANNOTATE_SVS {
         )
 
         if (val_annotsv_info_fields) {
+            // Write one INFO header row per selected annotsv field for bcftools annotate.
             def info_fields = val_annotsv_info_fields.split(',').collect { field -> field.trim() }.unique()
             def header_lines = info_fields.collect { field ->
                 "##INFO=<ID=${field},Number=1,Type=String,Description=\"Annotation sourced from AnnotSV TSV\">"
@@ -85,11 +86,14 @@ workflow ANNOTATE_SVS {
                 .collectFile(name: 'header.txt', newLine: true)
                 .first()
 
+            // Define the columns to match on and INFO fields to import with bcftools annotate.
             def column_names = ['CHROM', 'POS', '~STR'] + info_fields.collect { field -> "+INFO/${field}" }
             ch_annotsv_columns = channel.value(column_names.join('\n'))
                 .collectFile(name: 'columns.txt', newLine: true)
                 .first()
 
+            // Check that each non-empty AnnotSV report has the match and selected annotation columns.
+            // Pass empty reports through so the import can produce a table with just a header.
             def required_columns = ['Annotation_mode', 'INFO'] + info_fields
             ch_annotsv_for_import = ANNOTSV_ANNOTSV.out.tsv.map { meta, tsv ->
                 def header = tsv.withReader { reader -> reader.readLine() }
@@ -102,9 +106,15 @@ workflow ANNOTATE_SVS {
                 [meta, tsv]
             }
 
+            // Pair each family VCF carrying temporary record keys with its AnnotSV report.
+            // Pass the selected INFO fields in metadata so GAWK can build the import TSV.
             def selected_fields = info_fields.join(',')
+            ch_gawk_select_annotsv_fields_in = VCFEXPRESS_ADD_ANNOTSV_KEY.out.vcf
+                .join(ch_annotsv_for_import, failOnMismatch: true, failOnDuplicate: true)
+                .map { meta, vcf, tsv -> [meta + [annotsv_info_fields: selected_fields], [vcf, tsv], 'tsv'] }
+
             GAWK_SELECT_ANNOTSV_FIELDS(
-                VCFEXPRESS_ADD_ANNOTSV_KEY.out.vcf.join(ch_annotsv_for_import, failOnMismatch: true, failOnDuplicate: true).map { meta, vcf, tsv -> [meta + [annotsv_info_fields: selected_fields], [vcf, tsv], 'tsv'] },
+                ch_gawk_select_annotsv_fields_in,
                 [],
                 false,
             )
@@ -119,12 +129,24 @@ workflow ANNOTATE_SVS {
                 true,
                 'tsv',
             )
-            BCFTOOLS_IMPORT_ANNOTSV_FIELDS(
-                VCFEXPRESS_ADD_ANNOTSV_KEY.out.vcf.join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true).join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true).combine(ch_annotsv_columns).combine(ch_annotsv_header).map { meta, vcf, table, index, columns, header -> [meta, vcf, [], table, index, columns, header, []] }
-            )
+
+            ch_import_annotsv_fields_in = VCFEXPRESS_ADD_ANNOTSV_KEY.out.vcf
+                .join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true)
+                .join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true)
+                .combine(ch_annotsv_columns)
+                .combine(ch_annotsv_header)
+                .map { meta, vcf, table, index, columns, header -> [meta, vcf, [], table, index, columns, header, []] }
+
+            BCFTOOLS_IMPORT_ANNOTSV_FIELDS(ch_import_annotsv_fields_in)
+
+            ch_strip_annotsv_key_in = BCFTOOLS_IMPORT_ANNOTSV_FIELDS.out.vcf
+                .join(BCFTOOLS_IMPORT_ANNOTSV_FIELDS.out.index, failOnMismatch: true, failOnDuplicate: true)
+                .map { meta, vcf, tbi -> [meta, vcf, tbi, [], [], [], [], []] }
+
             BCFTOOLS_STRIP_ANNOTSV_KEY(
-                BCFTOOLS_IMPORT_ANNOTSV_FIELDS.out.vcf.join(BCFTOOLS_IMPORT_ANNOTSV_FIELDS.out.index, failOnMismatch: true, failOnDuplicate: true).map { meta, vcf, tbi -> [meta, vcf, tbi, [], [], [], [], []] }
+                ch_strip_annotsv_key_in
             )
+
             ch_annotated_vcf = BCFTOOLS_STRIP_ANNOTSV_KEY.out.vcf
             ch_annotated_tbi = BCFTOOLS_STRIP_ANNOTSV_KEY.out.index
         }
