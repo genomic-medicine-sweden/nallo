@@ -2230,7 +2230,7 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </tr>
 <tr>
 <td><code>extra_vep_options_snv</code></td>
-<td><strong>Optional</strong>: Options appended to the VEP core command for nuclear SNV annotation. Defaults to standard enrichment annotations including SIFT and PolyPhen. To add plugins (e.g. CADD, SpliceAI), supply the default flags plus your additions (e.g. <code>'--buffer_size 20000 ... --plugin CADD,snv.tsv.gz'</code>). Plugin files must be included in <code>vep_plugin_files</code>.</td>
+<td><strong>Optional</strong>: Options appended to the VEP core command for nuclear SNV annotation. Defaults to standard enrichment annotations including SIFT and PolyPhen. To add plugins (e.g. CADD, SpliceAI), supply the default flags plus your additions (e.g. <code>'--appris --biotype ... --plugin CADD,snv.tsv.gz'</code>). Plugin files must be included in <code>vep_plugin_files</code>.</td>
 </tr>
 <tr>
 <td><code>extra_vep_options_snv_mito</code></td>
@@ -2239,6 +2239,23 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 <tr>
 <td><code>variant_consequences_snvs</code></td>
 <td>A list of SO terms listed in the order of severity from most severe to lease severe for annotating genomic and mitochondrial SNVs. Sample file <a href="https://github.com/nf-core/test-datasets/blob/raredisease/reference/variant_consequences_v2.txt">here</a>. You can learn more about these terms <a href="https://ensembl.org/info/genome/variation/prediction/predicted_data.html">here</a></td>
+</tr>
+</tbody>
+</table>
+<p>Below are parameters specific to VEP:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vep_buffer_size_snv</code></td>
+<td>The number of variants VEP reads into memory at once (<code>--buffer_size</code>) when annotating nuclear and mitochondrial SNVs. Lowering it reduces memory usage at the cost of speed.</td>
+<td><code>20000</code></td>
 </tr>
 </tbody>
 </table>
@@ -2319,6 +2336,23 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 <tr>
 <td><code>variant_consequences_svs</code></td>
 <td>A list of SO terms listed in the order of severity from most severe to lease severe for annotating SVs. Sample file <a href="https://github.com/nf-core/test-datasets/blob/raredisease/reference/variant_consequences_v2.txt">here</a>. You can learn more about these terms <a href="https://ensembl.org/info/genome/variation/prediction/predicted_data.html">here</a></td>
+</tr>
+</tbody>
+</table>
+<p>Below are parameters specific to VEP:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vep_buffer_size_sv</code></td>
+<td>The number of variants VEP reads into memory at once (<code>--buffer_size</code>) when annotating SVs. Lowering it reduces memory usage at the cost of speed.</td>
+<td><code>100</code></td>
 </tr>
 </tbody>
 </table>

@@ -1784,6 +1784,22 @@
 <td></td>
 </tr>
 <tr>
+<td><code>vep_buffer_size_snv</code></td>
+<td>The number of variants VEP reads into memory at once (<code>--buffer_size</code>) when annotating SNVs</td>
+<td><code>integer</code></td>
+<td>20000</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vep_buffer_size_sv</code></td>
+<td>The number of variants VEP reads into memory at once (<code>--buffer_size</code>) when annotating SVs</td>
+<td><code>integer</code></td>
+<td>100</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
 <td><code>vep_plugin_files</code></td>
 <td>Path to a CSV/TSV/JSON/YAML file with vep_files as header, and then paths to vep plugin files. Paths to pLI_values.txt and LoFtool_scores.txt are required for SNV annotation; only pLI_values.txt is required for SV annotation.</td>
 <td><code>string</code></td>
@@ -1899,7 +1915,7 @@
 <td><code>extra_vep_options_snv</code></td>
 <td>Options appended to the VEP core command for nuclear SNV annotation. The default enables standard enrichment annotations. To add plugins such as CADD or SpliceAI, supply the default flags plus your additions. Plugin files must be included in <code>vep_plugin_files</code>.</td>
 <td><code>string</code></td>
-<td>--buffer_size 20000 --appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --humdiv --no_progress --numbers --polyphen p --protein --regulatory --sift p --symbol --tsl --uniprot --no_stats</td>
+<td>--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --humdiv --no_progress --numbers --polyphen p --protein --regulatory --sift p --symbol --tsl --uniprot --no_stats</td>
 <td></td>
 <td></td>
 </tr>
@@ -1907,7 +1923,7 @@
 <td><code>extra_vep_options_snv_mito</code></td>
 <td>Options appended to the VEP core command for mitochondrial SNV annotation. Nuclear-specific flags (--sift, --polyphen, --humdiv) are excluded. To add MT-specific plugins such as gnomADMt, supply the default flags plus your additions. Plugin files must be included in <code>vep_plugin_files</code>.</td>
 <td><code>string</code></td>
-<td>--appris --biotype --buffer_size 20000 --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats</td>
+<td>--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats</td>
 <td></td>
 <td></td>
 </tr>
@@ -1915,7 +1931,7 @@
 <td><code>extra_vep_options_sv</code></td>
 <td>Options appended to the VEP core command for SV annotation. The default enables standard enrichment annotations. To add plugins, supply the default flags plus your additions. Plugin files must be included in <code>vep_plugin_files</code>.</td>
 <td><code>string</code></td>
-<td>--appris --biotype --buffer_size 100 --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats</td>
+<td>--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats</td>
 <td></td>
 <td></td>
 </tr>
