@@ -5,8 +5,8 @@
 #    even when AnnotSV reports a different position.
 #
 # 2. Read the AnnotSV TSV report next. For each eligible full row, use the copied
-#    key in INFO to look up the original coordinates and append the selected annotations.
-#    If key 42 maps to chr1:100 and has ACMG_class=3, write chr1, 100, 42, and 3.
+#    key in INFO to look up the original VCF coordinates and append the selected annotations.
+#    E.g. If NALLO_ANNOTSV_KEY=42 maps to chr1:100 and has ACMG_class=3, write chr1, 100, 42, and 3.
 BEGIN {
 	OFS = FS
 	count = split(fields, selected, ",")
