@@ -154,8 +154,11 @@
     },
     "Test skip sex check - multisample": {
         "content": [
-            174,
+            159,
             {
+                "ANNOTATE_METHYLATION_REGIONS": {
+                    "annotate_methylation_regions": "1.0.0"
+                },
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
                 },
@@ -209,21 +212,6 @@
                 "CRAMINO": {
                     "cramino": "2.0.0"
                 },
-                "CSVTK_CONCAT": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_REGION_GENES": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_REGION_LABELS": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_MUTATE2": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_SORT": {
-                    "csvtk": "0.37.0"
-                },
                 "DEEPVARIANT_RUNDEEPVARIANT": {
                     "deepvariant": "1.10.0"
                 },
@@ -242,15 +230,6 @@
                     "gawk": "5.3.1"
                 },
                 "GAWK_METHBAT_REGIONS": {
-                    "gawk": "5.3.1"
-                },
-                "GAWK_REGION_GENES": {
-                    "gawk": "5.3.1"
-                },
-                "GAWK_REGION_LABELS": {
-                    "gawk": "5.3.1"
-                },
-                "GAWK_REGION_VALUES": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_STRIP_CONTIG_HEADER": {
@@ -519,7 +498,7 @@
                 "visualization_tracks/HG004/HG004_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-01T18:02:22.761286606",
+        "timestamp": "2026-12-02T20:37:02.595090097",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"

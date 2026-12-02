@@ -1,8 +1,11 @@
 {
     "test profile | --target_regions null --alignment_output_format cram": {
         "content": [
-            233,
+            226,
             {
+                "ANNOTATE_METHYLATION_REGIONS": {
+                    "annotate_methylation_regions": "1.0.0"
+                },
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
                 },
@@ -77,21 +80,6 @@
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
                 },
-                "CSVTK_CONCAT": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_REGION_GENES": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_JOIN_REGION_LABELS": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_MUTATE2": {
-                    "csvtk": "0.37.0"
-                },
-                "CSVTK_SORT": {
-                    "csvtk": "0.37.0"
-                },
                 "CUSTOM_ADDMOSTSEVERECONSEQUENCE": {
                     "addmostsevereconsequence": "1.2.0",
                     "bgzip": 1.21
@@ -141,15 +129,6 @@
                     "gawk": "5.3.1"
                 },
                 "GAWK_METHBAT_REGIONS": {
-                    "gawk": "5.3.1"
-                },
-                "GAWK_REGION_GENES": {
-                    "gawk": "5.3.1"
-                },
-                "GAWK_REGION_LABELS": {
-                    "gawk": "5.3.1"
-                },
-                "GAWK_REGION_VALUES": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_STRIP_CONTIG_HEADER": {
@@ -884,7 +863,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-01T17:28:29.239451911",
+        "timestamp": "2026-12-02T20:28:25.329209664",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
