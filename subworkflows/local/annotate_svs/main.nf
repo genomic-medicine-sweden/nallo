@@ -115,7 +115,7 @@ workflow ANNOTATE_SVS {
 
             GAWK_SELECT_ANNOTSV_FIELDS(
                 ch_gawk_select_annotsv_fields_in,
-                [],
+                file("${projectDir}/assets/select_annotsv_fields.awk", checkIfExists: true),
                 false,
             )
             CSVTK_SORT(
