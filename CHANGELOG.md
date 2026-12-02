@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Changed `--skip_methylation_annotation` to default to `false` whenever a methylation caller runs (previously only methbat); methylation annotation now requires phasing and `--methylation_regions`
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed methbat and modkit dmr to measure each region of `--methylation_regions` once (named `chrom:start-end`); region labels and `--methbat_map` genes are added afterwards, each label with its own gene
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed `--methbat_map` to be required for methylation annotation with any methylation caller
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Replaced the `gawk` and `csvtk` steps of `ANNOTATE_METHYLATION` with local module `ANNOTATE_METHYLATION_REGIONS`; output tables are unchanged
 
 ### Removed
 
@@ -36,9 +37,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Module updates
 
-| Tool       | Old version | New version |
-| ---------- | ----------- | ----------- |
-| modkit/dmr |             | 0.6.4       |
+| Tool          | Old version | New version |
+| ------------- | ----------- | ----------- |
+| modkit/dmr    |             | 0.6.4       |
+| csvtk/concat  | 0.37.0      |             |
+| csvtk/join    | 0.37.0      |             |
+| csvtk/mutate2 | 0.37.0      |             |
+| csvtk/sort    | 0.37.0      |             |
 
 ## 0.13.0 - [2026-11-24]
 

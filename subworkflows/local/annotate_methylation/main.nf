@@ -1,11 +1,4 @@
-include { CSVTK_CONCAT                           } from '../../../modules/nf-core/csvtk/concat/main'
-include { CSVTK_JOIN as CSVTK_JOIN_REGION_GENES  } from '../../../modules/nf-core/csvtk/join/main'
-include { CSVTK_JOIN as CSVTK_JOIN_REGION_LABELS } from '../../../modules/nf-core/csvtk/join/main'
-include { CSVTK_MUTATE2                          } from '../../../modules/nf-core/csvtk/mutate2/main'
-include { CSVTK_SORT                             } from '../../../modules/nf-core/csvtk/sort/main'
-include { GAWK as GAWK_REGION_GENES              } from '../../../modules/nf-core/gawk/main'
-include { GAWK as GAWK_REGION_LABELS             } from '../../../modules/nf-core/gawk/main'
-include { GAWK as GAWK_REGION_VALUES             } from '../../../modules/nf-core/gawk/main'
+include { ANNOTATE_METHYLATION_REGIONS } from '../../../modules/local/annotate_methylation_regions/main'
 
 workflow ANNOTATE_METHYLATION {
     take:
@@ -15,65 +8,27 @@ workflow ANNOTATE_METHYLATION {
     ch_map              // channel: [mandatory] [ val(meta), path(tsv) ]
 
     main:
-    // Per run: labels and genes
-    GAWK_REGION_LABELS(
-        ch_regions.map { meta, tsv -> [meta, tsv, 'tsv'] },
-        [],
-        false,
-    )
-
-    // Regions first: read as ARGV[1]
-    GAWK_REGION_GENES(
-        ch_regions.combine(ch_map).map { meta, regions, _meta_map, map -> [meta, [regions, map], 'tsv'] },
-        [],
-        false,
-    )
-
-    // Per sample: values -> labels -> sample_id -> genes
-    ch_region_values = ch_methbat_profiles
-        .map { meta, profile -> [meta + [methylation_caller: 'methbat'], profile] }
+    // One table per family and caller
+    ch_annotate_input = ch_methbat_profiles
+        .map { meta, profile -> [[id: meta.family_id, methylation_caller: 'methbat'], meta.id, profile] }
         .mix(
-            ch_modkit_dmr.map { meta, dmr -> [meta + [methylation_caller: 'modkit'], dmr] }
+            ch_modkit_dmr.map { meta, dmr -> [[id: meta.family_id, methylation_caller: 'modkit'], meta.id, dmr] }
         )
-
-    GAWK_REGION_VALUES(
-        ch_region_values.map { meta, values -> [meta, values, 'tsv'] },
-        [],
-        false,
-    )
-
-    CSVTK_JOIN_REGION_LABELS(
-        GAWK_REGION_VALUES.out.output.combine(GAWK_REGION_LABELS.out.output).map { meta, values, _meta_labels, labels -> [meta, [labels, values]] }
-    )
-
-    CSVTK_MUTATE2(
-        CSVTK_JOIN_REGION_LABELS.out.out_file,
-        'tsv',
-        'tsv',
-    )
-
-    CSVTK_JOIN_REGION_GENES(
-        CSVTK_MUTATE2.out.output.combine(GAWK_REGION_GENES.out.output).map { meta, values, _meta_genes, genes -> [meta, [values, genes]] }
-    )
-
-    ch_annotated_per_family = CSVTK_JOIN_REGION_GENES.out.out_file
-        .map { meta, annotated ->
-            [[id: meta.family_id, methylation_caller: meta.methylation_caller], annotated]
-        }
         .groupTuple()
+        .combine(ch_regions)
+        .combine(ch_map)
+        .multiMap { meta, samples, values, meta_regions, regions, meta_map, map ->
+            values: [meta, samples, values]
+            regions: [meta_regions, regions]
+            map: [meta_map, map]
+        }
 
-    CSVTK_CONCAT(
-        ch_annotated_per_family,
-        'tsv',
-        'tsv',
-    )
-
-    CSVTK_SORT(
-        CSVTK_CONCAT.out.csv,
-        'tsv',
-        'tsv',
+    ANNOTATE_METHYLATION_REGIONS(
+        ch_annotate_input.values,
+        ch_annotate_input.regions,
+        ch_annotate_input.map,
     )
 
     emit:
-    methylation_annotation = CSVTK_SORT.out.sorted // channel: [ val(meta), path(tsv) ]
+    methylation_annotation = ANNOTATE_METHYLATION_REGIONS.out.tsv // channel: [ val(meta), path(tsv) ]
 }
