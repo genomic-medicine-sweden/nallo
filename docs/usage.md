@@ -435,6 +435,12 @@ The following additional files are required:
 | `extra_vep_options_snv_mito`         | **Optional**: Options appended to the VEP core command for mitochondrial SNV annotation. Defaults to the same enrichment annotations as `extra_vep_options_snv` minus nuclear-only flags (`--sift`, `--polyphen`, `--humdiv`). To add MT-specific plugins (e.g. `gnomADMt` for heteroplasmy-aware allele frequencies), supply the default flags plus your additions. Plugin files must be included in `vep_plugin_files`. |
 | `variant_consequences_snvs`          | A list of SO terms listed in the order of severity from most severe to lease severe for annotating genomic and mitochondrial SNVs. Sample file [here](https://github.com/nf-core/test-datasets/blob/raredisease/reference/variant_consequences_v2.txt). You can learn more about these terms [here](https://ensembl.org/info/genome/variation/prediction/predicted_data.html)                                             |
 
+Below are parameters specific to VEP:
+
+| Parameter                        | Description                                                                                                                                                                   | Default |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| ------- |
+| `vep_buffer_size_snv`            | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating nuclear and mitochondrial SNVs. Lowering it reduces memory usage at the cost of speed. | `20000` |
+
 <sup>1</sup> Example file for input with `--vep_plugin_files`
 
 ```
@@ -453,8 +459,6 @@ sample,file
 gnomad,/path/to/gnomad.v3.1.2.echtvar.popmax.v2.zip
 cadd,/path/to/cadd.v1.6.hg38.zip
 ```
-
-The number of variants VEP reads into memory at once (`--buffer_size`) when annotating nuclear and mitochondrial SNVs is set with `--vep_buffer_size_snv` (default `20000`). Lowering it reduces memory usage at the cost of speed.
 
 !!!tip
 
@@ -492,6 +496,13 @@ The following additional files are required:
 | `extra_vep_options_sv`           | **Optional**: Options appended to the VEP core command for SV annotation. Defaults to standard enrichment annotations. To add plugins, supply the default flags plus your additions (e.g. `'--appris --biotype ... --plugin CADD,sv.tsv.gz'`). Plugin files must be included in `vep_plugin_files`.                                                |
 | `variant_consequences_svs`       | A list of SO terms listed in the order of severity from most severe to lease severe for annotating SVs. Sample file [here](https://github.com/nf-core/test-datasets/blob/raredisease/reference/variant_consequences_v2.txt). You can learn more about these terms [here](https://ensembl.org/info/genome/variation/prediction/predicted_data.html) |
 
+Below are parameters specific to VEP:
+
+| Parameter                       | Description                                                                                                                                        | Default |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------| ------- |
+| `vep_buffer_size_sv`            | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SVs. Lowering it reduces memory usage at the cost of speed. | `100`   |
+
+
 The SVDB matching settings used when annotating against the databases are set with the parameters below.
 
 | Parameter                       | Description                                                                                   | Default |
@@ -501,8 +512,6 @@ The SVDB matching settings used when annotating against the databases are set wi
 | `svdb_query_ins_distance`       | **Optional**: Maximum distance in bp between insertion positions                              | 100     |
 | `svdb_query_ins_svlen_ratio`    | **Optional**: Minimum ratio of the smaller to the larger insertion length (0-1)               | 0.5     |
 | `svdb_query_ins_seq_similarity` | **Optional**: Minimum insertion sequence similarity (0-1), 0 disables the sequence comparison | 0       |
-
-The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SVs is set with `--vep_buffer_size_sv` (default `100`). Lowering it reduces memory usage at the cost of speed.
 
 <sup>1</sup> Example file for input with `--svdb_sv_databases`:
 
