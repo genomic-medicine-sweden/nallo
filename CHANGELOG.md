@@ -12,7 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1360](https://github.com/genomic-medicine-sweden/nallo/pull/1360) - Added AnnotSV to `ANNOTATE_SVS`
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Added `--vep_buffer_size_snv` (used for both nuclear and mitochondrial SNVs) and `--vep_buffer_size_sv` to set the VEP `--buffer_size`
 
-
 ### Changed
 
 - [#1359](https://github.com/genomic-medicine-sweden/nallo/pull/1359) - Updated version to 0.14.0dev
