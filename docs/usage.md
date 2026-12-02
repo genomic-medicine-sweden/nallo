@@ -437,9 +437,9 @@ The following additional files are required:
 
 Below are parameters specific to VEP:
 
-| Parameter                        | Description                                                                                                                                                                   | Default |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| ------- |
-| `vep_buffer_size_snv`            | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating nuclear and mitochondrial SNVs. Lowering it reduces memory usage at the cost of speed. | `20000` |
+| Parameter             | Description                                                                                                                                                                   | Default |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `vep_buffer_size_snv` | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating nuclear and mitochondrial SNVs. Lowering it reduces memory usage at the cost of speed. | `20000` |
 
 <sup>1</sup> Example file for input with `--vep_plugin_files`
 
@@ -498,10 +498,9 @@ The following additional files are required:
 
 Below are parameters specific to VEP:
 
-| Parameter                       | Description                                                                                                                                        | Default |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------| ------- |
-| `vep_buffer_size_sv`            | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SVs. Lowering it reduces memory usage at the cost of speed. | `100`   |
-
+| Parameter            | Description                                                                                                                                        | Default |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `vep_buffer_size_sv` | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SVs. Lowering it reduces memory usage at the cost of speed. | `100`   |
 
 The SVDB matching settings used when annotating against the databases are set with the parameters below.
 
