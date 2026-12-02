@@ -512,7 +512,7 @@
                             "sv_caller": "hificnv",
                             "needs_reheader": false
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/testdata/hificnv_test.vcf.gz"
+                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/hificnv_test.vcf.gz"
                     ],
                     [
                         {
@@ -521,7 +521,7 @@
                             "sv_caller": "sawfish",
                             "needs_reheader": false
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/testdata/sawfish_test.vcf.gz"
+                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/sawfish_test.vcf.gz"
                     ],
                     [
                         {
@@ -568,7 +568,7 @@
                             "sv_caller": "hificnv",
                             "needs_reheader": false
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/testdata/hificnv_test.vcf.gz.tbi"
+                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/hificnv_test.vcf.gz.tbi"
                     ],
                     [
                         {
@@ -577,7 +577,7 @@
                             "sv_caller": "sawfish",
                             "needs_reheader": false
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/testdata/sawfish_test.vcf.gz.tbi"
+                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/sawfish_test.vcf.gz.tbi"
                     ],
                     [
                         {
@@ -624,7 +624,7 @@
                             "sv_caller": "hificnv",
                             "needs_reheader": false
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/testdata/hificnv_test.vcf.gz.tbi"
+                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/hificnv_test.vcf.gz.tbi"
                     ],
                     [
                         {
@@ -633,7 +633,7 @@
                             "sv_caller": "sawfish",
                             "needs_reheader": false
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/testdata/sawfish_test.vcf.gz.tbi"
+                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/sawfish_test.vcf.gz.tbi"
                     ],
                     [
                         {
@@ -680,7 +680,7 @@
                             "sv_caller": "hificnv",
                             "needs_reheader": false
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/testdata/hificnv_test.vcf.gz"
+                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/hificnv_test.vcf.gz"
                     ],
                     [
                         {
@@ -689,7 +689,7 @@
                             "sv_caller": "sawfish",
                             "needs_reheader": false
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/testdata/sawfish_test.vcf.gz"
+                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/sawfish_test.vcf.gz"
                     ],
                     [
                         {
@@ -721,10 +721,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-10T14:02:41.179554887",
+        "timestamp": "2026-12-01T19:30:04.759005917",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.3"
         }
     }
 }

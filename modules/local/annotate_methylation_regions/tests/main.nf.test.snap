@@ -1,0 +1,88 @@
+{
+    "labelled regions - 2 samples": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "FAM",
+                            "methylation_caller": "methbat"
+                        },
+                        "FAM.tsv:md5,80771701f2fb19166e904f9f7448791f"
+                    ]
+                ],
+                "1": [
+                    [
+                        "ANNOTATE_METHYLATION_REGIONS",
+                        "annotate_methylation_regions",
+                        "1.0.0"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "FAM",
+                            "methylation_caller": "methbat"
+                        },
+                        "FAM.tsv:md5,80771701f2fb19166e904f9f7448791f"
+                    ]
+                ],
+                "versions_annotate_methylation_regions": [
+                    [
+                        "ANNOTATE_METHYLATION_REGIONS",
+                        "annotate_methylation_regions",
+                        "1.0.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-02T20:15:31.843466097",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.3"
+        }
+    },
+    "labelled regions - 2 samples - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "FAM",
+                            "methylation_caller": "methbat"
+                        },
+                        "FAM.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "ANNOTATE_METHYLATION_REGIONS",
+                        "annotate_methylation_regions",
+                        "1.0.0"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "FAM",
+                            "methylation_caller": "methbat"
+                        },
+                        "FAM.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_annotate_methylation_regions": [
+                    [
+                        "ANNOTATE_METHYLATION_REGIONS",
+                        "annotate_methylation_regions",
+                        "1.0.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-02T20:15:36.859724238",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.3"
+        }
+    }
+}

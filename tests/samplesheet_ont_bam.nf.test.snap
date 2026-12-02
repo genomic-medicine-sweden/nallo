@@ -1,8 +1,11 @@
 {
     "samplesheet_ont_bam | bam entry_point | ONT singleton": {
         "content": [
-            156,
+            157,
             {
+                "ANNOTATE_METHYLATION_REGIONS": {
+                    "annotate_methylation_regions": "1.0.0"
+                },
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
                 },
@@ -315,6 +318,9 @@
                 "methylation/pileup/hg002/hg002_modkit_pileup_hp2_indexed.bed.gz",
                 "methylation/pileup/hg002/hg002_modkit_pileup_hp2_indexed.bed.gz.tbi",
                 "methylation/profile",
+                "methylation/profile/family",
+                "methylation/profile/family/hg002",
+                "methylation/profile/family/hg002/hg002_modkit_dmr_annotated.tsv",
                 "methylation/profile/sample",
                 "methylation/profile/sample/hg002",
                 "methylation/profile/sample/hg002/hg002_modkit_dmr_hp1_vs_hp2.bed",
@@ -715,7 +721,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-01T13:33:06.384233962",
+        "timestamp": "2026-12-02T20:26:45.049819711",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
