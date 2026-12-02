@@ -78,6 +78,8 @@ workflow ANNOTATE_SVS {
 
         if (val_annotsv_info_fields) {
             // Write one INFO header row per selected annotsv field for bcftools annotate.
+            // TODO: Use AnnotSV's VCF INFO definitions for the selected fields once its
+            //       VCF export works reliably.
             def info_fields = val_annotsv_info_fields.split(',').collect { field -> field.trim() }.unique()
             def header_lines = info_fields.collect { field ->
                 "##INFO=<ID=${field},Number=1,Type=String,Description=\"Annotation sourced from AnnotSV TSV\">"
