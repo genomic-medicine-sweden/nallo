@@ -447,6 +447,9 @@ def validateInputParameters(statusMap, workflowMap, workflowDependencies, fileDe
 
 def validateAnnotSVInfoFields(info_fields: String, annotations: String) {
     if (!info_fields) {
+        if (annotations) {
+            error("--annotsv_annotations requires --annotsv_info_fields.")
+        }
         return null
     }
     if (!annotations) {
