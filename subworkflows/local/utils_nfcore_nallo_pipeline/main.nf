@@ -445,7 +445,7 @@ def validateInputParameters(statusMap, workflowMap, workflowDependencies, fileDe
     validateParameterCombinations(statusMap, workflowMap, workflowDependencies, fileDependencies)
 }
 
-def validateAnnotSVInfoFields(info_fields, annotations) {
+def validateAnnotSVInfoFields(info_fields: String, annotations: String) {
     if (!info_fields) {
         return null
     }
