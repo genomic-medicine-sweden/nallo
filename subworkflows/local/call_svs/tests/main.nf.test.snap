@@ -173,7 +173,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-24T09:43:13.197292024",
+        "timestamp": "2026-11-26T13:14:38.381971811",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -185,7 +185,9 @@
                 [
                     "sv_calls_raw:",
                     {
-                        "id": "test",
+                        "id": [
+                            "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
+                        ],
                         "single_end": false,
                         "family_id": "family",
                         "sex": 1,
@@ -295,7 +297,9 @@
                 [
                     "sv_calls_raw:",
                     {
-                        "id": "test",
+                        "id": [
+                            "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
+                        ],
                         "single_end": false,
                         "family_id": "family",
                         "sex": 1,
@@ -475,7 +479,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-24T10:51:14.951127267",
+        "timestamp": "2026-11-26T13:17:32.916497817",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -487,7 +491,9 @@
                 [
                     "sv_calls_raw:",
                     {
-                        "id": "test",
+                        "id": [
+                            "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
+                        ],
                         "single_end": false,
                         "family_id": "family",
                         "sex": 1,
@@ -555,8 +561,8 @@
                             "needs_reheader": false,
                             "skip_vep_prep": true
                         },
-                        "test_1_hificnv.vcf.gz",
-                        "test_1_hificnv.vcf.gz.tbi"
+                        "test_1_tabix_hificnv.vcf.gz",
+                        "test_1_tabix_hificnv.vcf.gz.tbi"
                     ],
                     [
                         {
@@ -598,8 +604,8 @@
                             "needs_reheader": false,
                             "skip_vep_prep": true
                         },
-                        "test_2_hificnv.vcf.gz",
-                        "test_2_hificnv.vcf.gz.tbi"
+                        "test_2_tabix_hificnv.vcf.gz",
+                        "test_2_tabix_hificnv.vcf.gz.tbi"
                     ],
                     [
                         {
@@ -691,7 +697,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-24T10:05:01.851590189",
+        "timestamp": "2026-11-26T13:19:05.528298857",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -803,7 +809,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-24T08:56:35.472306146",
+        "timestamp": "2026-11-26T13:09:36.989641624",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -864,7 +870,9 @@
                 "sawfish_depth_bw": [
                     [
                         {
-                            "id": "test",
+                            "id": [
+                                "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
+                            ],
                             "family_id": "family"
                         },
                         "depth.bw:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -873,7 +881,9 @@
                 "sawfish_copynum_bedgraph": [
                     [
                         {
-                            "id": "test",
+                            "id": [
+                                "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
+                            ],
                             "family_id": "family"
                         },
                         "copynum.bedgraph:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -882,7 +892,9 @@
                 "sawfish_gc_bias_corrected_depth_bw": [
                     [
                         {
-                            "id": "test",
+                            "id": [
+                                "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
+                            ],
                             "family_id": "family"
                         },
                         "gc_bias_corrected_depth.bw:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -891,7 +903,9 @@
                 "sawfish_maf_bw": [
                     [
                         {
-                            "id": "test",
+                            "id": [
+                                "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
+                            ],
                             "family_id": "family"
                         },
                         "maf.bw:md5,d41d8cd98f00b204e9800998ecf8427e"
