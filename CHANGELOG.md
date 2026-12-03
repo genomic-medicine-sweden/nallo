@@ -29,12 +29,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Parameters
 
-| Old parameter       | New parameter                |
-| ------------------- | -----------------------------|
-| `--methbat_regions` | `--methylation_regions`      |
-|                     | `--vep_buffer_size_snv`      |
-|                     | `--vep_buffer_size_sv`       |
-|                     | `splitubam_compression_lvl`  |
+| Old parameter       | New parameter               |
+| ------------------- | --------------------------- |
+| `--methbat_regions` | `--methylation_regions`     |
+|                     | `--vep_buffer_size_snv`     |
+|                     | `--vep_buffer_size_sv`      |
+|                     | `splitubam_compression_lvl` |
 
 ### Module updates
 
