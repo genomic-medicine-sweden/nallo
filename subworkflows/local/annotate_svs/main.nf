@@ -18,7 +18,7 @@ workflow ANNOTATE_SVS {
     ch_vep_extra_files      // channel: [mandatory] [ path(files) ]
     val_annotate_annotsv    // bool: [mandatory] should AnnotSV annotate family SVs
     ch_annotsv_annotations  // channel: [optional] [ val(meta), path(annotations directory) ]
-    val_annotsv_info_fields // string: validated comma-delimited AnnotSV TSV column names to copy to INFO
+    val_annotsv_info_fields // list: validated AnnotSV TSV column names to copy to INFO
 
     main:
     ch_svdb_in = ch_sv_dbs.multiMap { filename, in_freq_info_key, in_allele_count_info_key, out_freq_info_key, out_allele_count_info_key ->
@@ -72,8 +72,7 @@ workflow ANNOTATE_SVS {
         // Write one INFO header row per selected annotsv field for bcftools annotate.
         // TODO: Use AnnotSV's VCF INFO definitions for the selected fields once its
         //       VCF export works reliably.
-        def info_fields = val_annotsv_info_fields.split(',').collect { field -> field.trim() }.unique()
-        def header_lines = info_fields.collect { field ->
+        def header_lines = val_annotsv_info_fields.collect { field ->
             "##INFO=<ID=${field},Number=1,Type=String,Description=\"Annotation sourced from AnnotSV TSV\">"
         }
         ch_annotsv_header = channel.value(header_lines.join('\n'))
@@ -81,14 +80,14 @@ workflow ANNOTATE_SVS {
             .first()
 
         // Define the columns to match on and INFO fields to import with bcftools annotate.
-        def column_names = ['CHROM', 'POS', '~STR'] + info_fields.collect { field -> "+INFO/${field}" }
+        def column_names = ['CHROM', 'POS', '~STR'] + val_annotsv_info_fields.collect { field -> "+INFO/${field}" }
         ch_annotsv_columns = channel.value(column_names.join('\n'))
             .collectFile(name: 'columns.txt', newLine: true)
             .first()
 
         // Pair each family VCF carrying temporary record keys with its AnnotSV report.
         // Pass the selected INFO fields in metadata so GAWK can build the import TSV.
-        def selected_fields = info_fields.join(',')
+        def selected_fields = val_annotsv_info_fields.join(',')
         ch_gawk_select_annotsv_fields_in = VCFEXPRESS_ADD_ANNOTSV_KEY.out.vcf
             .join(ANNOTSV_ANNOTSV.out.tsv, failOnMismatch: true, failOnDuplicate: true)
             .map { meta, vcf, tsv -> [meta + [annotsv_info_fields: selected_fields], [vcf, tsv], 'tsv'] }

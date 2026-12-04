@@ -1124,6 +1124,9 @@ workflow NALLO {
     // Annotate SVs
     //
     if (!val_skip_sv_annotation) {
+        def val_annotsv_info_fields_list = val_annotsv_info_fields
+            ? val_annotsv_info_fields.split(',').collect { field -> field.trim() }.unique()
+            : []
 
         ANNOTATE_SVS(
             ch_sv_vcf_for_annotation,
@@ -1134,7 +1137,7 @@ workflow NALLO {
             ch_vep_plugin_files.collect(),
             val_annotate_annotsv,
             ch_annotsv_annotations,
-            val_annotsv_info_fields,
+            val_annotsv_info_fields_list,
         )
 
         ch_clin_research_svs_vcf = ANNOTATE_SVS.out.vcf.multiMap { meta, vcf ->

@@ -73,7 +73,7 @@ nextflow_workflow {
                 ])
                 input[6] = false
                 input[7] = channel.value([[:], []])
-                input[8] = null
+                input[8] = []
                 """
             }
         }
@@ -114,7 +114,7 @@ nextflow_workflow {
                 ])
                 input[6] = false
                 input[7] = channel.value([[:], []])
-                input[8] = null
+                input[8] = []
                 """
             }
         }
@@ -158,7 +158,7 @@ nextflow_workflow {
                 ])
                 input[6] = false
                 input[7] = channel.value([[:], []])
-                input[8] = null
+                input[8] = []
                 """
             }
         }
@@ -195,7 +195,7 @@ nextflow_workflow {
                 ])
                 input[6] = false
                 input[7] = channel.value([[:], []])
-                input[8] = null
+                input[8] = []
                 """
             }
         }
@@ -235,7 +235,7 @@ nextflow_workflow {
                 ])
                 input[6] = true
                 input[7] = channel.value([[id: 'test_annotations'], file(projectDir)])
-                input[8] = 'ACMG_class, AnnotSV_ranking_score'
+                input[8] = ['ACMG_class', 'AnnotSV_ranking_score']
                 """
             }
         }
