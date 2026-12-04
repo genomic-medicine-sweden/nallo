@@ -1294,7 +1294,6 @@ workflow NALLO {
         ANNOTATE_METHYLATION(
             ch_methylation_profiles,
             ch_methylation_dmr,
-            ch_methylation_regions,
             ch_methbat_map,
         )
     }

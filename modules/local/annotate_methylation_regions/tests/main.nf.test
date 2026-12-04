@@ -8,7 +8,7 @@ nextflow_process {
     tag "modules_local"
     tag "annotate_methylation_regions"
 
-    test("labelled regions - 2 samples") {
+    test("labelled map - 2 samples") {
 
         when {
             process {
@@ -22,10 +22,6 @@ nextflow_process {
                     ]
                 ]
                 input[1] = [
-                    [ id:'methylation_regions_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methylation_regions_labelled.tsv', checkIfExists: true)
-                ]
-                input[2] = [
                     [ id:'methbat_map_labelled' ],
                     file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
                 ]
@@ -41,7 +37,7 @@ nextflow_process {
         }
     }
 
-    test("labelled regions - 2 samples - stub") {
+    test("labelled map - 2 samples - stub") {
 
         options "-stub"
 
@@ -57,10 +53,6 @@ nextflow_process {
                     ]
                 ]
                 input[1] = [
-                    [ id:'methylation_regions_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methylation_regions_labelled.tsv', checkIfExists: true)
-                ]
-                input[2] = [
                     [ id:'methbat_map_labelled' ],
                     file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
                 ]

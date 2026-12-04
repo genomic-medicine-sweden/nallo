@@ -24,19 +24,5 @@
         "required": ["chrom", "start", "end"]
     },
     "minItems": 1,
-    "contains": {
-        "not": {
-            "anyOf": [
-                {
-                    "required": ["cpg_label"],
-                    "properties": { "cpg_label": { "pattern": "HGNC:NA" } }
-                },
-                {
-                    "required": ["region_label"],
-                    "properties": { "region_label": { "pattern": "HGNC:NA" } }
-                }
-            ]
-        }
-    },
-    "errorMessage": "--methylation_regions needs a header with `chrom`, `start` and `end`, and at least one region whose label is not `HGNC:NA`."
+    "errorMessage": "--methylation_regions needs a header with `chrom`, `start` and `end`, and at least one region."
 }

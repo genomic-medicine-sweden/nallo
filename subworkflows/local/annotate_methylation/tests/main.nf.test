@@ -17,10 +17,6 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methbat_regions' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
-                ])
-                input[3] = channel.of([
                     [ id:'methbat_map' ],
                     file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
                 ])
@@ -31,7 +27,7 @@ nextflow_workflow {
         then {
             // Keys, sample_id and map columns per row
             def tables = workflow.out.methylation_annotation.collect { meta, tsv ->
-                [ meta, file(tsv).name, path(tsv).md5, file(tsv).readLines().collect { line -> line.split('\t', -1).with { cols -> (cols[0..4] + cols[-3..-1]).join('\t') } } ]
+                [ meta, file(tsv).name, path(tsv).md5, file(tsv).readLines().collect { line -> line.split('\t', -1).with { cols -> (cols[0..3] + cols[-3..-1]).join('\t') } } ]
             }.sort { table -> table[1] }
             assertAll(
                 { assert workflow.success },
@@ -56,10 +52,6 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methbat_regions' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
-                ])
-                input[3] = channel.of([
                     [ id:'methbat_map' ],
                     file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
                 ])
@@ -70,7 +62,7 @@ nextflow_workflow {
         then {
             // Keys, sample_id and map columns per row
             def tables = workflow.out.methylation_annotation.collect { meta, tsv ->
-                [ meta, file(tsv).name, path(tsv).md5, file(tsv).readLines().collect { line -> line.split('\t', -1).with { cols -> (cols[0..4] + cols[-3..-1]).join('\t') } } ]
+                [ meta, file(tsv).name, path(tsv).md5, file(tsv).readLines().collect { line -> line.split('\t', -1).with { cols -> (cols[0..3] + cols[-3..-1]).join('\t') } } ]
             }.sort { table -> table[1] }
             assertAll(
                 { assert workflow.success },
@@ -79,7 +71,7 @@ nextflow_workflow {
         }
     }
 
-    test("methbat - labelled regions") {
+    test("methbat - labelled map") {
         when {
             workflow {
                 """
@@ -91,10 +83,6 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methylation_regions_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methylation_regions_labelled.tsv', checkIfExists: true)
-                ])
-                input[3] = channel.of([
                     [ id:'methbat_map_labelled' ],
                     file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
                 ])
@@ -105,7 +93,7 @@ nextflow_workflow {
         then {
             // Keys, sample_id and map columns per row
             def tables = workflow.out.methylation_annotation.collect { meta, tsv ->
-                [ meta, file(tsv).name, path(tsv).md5, file(tsv).readLines().collect { line -> line.split('\t', -1).with { cols -> (cols[0..4] + cols[-3..-1]).join('\t') } } ]
+                [ meta, file(tsv).name, path(tsv).md5, file(tsv).readLines().collect { line -> line.split('\t', -1).with { cols -> (cols[0..3] + cols[-3..-1]).join('\t') } } ]
             }.sort { table -> table[1] }
             assertAll(
                 { assert workflow.success },
@@ -114,7 +102,7 @@ nextflow_workflow {
         }
     }
 
-    test("modkit - labelled regions") {
+    test("modkit - labelled map") {
         when {
             workflow {
                 """
@@ -126,10 +114,6 @@ nextflow_workflow {
                     ]
                 )
                 input[2] = channel.of([
-                    [ id:'methylation_regions_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methylation_regions_labelled.tsv', checkIfExists: true)
-                ])
-                input[3] = channel.of([
                     [ id:'methbat_map_labelled' ],
                     file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
                 ])
@@ -140,7 +124,7 @@ nextflow_workflow {
         then {
             // Keys, sample_id and map columns per row
             def tables = workflow.out.methylation_annotation.collect { meta, tsv ->
-                [ meta, file(tsv).name, path(tsv).md5, file(tsv).readLines().collect { line -> line.split('\t', -1).with { cols -> (cols[0..4] + cols[-3..-1]).join('\t') } } ]
+                [ meta, file(tsv).name, path(tsv).md5, file(tsv).readLines().collect { line -> line.split('\t', -1).with { cols -> (cols[0..3] + cols[-3..-1]).join('\t') } } ]
             }.sort { table -> table[1] }
             assertAll(
                 { assert workflow.success },
@@ -149,7 +133,7 @@ nextflow_workflow {
         }
     }
 
-    test("methbat and modkit - labelled regions") {
+    test("methbat and modkit - labelled map") {
         when {
             workflow {
                 """
@@ -166,10 +150,6 @@ nextflow_workflow {
                     ]
                 )
                 input[2] = channel.of([
-                    [ id:'methylation_regions_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methylation_regions_labelled.tsv', checkIfExists: true)
-                ])
-                input[3] = channel.of([
                     [ id:'methbat_map_labelled' ],
                     file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
                 ])
@@ -180,7 +160,7 @@ nextflow_workflow {
         then {
             // Keys, sample_id and map columns per row
             def tables = workflow.out.methylation_annotation.collect { meta, tsv ->
-                [ meta, file(tsv).name, path(tsv).md5, file(tsv).readLines().collect { line -> line.split('\t', -1).with { cols -> (cols[0..4] + cols[-3..-1]).join('\t') } } ]
+                [ meta, file(tsv).name, path(tsv).md5, file(tsv).readLines().collect { line -> line.split('\t', -1).with { cols -> (cols[0..3] + cols[-3..-1]).join('\t') } } ]
             }.sort { table -> table[1] }
             assertAll(
                 { assert workflow.success },
@@ -204,10 +184,6 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methbat_regions' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
-                ])
-                input[3] = channel.of([
                     [ id:'methbat_map' ],
                     file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
                 ])
@@ -243,10 +219,6 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methbat_regions' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
-                ])
-                input[3] = channel.of([
                     [ id:'methbat_map' ],
                     file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
                 ])
@@ -263,7 +235,7 @@ nextflow_workflow {
         }
     }
 
-    test("methbat - labelled regions - stub") {
+    test("methbat - labelled map - stub") {
 
         options "-stub"
 
@@ -278,10 +250,6 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methylation_regions_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methylation_regions_labelled.tsv', checkIfExists: true)
-                ])
-                input[3] = channel.of([
                     [ id:'methbat_map_labelled' ],
                     file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
                 ])
@@ -298,7 +266,7 @@ nextflow_workflow {
         }
     }
 
-    test("modkit - labelled regions - stub") {
+    test("modkit - labelled map - stub") {
 
         options "-stub"
 
@@ -313,10 +281,6 @@ nextflow_workflow {
                     ]
                 )
                 input[2] = channel.of([
-                    [ id:'methylation_regions_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methylation_regions_labelled.tsv', checkIfExists: true)
-                ])
-                input[3] = channel.of([
                     [ id:'methbat_map_labelled' ],
                     file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
                 ])
@@ -333,7 +297,7 @@ nextflow_workflow {
         }
     }
 
-    test("methbat and modkit - labelled regions - stub") {
+    test("methbat and modkit - labelled map - stub") {
 
         options "-stub"
 
@@ -353,10 +317,6 @@ nextflow_workflow {
                     ]
                 )
                 input[2] = channel.of([
-                    [ id:'methylation_regions_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methylation_regions_labelled.tsv', checkIfExists: true)
-                ])
-                input[3] = channel.of([
                     [ id:'methbat_map_labelled' ],
                     file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
                 ])

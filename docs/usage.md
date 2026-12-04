@@ -353,15 +353,9 @@ Methylation annotation runs by default whenever a methylation caller runs, and r
 | `methylation_regions` | A tsv file with only regions of interest ([example](https://github.com/PacificBiosciences/MethBat/blob/main/data/cpgIslandExt.sorted.hg38.tsv)), or with both regions and background cohort values ([example](https://github.com/PacificBiosciences/MethBat/blob/main/data/meth_profile_model.tsv)), made with methbat build. Used by both methbat and modkit. Required with methbat, and with modkit unless `--skip_methylation_annotation` is set. |
 | `methbat_map`         | A tsv file mapping genomic regions to HGNC gene names and region types (e.g. imprinted regions, promoters), used to annotate methbat and modkit results. Required unless `--skip_methylation_annotation` is set.                                                                                                                                                                                                                                     |
 
-methbat and modkit measure each region of `--methylation_regions` once, also where several rows share the same coordinates (for example promoters of two neighbouring genes). The tools see each region named `chrom:start-end`. The annotated table then has one row per region label, with the genes from `--methbat_map`. The label is read from a `cpg_label` (or `region_label`) column, if the file has one:
+methbat and modkit measure each region of `--methylation_regions` once, also where several rows share the same coordinates (for example promoters of two neighbouring genes). The tools see each region named `chrom:start-end`; other columns, such as region labels, are not used. The annotated table has one row per sample, region and `--methbat_map` row with the same coordinates, with all `--methbat_map` columns after `end` (for example gene, region type or your own region label). Regions without a `--methbat_map` row are kept with empty map columns.
 
-| Region label                     | Genes from `--methbat_map`                                       |
-| -------------------------------- | ---------------------------------------------------------------- |
-| Contains `HGNC:<id>`             | The row with the same coordinates and `hgnc_id`, if there is one |
-| Contains `HGNC:NA`               | Region label left out                                            |
-| No `HGNC` id, or no label column | Every row with the same coordinates                              |
-
-Both files are checked at start-up: `--methylation_regions` needs `chrom`, `start` and `end` columns and at least one region whose label is not `HGNC:NA`; `--methbat_map` needs `chrom`, `start`, `end` and `hgnc_id`.
+Both files are checked at start-up: `--methylation_regions` needs `chrom`, `start` and `end` columns; `--methbat_map` needs `chrom`, `start`, `end` as its first three columns and `hgnc_id`.
 
 If modkit is used, the following optional parameter can be provided:
 

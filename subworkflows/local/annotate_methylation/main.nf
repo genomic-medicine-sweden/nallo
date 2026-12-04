@@ -4,7 +4,6 @@ workflow ANNOTATE_METHYLATION {
     take:
     ch_methbat_profiles // channel: [optional]  [ val(meta), path(tsv) ]
     ch_modkit_dmr       // channel: [optional]  [ val(meta), path(bed) ]
-    ch_regions          // channel: [mandatory] [ val(meta), path(tsv) ]
     ch_map              // channel: [mandatory] [ val(meta), path(tsv) ]
 
     main:
@@ -15,17 +14,14 @@ workflow ANNOTATE_METHYLATION {
             ch_modkit_dmr.map { meta, dmr -> [[id: meta.family_id, methylation_caller: 'modkit'], meta.id, dmr] }
         )
         .groupTuple()
-        .combine(ch_regions)
         .combine(ch_map)
-        .multiMap { meta, samples, values, meta_regions, regions, meta_map, map ->
+        .multiMap { meta, samples, values, meta_map, map ->
             values: [meta, samples, values]
-            regions: [meta_regions, regions]
             map: [meta_map, map]
         }
 
     ANNOTATE_METHYLATION_REGIONS(
         ch_annotate_input.values,
-        ch_annotate_input.regions,
         ch_annotate_input.map,
     )
 

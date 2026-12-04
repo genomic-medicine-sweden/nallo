@@ -9,8 +9,7 @@ process ANNOTATE_METHYLATION_REGIONS {
 
     input:
     tuple val(meta), val(samples), path(values, arity: '1..*', stageAs: 'values*/*')
-    tuple val(meta2), path(regions)
-    tuple val(meta3), path(map)
+    tuple val(meta2), path(map)
 
     output:
     tuple val(meta), path("*.tsv"), emit: tsv
@@ -24,7 +23,6 @@ process ANNOTATE_METHYLATION_REGIONS {
     def values_args = [samples, values].transpose().collect { sample, file -> "--values ${sample}=${file}" }.join(' ')
     """
     annotate_methylation_regions.py \\
-        --regions ${regions} \\
         --map ${map} \\
         ${values_args} \\
         > ${prefix}.tsv
