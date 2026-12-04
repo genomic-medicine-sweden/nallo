@@ -57,7 +57,7 @@ workflow ANNOTATE_SVS {
     if (val_annotate_annotsv) {
         VCFEXPRESS_ADD_ANNOTSV_KEY(
             ENSEMBLVEP_SV.out.vcf,
-            file("${projectDir}/assets/vcf_express_annotsv_key_prelude.lua", checkIfExists: true),
+            file("${projectDir}/assets/vcfexpress_annotsv_key_prelude.lua", checkIfExists: true),
             'vcf.gz',
         )
         ch_annotsv_input = VCFEXPRESS_ADD_ANNOTSV_KEY.out.vcf.map { meta, vcf -> [meta, vcf, [], []] }
