@@ -1,12 +1,12 @@
 nextflow_pipeline {
 
-    name "Test pipeline GENOMICMEDICINESWEDEN_NALLO — Stub test for methbat_map validation"
+    name "Test pipeline GENOMICMEDICINESWEDEN_NALLO — Stub test for methylation_map validation"
     script "../main.nf"
     tag "PIPELINE"
-    tag "stub_methbat_map_validation"
+    tag "stub_methylation_map_validation"
     config "./nextflow.config"
 
-    test("revio preset with skip_methylation_annotation succeeds without methbat_map") {
+    test("revio preset with skip_methylation_annotation succeeds without methylation_map") {
         options "-stub"
 
         when {
@@ -15,7 +15,7 @@ nextflow_pipeline {
                 input                        = "$projectDir/assets/samplesheet_multisample_ubam.csv"
                 outdir                       = "$outputDir"
                 preset                       = "revio"
-                methbat_map                  = null
+                methylation_map              = null
                 skip_methylation_annotation  = true
                 skip_kivvi                   = true
             }
@@ -33,7 +33,7 @@ nextflow_pipeline {
         }
     }
 
-    test("revio preset without methbat_map fails with informative error") {
+    test("revio preset without methylation_map fails with informative error") {
         options "-stub"
 
         when {
@@ -42,7 +42,7 @@ nextflow_pipeline {
                 input                        = "$projectDir/assets/samplesheet_multisample_ubam.csv"
                 outdir                       = "$outputDir"
                 preset                       = "revio"
-                methbat_map                  = null
+                methylation_map              = null
                 skip_kivvi                   = true
             }
         }
@@ -50,7 +50,7 @@ nextflow_pipeline {
         then {
             assertAll(
                 { assert workflow.failed },
-                { assert (workflow.stdout + workflow.stderr).any { it.contains("--methbat_map must be provided when running without --skip_methylation_annotation") } }
+                { assert (workflow.stdout + workflow.stderr).any { it.contains("--methylation_map must be provided when running without --skip_methylation_annotation") } }
             )
         }
     }

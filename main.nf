@@ -53,7 +53,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     ch_hgnc_ids
     ch_samplesheet
     ch_cramino_regions
-    ch_methbat_map
+    ch_methylation_map
     ch_methylation_regions
     ch_modkit_call_regions
     ch_mosdepth_regions
@@ -176,7 +176,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
         ch_hgnc_ids,
         ch_samplesheet,
         ch_cramino_regions,
-        ch_methbat_map,
+        ch_methylation_map,
         ch_methylation_regions,
         ch_modkit_call_regions,
         ch_mosdepth_regions,
@@ -437,7 +437,7 @@ workflow {
         params.gens_panel_of_normals_female,
         params.gens_panel_of_normals_male,
         params.input,
-        params.methbat_map,
+        params.methylation_map,
         params.methylation_regions,
         params.methylation_callers,
         params.mitochondrial_caller,
@@ -514,7 +514,7 @@ workflow {
             : channel.value([[id: 'hgnc_ids'], []]),
         PIPELINE_INITIALISATION.out.samplesheet,
         createReferenceChannelFromPath(params.cramino_regions, channel.value([[], []])),
-        createReferenceChannelFromPath(params.methbat_map),
+        createReferenceChannelFromPath(params.methylation_map),
         createReferenceChannelFromPath(params.methylation_regions),
         createReferenceChannelFromPath(params.modkit_call_regions, channel.value([[], []])),
         createReferenceChannelFromPath(params.mosdepth_regions, channel.value([[], []])),

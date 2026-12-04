@@ -22,8 +22,8 @@ nextflow_process {
                     ]
                 ]
                 input[1] = [
-                    [ id:'methbat_map_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
+                    [ id:'methylation_map_labelled' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/methylation_map_labelled.tsv', checkIfExists: true)
                 ]
                 """
             }
@@ -53,8 +53,8 @@ nextflow_process {
                     ]
                 ]
                 input[1] = [
-                    [ id:'methbat_map_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
+                    [ id:'methylation_map_labelled' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/methylation_map_labelled.tsv', checkIfExists: true)
                 ]
                 """
             }

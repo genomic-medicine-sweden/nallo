@@ -1214,11 +1214,11 @@
                     "description": "Which aligner to use for assembly alignment. Supported arguments are mm2plus or minimap2.",
                     "enum": ["mm2plus", "minimap2"]
                 },
-                "methbat_map": {
+                "methylation_map": {
                     "type": "string",
                     "format": "file-path",
-                    "description": "Mapping file used to annotate methbat profiles and modkit dmr results with HGNC genes and region types based on regions.",
-                    "schema": "assets/schema_methbat_map.json"
+                    "description": "Mapping file with `chrom`, `start`, `end` and `hgnc_id` columns; its other columns (e.g. gene, region type, region label) are added to the annotated methbat and modkit dmr tables at the same coordinates.",
+                    "schema": "assets/schema_methylation_map.json"
                 },
                 "kivvi_preset": {
                     "type": "string",

@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Added haplotype comparison (HP1 vs HP2) over `--methylation_regions` with nf-core `modkit/dmr` for modkit methylation calling, run as part of methylation annotation
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Added `--vep_buffer_size_snv` (used for both nuclear and mitochondrial SNVs) and `--vep_buffer_size_sv` to set the VEP `--buffer_size`
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Added a per-family annotated table for modkit dmr results (`{family}_modkit_dmr_annotated.tsv`), in the same layout as the methbat table
-- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Added start-up checks of the `--methylation_regions` and `--methbat_map` file contents
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Added start-up checks of the `--methylation_regions` and `--methylation_map` file contents
 
 ### Changed
 
@@ -23,13 +23,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Renamed `--methbat_regions` to `--methylation_regions`, used by both methbat and modkit
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Changed `--skip_methylation_annotation` to default to `false` whenever a methylation caller runs (previously only methbat); methylation annotation now requires phasing and `--methylation_regions`
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Removed `--buffer_size` from the defaults of `--extra_vep_options_snv`, `--extra_vep_options_snv_mito` and `--extra_vep_options_sv`; it is now set with `--vep_buffer_size_snv` and `--vep_buffer_size_sv`
-- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed methbat and modkit dmr to measure each region of `--methylation_regions` once (named `chrom:start-end`); the annotated tables have one row per `--methbat_map` row at the same coordinates, with all its columns
-- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed `--methbat_map` to be required for methylation annotation with any methylation caller
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed methbat and modkit dmr to measure each region of `--methylation_regions` once (named `chrom:start-end`); the annotated tables have one row per `--methylation_map` row at the same coordinates, with all its columns
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed `--methylation_map` to be required for methylation annotation with any methylation caller
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Replaced the `gawk` and `csvtk` steps of `ANNOTATE_METHYLATION` with local module `ANNOTATE_METHYLATION_REGIONS`
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Renamed `--methbat_map` to `--methylation_map`, used by both methbat and modkit
 
 ### Removed
 
-- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Removed region labels (`cpg_label`, `HGNC:NA` filtering) from methylation annotation; labels now come from `--methbat_map` columns
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Removed region labels (`cpg_label`, `HGNC:NA` filtering) from methylation annotation; labels now come from `--methylation_map` columns
 
 ### Fixed
 
@@ -38,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | Old parameter       | New parameter           |
 | ------------------- | ----------------------- |
 | `--methbat_regions` | `--methylation_regions` |
+| `--methbat_map`     | `--methylation_map`     |
 |                     | `--vep_buffer_size_snv` |
 |                     | `--vep_buffer_size_sv`  |
 

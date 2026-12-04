@@ -89,7 +89,7 @@ nextflow_pipeline {
         }
     }
 
-    test("ONT_R10 preset without methbat_map fails with informative error") {
+    test("ONT_R10 preset without methylation_map fails with informative error") {
         options "-stub"
 
         when {
@@ -115,14 +115,14 @@ nextflow_pipeline {
                 skip_sv_calling              = true
                 skip_sv_annotation           = true
                 skip_snv_annotation          = true
-                methbat_map                  = null
+                methylation_map              = null
             }
         }
 
         then {
             assertAll(
                 { assert workflow.failed },
-                { assert (workflow.stdout + workflow.stderr).any { line -> line.contains("--methbat_map must be provided when running without --skip_methylation_annotation") } }
+                { assert (workflow.stdout + workflow.stderr).any { line -> line.contains("--methylation_map must be provided when running without --skip_methylation_annotation") } }
             )
         }
     }

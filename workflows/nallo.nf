@@ -112,7 +112,7 @@ workflow NALLO {
     ch_hgnc_ids
     ch_samplesheet
     ch_cramino_regions
-    ch_methbat_map
+    ch_methylation_map
     ch_methylation_regions
     ch_modkit_call_regions
     ch_mosdepth_regions
@@ -1294,7 +1294,7 @@ workflow NALLO {
         ANNOTATE_METHYLATION(
             ch_methylation_profiles,
             ch_methylation_dmr,
-            ch_methbat_map,
+            ch_methylation_map,
         )
     }
 

@@ -17,7 +17,7 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methbat_map' ],
+                    [ id:'methylation_map' ],
                     file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
                 ])
                 """
@@ -52,7 +52,7 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methbat_map' ],
+                    [ id:'methylation_map' ],
                     file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
                 ])
                 """
@@ -83,8 +83,8 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methbat_map_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
+                    [ id:'methylation_map_labelled' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/methylation_map_labelled.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -114,8 +114,8 @@ nextflow_workflow {
                     ]
                 )
                 input[2] = channel.of([
-                    [ id:'methbat_map_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
+                    [ id:'methylation_map_labelled' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/methylation_map_labelled.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -150,8 +150,8 @@ nextflow_workflow {
                     ]
                 )
                 input[2] = channel.of([
-                    [ id:'methbat_map_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
+                    [ id:'methylation_map_labelled' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/methylation_map_labelled.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -184,7 +184,7 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methbat_map' ],
+                    [ id:'methylation_map' ],
                     file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
                 ])
                 """
@@ -219,7 +219,7 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methbat_map' ],
+                    [ id:'methylation_map' ],
                     file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
                 ])
                 """
@@ -250,8 +250,8 @@ nextflow_workflow {
                 )
                 input[1] = channel.empty()
                 input[2] = channel.of([
-                    [ id:'methbat_map_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
+                    [ id:'methylation_map_labelled' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/methylation_map_labelled.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -281,8 +281,8 @@ nextflow_workflow {
                     ]
                 )
                 input[2] = channel.of([
-                    [ id:'methbat_map_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
+                    [ id:'methylation_map_labelled' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/methylation_map_labelled.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -317,8 +317,8 @@ nextflow_workflow {
                     ]
                 )
                 input[2] = channel.of([
-                    [ id:'methbat_map_labelled' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/methbat_map_labelled.tsv', checkIfExists: true)
+                    [ id:'methylation_map_labelled' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/methylation_map_labelled.tsv', checkIfExists: true)
                 ])
                 """
             }

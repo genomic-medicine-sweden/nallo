@@ -1,8 +1,8 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/genomic-medicine-sweden/nallo/master/assets/schema_methbat_map.json",
-    "title": "genomic-medicine-sweden/nallo pipeline - params.methbat_map schema",
-    "description": "Schema for the file provided with params.methbat_map",
+    "$id": "https://raw.githubusercontent.com/genomic-medicine-sweden/nallo/master/assets/schema_methylation_map.json",
+    "title": "genomic-medicine-sweden/nallo pipeline - params.methylation_map schema",
+    "description": "Schema for the file provided with params.methylation_map",
     "type": "array",
     "items": {
         "type": "object",
@@ -36,5 +36,5 @@
         "required": ["chrom", "start", "end", "hgnc_id"]
     },
     "minItems": 1,
-    "errorMessage": "--methbat_map needs a header with `chrom`, `start`, `end` and `hgnc_id`, and at least one row."
+    "errorMessage": "--methylation_map needs a header with `chrom`, `start`, `end` and `hgnc_id`, and at least one row."
 }
