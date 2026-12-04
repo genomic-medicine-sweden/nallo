@@ -1,3 +1,5 @@
+-- Reserve a temporary VCF INFO tag and assign a unique key to each record
+-- so AnnotSV rows can be matched back to their original VCF records.
 local key = "NALLO_ANNOTSV_KEY"
 local declared = pcall(function() return header:info_get(key) end)
 if declared then
