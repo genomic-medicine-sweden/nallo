@@ -86,25 +86,11 @@ workflow ANNOTATE_SVS {
             .collectFile(name: 'columns.txt', newLine: true)
             .first()
 
-        // Check that each non-empty AnnotSV report has the match and selected annotation columns.
-        // Pass empty reports through so the import can produce a table with just a header.
-        def required_columns = ['Annotation_mode', 'INFO'] + info_fields
-        ch_annotsv_for_import = ANNOTSV_ANNOTSV.out.tsv.map { meta, tsv ->
-            def header = tsv.withReader { reader -> reader.readLine() }
-            if (header) {
-                def missing = required_columns - header.split('\t', -1).toList()
-                if (missing) {
-                    error("AnnotSV TSV for ${meta.id} is missing columns: ${missing.join(', ')}")
-                }
-            }
-            [meta, tsv]
-        }
-
         // Pair each family VCF carrying temporary record keys with its AnnotSV report.
         // Pass the selected INFO fields in metadata so GAWK can build the import TSV.
         def selected_fields = info_fields.join(',')
         ch_gawk_select_annotsv_fields_in = VCFEXPRESS_ADD_ANNOTSV_KEY.out.vcf
-            .join(ch_annotsv_for_import, failOnMismatch: true, failOnDuplicate: true)
+            .join(ANNOTSV_ANNOTSV.out.tsv, failOnMismatch: true, failOnDuplicate: true)
             .map { meta, vcf, tsv -> [meta + [annotsv_info_fields: selected_fields], [vcf, tsv], 'tsv'] }
 
         GAWK_SELECT_ANNOTSV_FIELDS(
