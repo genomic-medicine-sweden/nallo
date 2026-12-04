@@ -28,10 +28,15 @@ ARGIND == 1 {
 	next
 }
 
-# Map AnnotSV TSV header colnames to column numbers, then advance to the first data row.
+# Map TSV header names to column numbers and check the requested annotation columns.
 ! header {
 	for (i = 1; i <= NF; i++) {
 		column[$i] = i
+	}
+	for (i = 1; i <= count; i++) {
+		if (! (selected[i] in column)) {
+			fail("Missing selected annotation column: " selected[i])
+		}
 	}
 	header = 1
 	next
@@ -59,11 +64,7 @@ ARGIND == 1 {
 	# followed by the user-selected annotations.
 	row = coordinates[key] OFS key
 	for (i = 1; i <= count; i++) {
-		value = (selected[i] in column) ? $(column[selected[i]]) : ""
-		if (selected[i] == "INFO") {
-			sub(/(^|;)NALLO_ANNOTSV_KEY=[^;]*/, "", value)
-			sub(/^;/, "", value)
-		}
+		value = $(column[selected[i]])
 		row = row OFS format_vcf_info_value(value)
 	}
 	rows[key] = row
