@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed `--methylation_map` to be required for methylation annotation with any methylation caller
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Replaced the `gawk` and `csvtk` steps of `ANNOTATE_METHYLATION` with local module `ANNOTATE_METHYLATION_REGIONS`
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Renamed `--methbat_map` to `--methylation_map`, used by both methbat and modkit
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Updated commit hash for test dataset paths, with `reference/methbat_map.tsv` and `reference/methbat_regions.tsv` renamed to `methylation_map.tsv` and `methylation_regions.tsv`
 
 ### Removed
 

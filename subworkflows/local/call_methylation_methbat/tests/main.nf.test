@@ -66,7 +66,7 @@ nextflow_workflow {
                 input[0] = PHASING.out.haplotagged_bam_bai
                 input[1] = channel.of([
                     [ id: 'HG002', family_id: 'HG002' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'reference/methylation_regions.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -105,8 +105,8 @@ nextflow_workflow {
                     file(params.pipelines_testdata_base_path + 'testdata/HG002_PacBio_Revio.bam.bai', checkIfExists: true)
                 ])
                 input[1] = channel.of([
-                    [ id: 'methbat_regions_id' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
+                    [ id: 'methylation_regions_id' ],
+                    file(params.pipelines_testdata_base_path + 'reference/methylation_regions.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -140,8 +140,8 @@ nextflow_workflow {
                 """
                 input[0] = PHASING.out.haplotagged_bam_bai
                 input[1] = channel.of([
-                    [ id: 'methbat_regions_id' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
+                    [ id: 'methylation_regions_id' ],
+                    file(params.pipelines_testdata_base_path + 'reference/methylation_regions.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -176,8 +176,8 @@ nextflow_workflow {
                 """
                 input[0] = PHASING.out.haplotagged_bam_bai
                 input[1] = channel.of([
-                    [ id: 'methbat_regions_id' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
+                    [ id: 'methylation_regions_id' ],
+                    file(params.pipelines_testdata_base_path + 'reference/methylation_regions.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -216,8 +216,8 @@ nextflow_workflow {
                     file(params.pipelines_testdata_base_path + 'testdata/HG002_PacBio_Revio.bam.bai', checkIfExists: true)
                 ])
                 input[1] = channel.of([
-                    [ id: 'methbat_regions_id' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
+                    [ id: 'methylation_regions_id' ],
+                    file(params.pipelines_testdata_base_path + 'reference/methylation_regions.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -253,8 +253,8 @@ nextflow_workflow {
                 """
                 input[0] = PHASING.out.haplotagged_bam_bai
                 input[1] = channel.of([
-                    [ id: 'methbat_regions_id' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
+                    [ id: 'methylation_regions_id' ],
+                    file(params.pipelines_testdata_base_path + 'reference/methylation_regions.tsv', checkIfExists: true)
                 ])
                 """
             }
@@ -277,8 +277,8 @@ nextflow_workflow {
                 """
                 input[0] = PHASING.out.haplotagged_bam_bai
                 input[1] = channel.of([
-                    [ id: 'methbat_regions_id' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
+                    [ id: 'methylation_regions_id' ],
+                    file(params.pipelines_testdata_base_path + 'reference/methylation_regions.tsv', checkIfExists: true)
                 ])
                 """
             }

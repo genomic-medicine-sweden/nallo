@@ -306,7 +306,7 @@ nextflow_workflow {
                 input[3] = channel.of([[],[]])
                 input[4] = channel.of([
                     [ id: 'methylation_regions' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'reference/methylation_regions.tsv', checkIfExists: true)
                 ])
                 input[5] = 'h,m'
                 input[6] = false
@@ -340,7 +340,7 @@ nextflow_workflow {
                 input[3] = channel.of([[],[]])
                 input[4] = channel.of([
                     [ id: 'methylation_regions' ],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_regions.tsv', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'reference/methylation_regions.tsv', checkIfExists: true)
                 ])
                 input[5] = 'h,m'
                 input[6] = false
