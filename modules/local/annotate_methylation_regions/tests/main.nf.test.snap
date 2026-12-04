@@ -1,5 +1,5 @@
 {
-    "labelled regions - 2 samples": {
+    "labelled map - 2 samples": {
         "content": [
             {
                 "0": [
@@ -8,7 +8,7 @@
                             "id": "FAM",
                             "methylation_caller": "methbat"
                         },
-                        "FAM.tsv:md5,80771701f2fb19166e904f9f7448791f"
+                        "FAM.tsv:md5,3741efbdfe2460c655d37cccacda7081"
                     ]
                 ],
                 "1": [
@@ -24,7 +24,7 @@
                             "id": "FAM",
                             "methylation_caller": "methbat"
                         },
-                        "FAM.tsv:md5,80771701f2fb19166e904f9f7448791f"
+                        "FAM.tsv:md5,3741efbdfe2460c655d37cccacda7081"
                     ]
                 ],
                 "versions_annotate_methylation_regions": [
@@ -36,13 +36,13 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-02T20:15:31.843466097",
+        "timestamp": "2026-12-04T11:15:27.771695071",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
         }
     },
-    "labelled regions - 2 samples - stub": {
+    "labelled map - 2 samples - stub": {
         "content": [
             {
                 "0": [
@@ -79,7 +79,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-02T20:15:36.859724238",
+        "timestamp": "2026-12-04T11:15:36.020645053",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
