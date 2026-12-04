@@ -4,7 +4,7 @@
 #    These coordinates let bcftools annotate find the record even when AnnotSV
 #    reports a different position.
 #
-# 2. Read the AnnotSV TSV report next. For each eligible full row, use the copied NALLO_ANNOTSV_KEY
+# 2. Read the AnnotSV TSV report generated with -annotationMode full. Use the copied NALLO_ANNOTSV_KEY
 #    in INFO to look up the original VCF coordinates and append the selected annotations.
 #    E.g. If NALLO_ANNOTSV_KEY=42 maps to chr1:100 and has ACMG_class=3, write chr1, 100, 42, and 3.
 BEGIN {
@@ -42,7 +42,7 @@ ARGIND == 1 {
 	next
 }
 
-("Annotation_mode" in column) && $(column["Annotation_mode"]) == "full" {
+{
 	info = ("INFO" in column) ? $(column["INFO"]) : ""
 	# AnnotSV can duplicate the original VCF record's NALLO_ANNOTSV_KEY to an inferred
 	# partner breakpoint. Here we skip these extra rows marked BNDrescue.
