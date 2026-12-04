@@ -37,8 +37,8 @@ ARGIND == 1 {
 	next
 }
 
-$(column["Annotation_mode"]) == "full" {
-	info = $(column["INFO"])
+("Annotation_mode" in column) && $(column["Annotation_mode"]) == "full" {
+	info = ("INFO" in column) ? $(column["INFO"]) : ""
 	# AnnotSV can duplicate the original VCF record's NALLO_ANNOTSV_KEY to an inferred
 	# partner breakpoint. Here we skip these extra rows marked BNDrescue.
 	if (info ~ /(^|;)BNDrescue(;|$)/) {
@@ -59,7 +59,7 @@ $(column["Annotation_mode"]) == "full" {
 	# followed by the user-selected annotations.
 	row = coordinates[key] OFS key
 	for (i = 1; i <= count; i++) {
-		value = $(column[selected[i]])
+		value = (selected[i] in column) ? $(column[selected[i]]) : ""
 		if (selected[i] == "INFO") {
 			sub(/(^|;)NALLO_ANNOTSV_KEY=[^;]*/, "", value)
 			sub(/^;/, "", value)
