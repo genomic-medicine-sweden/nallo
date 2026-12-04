@@ -1,11 +1,11 @@
 # Build a tab-separated annotation table for bcftools annotate from two input files.
 #
-# 1. Read the VEP-annotated SV VCF first. Save each record's original CHROM and POS
-#    under its NALLO_ANNOTSV_KEY. These coordinates let bcftools find the record
-#    even when AnnotSV reports a different position.
+# 1. Read SV VCF first. Map each record's original CHROM and POS to its NALLO_ANNOTSV_KEY.
+#    These coordinates let bcftools annotate find the record even when AnnotSV
+#    reports a different position.
 #
-# 2. Read the AnnotSV TSV report next. For each eligible full row, use the copied
-#    key in INFO to look up the original VCF coordinates and append the selected annotations.
+# 2. Read the AnnotSV TSV report next. For each eligible full row, use the copied NALLO_ANNOTSV_KEY
+#    in INFO to look up the original VCF coordinates and append the selected annotations.
 #    E.g. If NALLO_ANNOTSV_KEY=42 maps to chr1:100 and has ACMG_class=3, write chr1, 100, 42, and 3.
 BEGIN {
 	OFS = FS
