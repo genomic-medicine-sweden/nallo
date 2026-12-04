@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#1361](https://github.com/genomic-medicine-sweden/nallo/pull/1361) - Added branching and release management guidelines to the contribution guidelines
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Added haplotype comparison (HP1 vs HP2) over `--methylation_regions` with nf-core `modkit/dmr` for modkit methylation calling, run as part of methylation annotation
+- [#1360](https://github.com/genomic-medicine-sweden/nallo/pull/1360) - Added AnnotSV to `ANNOTATE_SVS`
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Added `--vep_buffer_size_snv` (used for both nuclear and mitochondrial SNVs) and `--vep_buffer_size_sv` to set the VEP `--buffer_size`
 - [#1363](https://github.com/genomic-medicine-sweden/nallo/pull/1363) - Added `splitubam_compression_level` parameter.
 
@@ -38,9 +39,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Module updates
 
-| Tool       | Old version | New version |
-| ---------- | ----------- | ----------- |
-| modkit/dmr |             | 0.6.4       |
+| Tool            | Old version | New version |
+| --------------- | ----------- | ----------- |
+| modkit/dmr      |             | 0.6.4       |
+| annotsv/annotsv |             | 3.5.10      |
 
 ## 0.13.0 - [2026-11-24]
 

@@ -32,6 +32,8 @@ workflow PIPELINE_INITIALISATION {
     outdir                            // string: The output directory where the results will be saved
     show_hidden                       // boolean: Show hidden parameters in the help message
     validate_params                   // boolean: Boolean whether to validate parameters against the schema at runtime
+    val_annotsv_annotations
+    val_annotsv_info_fields
     val_cnv_excluded_regions
     val_cnv_expected_xx_cn
     val_cnv_expected_xy_cn
@@ -284,6 +286,7 @@ workflow PIPELINE_INITIALISATION {
     //
     // Custom validation for pipeline parameters
     //
+    validateAnnotSVInfoFields(val_annotsv_info_fields, val_annotsv_annotations)
     validateInputParameters(parameterStatus, workflowSkips, workflowDependencies, fileDependencies)
     validatePacBioLicense(val_phaser, val_str_caller, val_sv_callers, val_sv_callers_to_run, val_sv_callers_to_merge, val_skip_call_paralogs, val_mitochondrial_caller, val_skip_portello, val_skip_kivvi)
     validateWorkflowCompatibility(val_str_caller, val_skip_repeat_annotation, val_snv_caller, val_snv_calling_processes, val_skip_sv_calling, val_sv_callers_to_run, val_skip_snv_calling, val_cnv_expected_xy_cn, val_cnv_expected_xx_cn, val_cnv_excluded_regions, val_skip_phasing, val_phaser, val_sv_callers_to_merge, val_skip_portello, val_create_hificnv_maf_track, val_create_sawfish_maf_track)
@@ -440,6 +443,18 @@ FUNCTIONS
 //
 def validateInputParameters(statusMap, workflowMap, workflowDependencies, fileDependencies) {
     validateParameterCombinations(statusMap, workflowMap, workflowDependencies, fileDependencies)
+}
+
+def validateAnnotSVInfoFields(info_fields: String, annotations: String) {
+    if (!info_fields) {
+        if (annotations) {
+            error("--annotsv_annotations requires --annotsv_info_fields.")
+        }
+        return null
+    }
+    if (!annotations) {
+        error("--annotsv_info_fields requires --annotsv_annotations.")
+    }
 }
 
 //
