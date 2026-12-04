@@ -204,7 +204,7 @@ nextflow_workflow {
             assertAll(
                 { assert workflow.success },
                 { assert !workflow.trace.succeeded().any { task -> task.name.contains('ANNOTSV_ANNOTSV') } },
-                { assert !workflow.trace.succeeded().any { task -> task.name.contains('VCFEXPRESS_ADD_ANNOTSV_KEY') } },
+                { assert !workflow.trace.succeeded().any { task -> task.name.contains('BCFTOOLS_IMPORT_ANNOTSV_FIELDS') } },
                 { assert snapshot(workflow.out).match() }
             )
         }
