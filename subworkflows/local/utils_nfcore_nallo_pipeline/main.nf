@@ -455,9 +455,6 @@ def validateAnnotSVInfoFields(info_fields: String, annotations: String) {
     if (!annotations) {
         error("--annotsv_info_fields requires --annotsv_annotations.")
     }
-    if (!(info_fields ==~ /\s*[A-Za-z_][A-Za-z0-9_.]*(\s*,\s*[A-Za-z_][A-Za-z0-9_.]*)*\s*/)) {
-        error("--annotsv_info_fields must contain a comma-delimited list of valid INFO IDs.")
-    }
 }
 
 //
