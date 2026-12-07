@@ -4,6 +4,7 @@ include { GAWK as GAWK_SELECT_ANNOTSV_FIELDS                  } from '../../../m
 include { CSVTK_SORT                                          } from '../../../modules/nf-core/csvtk/sort/main'
 include { HTSLIB_BGZIPTABIX                                   } from '../../../modules/nf-core/htslib/bgziptabix/main'
 include { BCFTOOLS_ANNOTATE as BCFTOOLS_IMPORT_ANNOTSV_FIELDS } from '../../../modules/nf-core/bcftools/annotate/main'
+include { BCFTOOLS_VIEW as BCFTOOLS_VIEW_ANNOTSV_HEADER       } from '../../../modules/nf-core/bcftools/view/main'
 
 workflow ANNOTATE_ANNOTSV {
     take:
@@ -43,10 +44,16 @@ workflow ANNOTATE_ANNOTSV {
         (['SV_chrom', 'SV_start', 'ID', 'SV_start'] + val_annotsv_info_fields).join(','),
     )
 
-    // Use each family VCF's contig names when formatting the selected AnnotSV fields.
-    ch_gawk_select_annotsv_fields_in = ch_vcf
+    // Pass only the VCF header to GAWK to avoid decompressing variant records.
+    BCFTOOLS_VIEW_ANNOTSV_HEADER(
+        ch_vcf.map { meta, vcf -> [meta, vcf, []] },
+        [],
+        [],
+        [],
+    )
+    ch_gawk_select_annotsv_fields_in = BCFTOOLS_VIEW_ANNOTSV_HEADER.out.vcf
         .join(CSVTK_CUT.out.table, failOnMismatch: true, failOnDuplicate: true)
-        .map { meta, vcf, tsv -> [meta, [vcf, tsv], 'tsv'] }
+        .map { meta, vcf_header, tsv -> [meta, [vcf_header, tsv], 'tsv'] }
     GAWK_SELECT_ANNOTSV_FIELDS(
         ch_gawk_select_annotsv_fields_in,
         file("${projectDir}/assets/select_annotsv_fields.awk", checkIfExists: true),
