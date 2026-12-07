@@ -35,8 +35,7 @@ workflow ANNOTATE_ANNOTSV {
         .collectFile(name: 'columns.txt', newLine: true)
         .first()
 
-    // Pair each family VCF with its AnnotSV report and create annotation table with the
-    // user-selected AnnotSV fields
+    // Use each family VCF's contig names when formatting the selected AnnotSV fields.
     def selected_fields = val_annotsv_info_fields.join(',')
     ch_gawk_select_annotsv_fields_in = ch_vcf
         .join(ANNOTSV_ANNOTSV.out.tsv, failOnMismatch: true, failOnDuplicate: true)

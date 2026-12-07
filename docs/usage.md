@@ -502,7 +502,7 @@ Before sharing a fresh annotation bundle across parallel AnnotSV tasks, run Anno
 
 To specify which annotations to copy from the whole-variant (`full`) TSV rows to the family SV VCF, set `--annotsv_info_fields`. Separate multiple column names with commas, for example `--annotsv_info_fields 'ACMG_class,AnnotSV_ranking_score'`. Nallo runs AnnotSV with `-includeCI 0` to disable interval expansion based on `CIPOS` and `CIEND`.
 
-Nallo matches report rows to VCF records by chromosome, position, and ID. It warns when a TSV row has no unique VCF match or multiple TSV rows match the same record. Records without an imported annotation are retained in the VCF.
+Nallo matches report rows to VCF records by chromosome, position, and ID. This combination is expected to identify a single VCF record and a single report row. Records without an imported annotation are retained in the VCF.
 
 Below are parameters specific to VEP:
 
