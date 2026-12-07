@@ -1055,7 +1055,17 @@ These tests are run both with the latest available version of <code>Nextflow</co
 <ul>
 <li><strong>Use subworkflows</strong> — Don't add logic to <code>workflows/nallo.nf</code> that is specific to a subworkflow. Create new subworkflows as needed under <code>subworkflows/</code> and import them into <code>workflows/nallo.nf</code>.</li>
 <li><strong>Reuse over duplication</strong> — Follow the DRY (Don't Repeat Yourself) principle.</li>
-<li><strong>nf-core modules take precedence</strong> — Always prefer a module from nf-core or genomic-medicine-sweden over writing a local one. Only add to modules/local/ as a last resort when the use case is too pipeline-specific.</li>
+<li>
+<p><strong>nf-core modules take precedence</strong> — Prioritise long-term stability and maintainability when choosing modules. In order of preference:</p>
+</li>
+<li>
+<p>A module from <a href="https://github.com/nf-core/modules">nf-core/modules</a>.</p>
+</li>
+<li>A module from <a href="https://github.com/genomic-medicine-sweden/nf-core-modules">genomic-medicine-sweden/nf-core-modules</a>.</li>
+<li>A local module in <code>modules/local/</code>, only as a last resort.</li>
+</ul>
+<p>For simple data manipulation, an existing nf-core module (e.g. <code>gawk</code>) is usually preferable to a custom script in a local module. However, a long or hard-to-read command is also a maintenance burden, so weigh the complexity of the command against the cost of maintaining a local module. If more complex logic is needed, putting the script in its own versioned repository, publishing it as a package (e.g. on PyPI/Bioconda), and adding an nf-core module for it is preferable, rather than shipping it in <code>bin/</code> or <code>modules/local/</code>. This also simplifies IVDR compliance, where every tool in the pipeline is treated as a separate SOUP (Software of Unknown Provenance) with its own version, release history, and documentation.</p>
+<ul>
 <li><strong>Use and share subworkflows with the GMS community</strong> — subworkflows from <a href="https://github.com/genomic-medicine-sweden/nf-core-modules">genomic-medicine-sweden/nf-core-modules</a> are intended for use across pipelines within the Genomic Medicine Sweden group. Prefer using and contributing to these rather than writing pipeline-specific code in <code>subworkflows/local/</code>. If you think a subworkflow could be useful for other pipelines, consider adding it there instead of <code>subworkflows/local/</code>.</li>
 </ul>
 <h3 id="adding-a-new-step">Adding a new step</h3>
