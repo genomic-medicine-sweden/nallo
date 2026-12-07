@@ -1,4 +1,5 @@
 include { ANNOTSV_ANNOTSV                                     } from '../../../modules/nf-core/annotsv/annotsv/main'
+include { CSVTK_CUT                                           } from '../../../modules/nf-core/csvtk/cut/main'
 include { GAWK as GAWK_SELECT_ANNOTSV_FIELDS                  } from '../../../modules/nf-core/gawk/main'
 include { CSVTK_SORT                                          } from '../../../modules/nf-core/csvtk/sort/main'
 include { HTSLIB_BGZIPTABIX                                   } from '../../../modules/nf-core/htslib/bgziptabix/main'
@@ -29,26 +30,30 @@ workflow ANNOTATE_ANNOTSV {
         .collectFile(name: 'header.txt', newLine: true)
         .first()
 
-    // Use POS for the indexed lookup and repeat it for exact start-position matching.
+    // Repeat the report's start column for the tabix lookup and the exact POS match.
     def column_names = ['CHROM', 'POS', '~STR', '~INT'] + val_annotsv_info_fields.collect { field -> "+INFO/${field}" }
     ch_annotsv_columns = channel.value(column_names.join('\n'))
         .collectFile(name: 'columns.txt', newLine: true)
         .first()
 
+    CSVTK_CUT(
+        ANNOTSV_ANNOTSV.out.tsv,
+        'tsv',
+        'tsv',
+        (['SV_chrom', 'SV_start', 'ID', 'SV_start'] + val_annotsv_info_fields).join(','),
+    )
+
     // Use each family VCF's contig names when formatting the selected AnnotSV fields.
-    def selected_fields = val_annotsv_info_fields.join(',')
     ch_gawk_select_annotsv_fields_in = ch_vcf
-        .join(ANNOTSV_ANNOTSV.out.tsv, failOnMismatch: true, failOnDuplicate: true)
-        .map { meta, vcf, tsv ->
-            [meta + [annotsv_info_fields: selected_fields], [vcf, tsv], 'tsv']
-        }
+        .join(CSVTK_CUT.out.table, failOnMismatch: true, failOnDuplicate: true)
+        .map { meta, vcf, tsv -> [meta, [vcf, tsv], 'tsv'] }
     GAWK_SELECT_ANNOTSV_FIELDS(
         ch_gawk_select_annotsv_fields_in,
         file("${projectDir}/assets/select_annotsv_fields.awk", checkIfExists: true),
         false,
     )
     CSVTK_SORT(
-        GAWK_SELECT_ANNOTSV_FIELDS.out.output.map { meta, tsv -> [meta - meta.subMap(['annotsv_info_fields']), tsv] },
+        GAWK_SELECT_ANNOTSV_FIELDS.out.output,
         'tsv',
         'tsv',
     )

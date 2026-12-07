@@ -477,7 +477,7 @@
     },
     "Test AnnotSV with mock resources": {
         "content": [
-            31,
+            32,
             {
                 "ANNOTSV_ANNOTSV": {
                     "annotsv": "3.5.10"
@@ -499,6 +499,9 @@
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
+                },
+                "CSVTK_CUT": {
+                    "csvtk": "0.39.0"
                 },
                 "CSVTK_SORT": {
                     "csvtk": "0.37.0"

@@ -99,6 +99,7 @@ nextflow_pipeline {
             assertAll(
                 { assert workflow.success },
                 { assert versions.containsKey('ANNOTSV_ANNOTSV') },
+                { assert versions.containsKey('CSVTK_CUT') },
                 { assert versions.containsKey('BCFTOOLS_IMPORT_ANNOTSV_FIELDS') },
                 { assert stable_name.contains('svs/family/FAM/FAM_svs_annotated_research.vcf.gz') },
                 { assert stable_name.contains('svs/family/FAM/FAM_svs_annotated_research.vcf.gz.tbi') },
