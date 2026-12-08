@@ -1,7 +1,7 @@
 {
     "revio preset with skip_methylation_annotation succeeds without methbat_map": {
         "content": [
-            400,
+            387,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -226,6 +226,9 @@
                     "severus": 1.7
                 },
                 "RUN_SNIFFLES": {
+                    "sniffles": "2.8.1"
+                },
+                "RUN_SNIFFLES_JOINT": {
                     "sniffles": "2.8.1"
                 },
                 "SAMBAMBA_DEPTH": {

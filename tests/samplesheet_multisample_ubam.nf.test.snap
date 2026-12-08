@@ -1,7 +1,7 @@
 {
     "samplesheet_multisample_ubam | --sv_callers sniffles1,debreak --sv_callers_to_run sniffles,sniffles1,debreak --phaser whatshap": {
         "content": [
-            424,
+            411,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -230,6 +230,9 @@
                 },
                 "RUN_SNIFFLES1": {
                     "sniffles": "1.0.12"
+                },
+                "RUN_SNIFFLES_JOINT": {
+                    "sniffles": "2.8.1"
                 },
                 "SAMBAMBA_DEPTH": {
                     "sambamba": "1.0.1"
@@ -1373,7 +1376,7 @@
     },
     "samplesheet_multisample_ubam": {
         "content": [
-            436,
+            423,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -1619,6 +1622,9 @@
                     "severus": 1.7
                 },
                 "RUN_SNIFFLES": {
+                    "sniffles": "2.8.1"
+                },
+                "RUN_SNIFFLES_JOINT": {
                     "sniffles": "2.8.1"
                 },
                 "SAMBAMBA_DEPTH": {
