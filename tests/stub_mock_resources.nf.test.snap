@@ -494,9 +494,6 @@
                 "BCFTOOLS_SORT_SVS": {
                     "bcftools": 1.25
                 },
-                "BCFTOOLS_VIEW_ANNOTSV_HEADER": {
-                    "bcftools": 1.25
-                },
                 "BCFTOOLS_VIEW_SVS": {
                     "bcftools": 1.25
                 },
@@ -571,6 +568,9 @@
                     "untar": 1.34
                 },
                 "VCFEXPRESS": {
+                    "vcfexpress": "0.3.4"
+                },
+                "VCFEXPRESS_ADD_ANNOTSV_CHROM": {
                     "vcfexpress": "0.3.4"
                 },
                 "VEP_PREP_SV": {
