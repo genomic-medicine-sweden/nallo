@@ -660,6 +660,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#creating-the-github-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating the GitHub release
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -888,6 +899,7 @@
 <li><a href="#branches">Branches</a></li>
 <li><a href="#releases">Releases</a></li>
 <li><a href="#release-branches">Release branches</a></li>
+<li><a href="#creating-the-github-release">Creating the GitHub release</a></li>
 </ul>
 </li>
 <li><a href="#adding-new-tools">Adding new tools</a><ul>
@@ -997,7 +1009,7 @@ To enforce these and ensure that all pipelines stay in sync, nf-core has develop
 If there are any test failures then the automated check has status set to fail.
 These tests are run both with the latest available version of <code>Nextflow</code> and also the minimum required version that is stated in the pipeline code.</p>
 <h3 id="branching-and-release-management">Branching and release management</h3>
-<p>We follow the nf-core branching model, with <code>dev</code> for development and <code>main</code> for the latest release. We add optional, temporary release branches to it so that <code>dev</code> never has to be frozen before a release.</p>
+<p>We follow the nf-core branching model, with <code>dev</code> for development and <code>master</code> for the latest release. We add optional, temporary release branches to it so that <code>dev</code> never has to be frozen before a release.</p>
 <h4 id="branches">Branches</h4>
 <table>
 <thead>
@@ -1008,7 +1020,7 @@ These tests are run both with the latest available version of <code>Nextflow</co
 </thead>
 <tbody>
 <tr>
-<td><code>main</code></td>
+<td><code>master</code></td>
 <td>Latest stable release. Only updated through releases and patches.</td>
 </tr>
 <tr>
@@ -1033,17 +1045,23 @@ These tests are run both with the latest available version of <code>Nextflow</co
 <h4 id="releases">Releases</h4>
 <p>Development is continuous and involves several teams and external contributors, so releases are not tied to fixed schedules or predefined scopes. For each release, the <code>genomic-medicine-sweden/nallo-devs</code> team agrees on a release responsible. That person decides when a release is warranted and what it should contain. GitHub Milestones may be used to communicate planned scope, but contributors don't need to assign their changes to milestones.</p>
 <p>Small releases can be made directly from <code>dev</code> following the <a href="https://nf-co.re/docs/checklists/pipeline_release">nf-core release procedure</a>. For releases that need a stabilization period or more extensive testing, use a release branch.</p>
-<p>After any release or patch, merge <code>main</code> back into <code>dev</code> so that no fixes are lost. Prefer merges over cherry-picking to keep a clear relationship between branches.</p>
+<p>After any release or patch, merge <code>master</code> back into <code>dev</code> so that no fixes are lost. Prefer merges over cherry-picking to keep a clear relationship between branches.</p>
+<p><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /> Never squash merge into <code>master</code>. Always use a merge commit for release and patch PRs. A squash merge creates a new commit with no link to the history of <code>dev</code>, so merging <code>master</code> back into <code>dev</code> causes conflicts and the branches drift apart.</p>
 <h5 id="release-branches">Release branches</h5>
 <ol>
 <li>Create <code>release/&lt;version&gt;</code> from the agreed commit on <code>dev</code>.</li>
 <li>On the release branch, bump the version (<code>nf-core pipelines bump-version &lt;version&gt;</code>) and set the release date in <code>CHANGELOG.md</code>.</li>
 <li>On <code>dev</code>, bump to the next development version (e.g. <code>0.15.0dev</code>) and add a new section to the top of <code>CHANGELOG.md</code>. Changelog entries for PRs merged to <code>dev</code> from then on go in this new section.</li>
 <li>Test and validate on the release branch. Only bug fixes and release-specific adjustments go into the release branch, with changelog entries in the release's section. Features and other improvements target <code>dev</code>.</li>
-<li>Once approved, open a PR from <code>release/&lt;version&gt;</code> to <code>main</code>, merge it and create the GitHub release.</li>
-<li>Merge <code>main</code> back into <code>dev</code>, keeping the development version from <code>dev</code> on conflicts, and delete the release branch.</li>
+<li>Once approved, open a PR from <code>release/&lt;version&gt;</code> to <code>master</code>, merge it and create the GitHub release with its tag targeting <code>master</code> (see <a href="#creating-the-github-release">Creating the GitHub release</a>).</li>
+<li>Merge <code>master</code> back into <code>dev</code>, keeping the development version from <code>dev</code> on conflicts, and delete the release branch.</li>
 </ol>
 <p>Fixes from the release branch can also be merged into <code>dev</code> before the release if they are needed there earlier. Release branches should stay short-lived and must not turn into parallel development branches.</p>
+<h5 id="creating-the-github-release">Creating the GitHub release</h5>
+<p>Whether releasing directly from <code>dev</code> or through a release branch, create the GitHub release after the release PR has been merged into <code>master</code>. The tag must always target <code>master</code>.</p>
+<p><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /> The repository's default branch is <code>dev</code>, so GitHub preselects <code>dev</code> as the target for a new tag in the release form. Change the target to <code>master</code> before publishing, otherwise the tag points to the wrong commit. When using the GitHub CLI, pass the target explicitly, e.g.:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>gh<span class="w"> </span>release<span class="w"> </span>create<span class="w"> </span>&lt;version&gt;<span class="w"> </span>--target<span class="w"> </span>master
+</span></code></pre></div>
 <h3 id="adding-new-tools">Adding new tools</h3>
 <h4 id="1-update-citations">1. Update citations</h4>
 <p>When adding a new tool to the pipeline, update <code>assets/software_references.yml</code> with the citation and bibliography.</p>
@@ -1110,32 +1128,32 @@ These tests are run both with the latest available version of <code>Nextflow</co
 <ul>
 <li>Both <code>take:</code> and <code>emit:</code> block entries require an inline type comment. Use <code>name // type: [mandatory|optional] description</code> for <code>take:</code> and <code>name = value // channel: [type description]</code> for <code>emit:</code>. Always include the comment — never leave an entry uncommented.</li>
 </ul>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nl">take:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">ch_vcf</span><span class="w">                </span><span class="c1">// channel: [mandatory] [ val(meta), path(vcf) ]</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">ch_reduced_penetrance</span><span class="w"> </span><span class="c1">// channel: [optional]  [ path(penetrance) ]</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">val_aligner</span><span class="w">           </span><span class="c1">// string:  [mandatory] aligner name (bwa/bwamem2/bwameme)</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">process_with_sort</span><span class="w">     </span><span class="c1">// Boolean</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nl">emit:</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">vcf</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">ch_vcf</span><span class="w">      </span><span class="c1">// channel: [ val(meta), path(vcf) ]</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">publish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ch_publish</span><span class="w">  </span><span class="c1">// channel: [ val(destination), val(value) ]</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nl">take:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">ch_vcf</span><span class="w">                </span><span class="c1">// channel: [mandatory] [ val(meta), path(vcf) ]</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">ch_reduced_penetrance</span><span class="w"> </span><span class="c1">// channel: [optional]  [ path(penetrance) ]</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">val_aligner</span><span class="w">           </span><span class="c1">// string:  [mandatory] aligner name (bwa/bwamem2/bwameme)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">process_with_sort</span><span class="w">     </span><span class="c1">// Boolean</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nl">emit:</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">vcf</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">ch_vcf</span><span class="w">      </span><span class="c1">// channel: [ val(meta), path(vcf) ]</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">publish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ch_publish</span><span class="w">  </span><span class="c1">// channel: [ val(destination), val(value) ]</span>
 </span></code></pre></div>
 <ul>
 <li>Use <code>ch_* = &lt;...&gt;</code> to declare a new channel. Avoid using <code>.set { ch_* }</code>.</li>
 <li>Sort <code>include</code> statements alphabetically by the name inside the braces. Right-pad each name with spaces so all closing <code>}</code> align to the same column (the longest name in the block sets the width):</li>
 </ul>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">include</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">BCFTOOLS_VIEW</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">FILTER_VCF</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="s1">'../../../modules/nf-core/bcftools/view/main'</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">include</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">TIDDIT_COV</span><span class="w">                  </span><span class="o">}</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="s1">'../../../modules/nf-core/tiddit/cov/main'</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">include</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">VCF2CYTOSURE</span><span class="w">                </span><span class="o">}</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="s1">'../../../modules/nf-core/vcf2cytosure/main'</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">include</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">BCFTOOLS_VIEW</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">FILTER_VCF</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="s1">'../../../modules/nf-core/bcftools/view/main'</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">include</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">TIDDIT_COV</span><span class="w">                  </span><span class="o">}</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="s1">'../../../modules/nf-core/tiddit/cov/main'</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">include</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">VCF2CYTOSURE</span><span class="w">                </span><span class="o">}</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="s1">'../../../modules/nf-core/vcf2cytosure/main'</span>
 </span></code></pre></div>
 <ul>
 <li>Use nextflow code formatting (<code>nextflow lint -harshil-alignment -format file.nf</code>) after making changes, but beware that it currently removes some inline comments.</li>
 <li>Use comment-blocks for multi-line comments:</li>
 </ul>
-<div class="language-groovy highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cm">/*</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="cm"> * This is</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="cm"> * a multi-line comment.</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="cm"> */</span>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cm">/*</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="cm"> * This is</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="cm"> * a multi-line comment.</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="cm"> */</span>
 </span></code></pre></div>
 <ul>
 <li>Use <code>[...]</code> instead of <code>tuple(...)</code>.</li>
