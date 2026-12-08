@@ -35,7 +35,7 @@ workflow REHEADER_SV_VCF {
     ch_bcftools_reheader_input = ch_vcf_reheader.reheader
         .join(CREATE_SAMPLES_FILE.out.output, failOnMismatch: true, failOnDuplicate: true)
         .map { meta, vcf, _tbi, samples -> [meta, vcf, [], samples] }
-        .mix(ch_vcf_reheader.header_repair.map {meta, vcf, _tbi -> [meta, vcf, [], []] })
+        .mix(ch_vcf_reheader.header_repair.map { meta, vcf, _tbi -> [meta, vcf, [], []] })
 
     /*
      * Finally, reheader the VCF with meta.id as the sample name,
