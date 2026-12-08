@@ -4,7 +4,7 @@ include { GAWK as GAWK_SELECT_ANNOTSV_FIELDS                  } from '../../../m
 include { CSVTK_SORT                                          } from '../../../modules/nf-core/csvtk/sort/main'
 include { HTSLIB_BGZIPTABIX                                   } from '../../../modules/nf-core/htslib/bgziptabix/main'
 include { BCFTOOLS_ANNOTATE as BCFTOOLS_IMPORT_ANNOTSV_FIELDS } from '../../../modules/nf-core/bcftools/annotate/main'
-include { BCFTOOLS_VIEW as BCFTOOLS_VIEW_ANNOTSV_HEADER       } from '../../../modules/nf-core/bcftools/view/main'
+include { VCFEXPRESS as VCFEXPRESS_ADD_ANNOTSV_CHROM          } from '../../../modules/nf-core/vcfexpress/main'
 
 workflow ANNOTATE_ANNOTSV {
     take:
@@ -13,8 +13,13 @@ workflow ANNOTATE_ANNOTSV {
     val_annotsv_info_fields // list: validated AnnotSV TSV column names to copy to INFO
 
     main:
+    VCFEXPRESS_ADD_ANNOTSV_CHROM(
+        ch_vcf,
+        file("${projectDir}/assets/vcfexpress_annotsv_chrom_prelude.lua", checkIfExists: true),
+        'vcf.gz',
+    )
     ANNOTSV_ANNOTSV(
-        ch_vcf.map { meta, vcf -> [meta, vcf, [], []] },
+        VCFEXPRESS_ADD_ANNOTSV_CHROM.out.vcf.map { meta, vcf -> [meta, vcf, [], []] },
         ch_annotsv_annotations,
         [[], []],
         [[], []],
@@ -41,21 +46,11 @@ workflow ANNOTATE_ANNOTSV {
         ANNOTSV_ANNOTSV.out.tsv,
         'tsv',
         'tsv',
-        (['SV_chrom', 'SV_start', 'ID', 'SV_start'] + val_annotsv_info_fields).join(','),
+        (['INFO', 'SV_chrom', 'SV_start', 'ID', 'SV_start'] + val_annotsv_info_fields).join(','),
     )
 
-    // Pass only the VCF header to GAWK to avoid decompressing variant records.
-    BCFTOOLS_VIEW_ANNOTSV_HEADER(
-        ch_vcf.map { meta, vcf -> [meta, vcf, []] },
-        [],
-        [],
-        [],
-    )
-    ch_gawk_select_annotsv_fields_in = BCFTOOLS_VIEW_ANNOTSV_HEADER.out.vcf
-        .join(CSVTK_CUT.out.table, failOnMismatch: true, failOnDuplicate: true)
-        .map { meta, vcf_header, tsv -> [meta, [vcf_header, tsv], 'tsv'] }
     GAWK_SELECT_ANNOTSV_FIELDS(
-        ch_gawk_select_annotsv_fields_in,
+        CSVTK_CUT.out.table.map { meta, tsv -> [meta, tsv, 'tsv'] },
         file("${projectDir}/assets/select_annotsv_fields.awk", checkIfExists: true),
         false,
     )

@@ -1,33 +1,31 @@
-# Format a projected TSV with CHROM, POS, ID, MATCH_POS, and selected INFO values.
+# Format projected AnnotSV TSV columns for bcftools annotate.
 BEGIN {
 	OFS = FS
-}
-
-# Read only the VCF header to resolve chromosome names.
-ARGIND == 1 {
-	if (match($0, /^##contig=<ID=([^,>]+)/, entry)) {
-		contigs[entry[1]] = 1
-	}
-	if (/^#CHROM/) {
-		nextfile
-	}
-	next
 }
 
 FNR == 1 { next }
 
 {
-	alias = $1 ~ /^chr/ ? substr($1, 4) : "chr" $1
-	if (! ($1 in contigs) && alias in contigs) {
-		$1 = alias
+	if (! match($1, /(^|;)NALLO_ANNOTSV_CHROM=([^;]+)(;|$)/, entry)) {
+		print "AnnotSV import: missing source contig on line " FNR > "/dev/stderr"
+		exit 1
 	}
 
-	for (i = 5; i <= NF; i++) {
-		if ($i == "" || $i == "NA") {
-			$i = "."
+	chrom = entry[2]
+	# Restore the VCF spelling only for rows on the same contig.
+	if ($2 != chrom && $2 != "chr" chrom && "chr" $2 != chrom) {
+		next
+	}
+
+	row = chrom OFS $3 OFS $4 OFS $5
+	for (i = 6; i <= NF; i++) {
+		value = $i
+		if (value == "" || value == "NA") {
+			value = "."
 		}
 		# Encode commas so each TSV cell stays one VCF INFO value.
-		gsub(/,/, "%2C", $i)
+		gsub(/,/, "%2C", value)
+		row = row OFS value
 	}
-	print
+	print row
 }
