@@ -1,4 +1,4 @@
-include { SNIFFLES as RUN_SNIFFLES } from '../../../modules/nf-core/sniffles/main'
+include { SNIFFLES as RUN_SNIFFLES       } from '../../../modules/nf-core/sniffles/main'
 include { SNIFFLES as RUN_SNIFFLES_JOINT } from '../../../modules/nf-core/sniffles/main'
 
 workflow SNIFFLES {
@@ -10,19 +10,19 @@ workflow SNIFFLES {
     main:
 
     ch_family_counts = ch_bam_bai
-            .map { meta, _bam, _bai -> [meta.family_id, meta.id] }
-            .groupTuple()
-            .map { family_id, sample_ids -> [family_id, sample_ids.unique().size()] }
+        .map { meta, _bam, _bai -> [meta.family_id, meta.id] }
+        .groupTuple()
+        .map { family_id, sample_ids -> [family_id, sample_ids.unique().size()] }
 
-        ch_bams = ch_bam_bai
-            .map { meta, bam, bai -> [meta.family_id, meta, bam, bai] }
-            .combine(ch_family_counts, by: 0)
+    ch_bams = ch_bam_bai
+        .map { meta, bam, bai -> [meta.family_id, meta, bam, bai] }
+        .combine(ch_family_counts, by: 0)
 
-        ch_sniffles_input = ch_bams.multiMap { _family_id, meta, bam, bai, family_size ->
-            bam_bai: [meta, bam, bai, [],[]]
-            vcf: family_size == 1
-            snf: family_size > 1
-            }
+    ch_sniffles_input = ch_bams.multiMap { _family_id, meta, bam, bai, family_size ->
+        bam_bai: [meta, bam, bai, [], []]
+        vcf: family_size == 1
+        snf: family_size > 1
+    }
 
     RUN_SNIFFLES(
         ch_sniffles_input.bam_bai,
@@ -54,7 +54,5 @@ workflow SNIFFLES {
     )
 
     emit:
-    vcf = RUN_SNIFFLES.out.vcf
-        .map { meta, vcf -> [meta + [sv_caller: 'sniffles', needs_reheader: true, skip_vep_prep: false], vcf] } // channel: [ val(meta), path(vcf) ]
-        .mix(RUN_SNIFFLES_JOINT.out.vcf.map { meta, vcf -> [meta + [sv_caller: 'sniffles', needs_reheader: false, needs_header_repair: true, skip_vep_prep: false], vcf]}) //channel: [ val(meta), path(vcf) ]
+    vcf = RUN_SNIFFLES.out.vcf.map { meta, vcf -> [meta + [sv_caller: 'sniffles', needs_reheader: true, skip_vep_prep: false], vcf] }.mix(RUN_SNIFFLES_JOINT.out.vcf.map { meta, vcf -> [meta + [sv_caller: 'sniffles', needs_reheader: false, needs_header_repair: true, skip_vep_prep: false], vcf] }) //channel: [ val(meta), path(vcf) ]
 }
