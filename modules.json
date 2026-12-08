@@ -120,6 +120,11 @@
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
+                    "csvtk/cut": {
+                        "branch": "master",
+                        "git_sha": "fbcb3f77cfc4f9f39520cd93ce6b991834f5e16f",
+                        "installed_by": ["modules"]
+                    },
                     "csvtk/join": {
                         "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
