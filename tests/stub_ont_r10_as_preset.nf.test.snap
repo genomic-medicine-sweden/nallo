@@ -116,6 +116,9 @@
                 "RUN_SNIFFLES": {
                     "sniffles": "2.8.1"
                 },
+                "RUN_SNIFFLES_JOINT": {
+                    "sniffles": "2.8.1"
+                },
                 "SAMBAMBA_DEPTH": {
                     "sambamba": "1.0.1"
                 },
