@@ -18,9 +18,8 @@ FNR == 1 {
 	}
 	chrom = entry[2]
 	# AnnotSV can reconstruct a missing mate for an interchromosomal BND.
-	# That row uses the mate's contig and position but copies the source INFO,
-	# including NALLO_ANNOTSV_CHROM. Skip it to avoid assigning the mate's
-	# position to the source contig when restoring the original VCF spelling.
+	# That row uses the mate's contig and position but copies the source
+	# INFO, including NALLO_ANNOTSV_CHROM. Here we skip these records:
 	if ($2 != chrom && $2 != "chr" chrom && "chr" $2 != chrom) {
 		next
 	}
