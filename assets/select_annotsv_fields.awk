@@ -3,23 +3,31 @@ BEGIN {
 	OFS = FS
 }
 
-FNR == 1 { next }
+# Skip header:
+FNR == 1 {
+	next
+}
 
 {
+	# AnnotSV rewrites strips chr-prefix from e.g. standard hg38 contig names.
+	# Replace AnnotSV contig name with contig/CHROM from original VCF:
 	if (! match($1, /(^|;)NALLO_ANNOTSV_CHROM=([^;]+)(;|$)/, entry)) {
-		print "AnnotSV import: missing source contig on line " FNR > "/dev/stderr"
+		print("AnnotSV import: missing source contig on line " FNR) > "/dev/stderr"
 		exit 1
 	}
-
 	chrom = entry[2]
-	# Restore the VCF spelling only for rows on the same contig.
+	# AnnotSV can reconstruct a missing mate for an interchromosomal BND.
+	# That row uses the mate's contig and position but copies the source INFO,
+	# including NALLO_ANNOTSV_CHROM. Skip it to avoid assigning the mate's
+	# position to the source contig when restoring the original VCF spelling.
 	if ($2 != chrom && $2 != "chr" chrom && "chr" $2 != chrom) {
 		next
 	}
-
+	# Build and clean up TSV rows:
 	row = chrom OFS $3 OFS $4 OFS $5
 	for (i = 6; i <= NF; i++) {
 		value = $i
+		# Encode missing values as "."
 		if (value == "" || value == "NA") {
 			value = "."
 		}
