@@ -31,8 +31,8 @@ FNR == 1 {
 		if (value == "" || value == "NA") {
 			value = "."
 		}
-		# Encode commas so each TSV cell stays one VCF INFO value.
-		gsub(/,/, "%2C", value)
+		# Use commas for AnnotSV's semicolon separators in e.g Gene_name,
+		gsub(/;/, ",", value)
 		row = row OFS value
 	}
 	print row
