@@ -5,6 +5,11 @@
         "https://github.com/nf-core/modules.git": {
             "modules": {
                 "nf-core": {
+                    "annotsv/annotsv": {
+                        "branch": "master",
+                        "git_sha": "a7760c36981eddfed7247e9cecd1620667809623",
+                        "installed_by": ["modules"]
+                    },
                     "bcftools/annotate": {
                         "branch": "master",
                         "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8",
@@ -113,6 +118,11 @@
                     "csvtk/concat": {
                         "branch": "master",
                         "git_sha": "fe899fd3bc7bd079c76a1e2433b67f8ed89e4a5d",
+                        "installed_by": ["modules"]
+                    },
+                    "csvtk/cut": {
+                        "branch": "master",
+                        "git_sha": "fbcb3f77cfc4f9f39520cd93ce6b991834f5e16f",
                         "installed_by": ["modules"]
                     },
                     "csvtk/join": {

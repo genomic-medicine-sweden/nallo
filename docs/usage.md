@@ -496,6 +496,14 @@ The following additional files are required:
 | `extra_vep_options_sv`           | **Optional**: Options appended to the VEP core command for SV annotation. Defaults to standard enrichment annotations. To add plugins, supply the default flags plus your additions (e.g. `'--appris --biotype ... --plugin CADD,sv.tsv.gz'`). Plugin files must be included in `vep_plugin_files`.                                                |
 | `variant_consequences_svs`       | A list of SO terms listed in the order of severity from most severe to lease severe for annotating SVs. Sample file [here](https://github.com/nf-core/test-datasets/blob/raredisease/reference/variant_consequences_v2.txt). You can learn more about these terms [here](https://ensembl.org/info/genome/variation/prediction/predicted_data.html) |
 
+To enable AnnotSV, pass `--annotsv_annotations /path/to/Annotations` with the directory containing the installed [AnnotSV human annotations bundle](https://github.com/lgmgeo/AnnotSV#quick-installation) for GRCh38 and set `--annotsv_info_fields` to the fields to import. Provide both options together. AnnotSV is disabled when both are omitted or `--skip_sv_annotation` is set.
+
+Before sharing a fresh annotation bundle across parallel AnnotSV tasks, run AnnotSV once on a writable copy of the bundle with a non-empty SV VCF for GRCh38 and let it finish. AnnotSV 3.5.10 formats resources in place on first use. Point `--annotsv_annotations` at the prepared directory. [AnnotSV RefSeq preparation code](https://raw.githubusercontent.com/lgmgeo/AnnotSV/v3.5.10/share/tcl/AnnotSV/AnnotSV-genes.tcl)
+
+To specify which annotations to copy from the whole-variant (`full`) TSV rows to the family SV VCF, set `--annotsv_info_fields`. Separate multiple column names with commas, for example `--annotsv_info_fields 'ACMG_class,AnnotSV_ranking_score'`. Nallo runs AnnotSV with `-includeCI 0` to disable interval expansion based on `CIPOS` and `CIEND`.
+
+Nallo matches report rows to VCF records by chromosome, position, and ID. This combination is expected to identify a single VCF record and a single report row. Records without an imported annotation are retained in the VCF.
+
 Below are parameters specific to VEP:
 
 | Parameter            | Description                                                                                                                                        | Default |

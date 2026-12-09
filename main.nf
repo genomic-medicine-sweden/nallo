@@ -32,6 +32,7 @@ NAMED WORKFLOWS FOR PIPELINE
 //
 workflow GENOMICMEDICINESWEDEN_NALLO {
     take:
+    ch_annotsv_annotations
     ch_cadd_header
     ch_cadd_prescored_indels
     ch_cadd_resources
@@ -82,6 +83,8 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     ch_vep_cache_unprocessed
     ch_vep_plugin_files
     val_alignment_processes
+    val_annotate_annotsv
+    val_annotsv_info_fields
     val_assembly_aligner
     val_bigwig_modcodes
     val_cram_output
@@ -155,6 +158,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     // WORKFLOW: Run pipeline
     //
     NALLO(
+        ch_annotsv_annotations,
         ch_cadd_header,
         ch_cadd_prescored_indels,
         ch_cadd_resources,
@@ -205,6 +209,8 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
         ch_vep_cache_unprocessed,
         ch_vep_plugin_files,
         val_alignment_processes,
+        val_annotate_annotsv,
+        val_annotsv_info_fields,
         val_assembly_aligner,
         val_bigwig_modcodes,
         val_skip_phasing && val_cram_output,
@@ -421,6 +427,8 @@ workflow {
         params.outdir,
         params.show_hidden,
         params.validate_params,
+        params.annotsv_annotations,
+        params.annotsv_info_fields,
         params.cnv_excluded_regions,
         params.cnv_expected_xx_cn,
         params.cnv_expected_xy_cn,
@@ -491,6 +499,7 @@ workflow {
     // WORKFLOW: Run main workflow
     //
     GENOMICMEDICINESWEDEN_NALLO(
+        createReferenceChannelFromPath(params.annotsv_annotations, channel.value([[], []])),
         createReferenceChannelFromPath("${projectDir}/assets/cadd_to_vcf_header_-1.0-.txt"),
         createReferenceChannelFromPath(params.cadd_prescored_indels),
         createReferenceChannelFromPath(params.cadd_resources),
@@ -543,6 +552,8 @@ workflow {
         createReferenceChannelFromPath(params.vep_cache, channel.value([[], []])),
         createReferenceChannelFromSamplesheet(params.vep_plugin_files, 'assets/schema_vep_plugin_files.json', channel.value([])),
         params.alignment_processes,
+        params.annotsv_annotations,
+        params.annotsv_info_fields,
         params.assembly_aligner,
         params.bigwig_modcodes,
         params.alignment_output_format == 'cram',

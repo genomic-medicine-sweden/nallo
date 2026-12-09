@@ -48,6 +48,8 @@ Define where the pipeline should find input data and save output data.
 | `str_bed` | A BED file with repeats to be genotyped with TRGT | `string` |  |  |  |
 | `echtvar_snv_databases` | Path to a CSV/TSV/JSON/YAML file with echtvar databases to annotate SNVs with. | `string` |  |  |  |
 | `svdb_sv_databases` | Databases used for structural variant annotation in vcf format. <details><summary>Help</summary><small>Path to a CSV/TSV/JSON/YAML file containing information about the databases used for structural variant annotation.</small></details>| `string` |  |  |  |
+| `annotsv_annotations` | Path to the installed AnnotSV annotations directory for GRCh38. Requires --annotsv_info_fields. | `string` |  |  |  |
+| `annotsv_info_fields` | Comma-delimited AnnotSV TSV columns to add as INFO fields in the annotated SV VCF. Requires --annotsv_annotations. | `string` |  |  |  |
 | `stranger_repeat_catalog` | A variant catalog json-file for stranger | `string` |  |  |  |
 | `variant_consequences_snvs` | File containing list of SO terms listed in the order of severity from most severe to lease severe for annotating genomic SNVs. For more information check https://ensembl.org/info/genome/variation/prediction/predicted_data.html | `string` |  |  |  |
 | `variant_consequences_svs` | File containing list of SO terms listed in the order of severity from most severe to lease severe for annotating genomic SVs. For more information check https://ensembl.org/info/genome/variation/prediction/predicted_data.html | `string` |  |  |  |
@@ -244,4 +246,4 @@ Workflow options specific to genomic-medicine-sweden/nallo
 | `skip_kivvi` | Whether to skip running Kivvi. | `boolean` | False |  |  |
 | `paraphase_config` | Configuration file for Paraphase. | `string` | None |  |  |
 | `trgt_spanning_repeats_output_format` | Output format for TRGT spanning repeats. Supported arguments are BAM or CRAM. (accepted: `bam`\|`cram`) | `string` | bam |  |  |
-| `splitubam_compression_level`| Set the `--compression` for splitubam | int | 6 | | |
+| `splitubam_compression_level` | Compression level for splitubam output. | `integer` | 6 |  |  |
