@@ -9,8 +9,9 @@ FNR == 1 {
 }
 
 {
-	# AnnotSV rewrites strips chr-prefix from e.g. standard hg38 contig names.
-	# Replace AnnotSV contig name with contig/CHROM from original VCF:
+	# AnnotSV strips chr-prefix from e.g. standard hg38 contig names in its
+	# own contig names. Here we replace the AnnotSV contig name with the
+	# contig/CHROM from the original SV VCF:
 	if (! match($1, /(^|;)NALLO_ANNOTSV_CHROM=([^;]+)(;|$)/, entry)) {
 		print("AnnotSV import: missing source contig on line " FNR) > "/dev/stderr"
 		exit 1
