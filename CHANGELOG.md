@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Added haplotype comparison (HP1 vs HP2) over `--methylation_regions` with nf-core `modkit/dmr` for modkit methylation calling, run as part of methylation annotation
 - [#1360](https://github.com/genomic-medicine-sweden/nallo/pull/1360) - Added AnnotSV to `ANNOTATE_SVS`
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Added `--vep_buffer_size_snv` (used for both nuclear and mitochondrial SNVs) and `--vep_buffer_size_sv` to set the VEP `--buffer_size`
+- [#1363](https://github.com/genomic-medicine-sweden/nallo/pull/1363) - Added `splitubam_compression_level` parameter.
 
 ### Changed
 
@@ -22,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Renamed `--methbat_regions` to `--methylation_regions`, used by both methbat and modkit
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Changed `--skip_methylation_annotation` to default to `false` whenever a methylation caller runs (previously only methbat); methylation annotation now requires phasing and `--methylation_regions`
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Removed `--buffer_size` from the defaults of `--extra_vep_options_snv`, `--extra_vep_options_snv_mito` and `--extra_vep_options_sv`; it is now set with `--vep_buffer_size_snv` and `--vep_buffer_size_sv`
+- [#1369](https://github.com/genomic-medicine-sweden/nallo/pull/1084) - Updated nf-core modules for `csvtk` to v0.39.0
 
 ### Removed
 
@@ -29,11 +31,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Parameters
 
-| Old parameter       | New parameter           |
-| ------------------- | ----------------------- |
-| `--methbat_regions` | `--methylation_regions` |
-|                     | `--vep_buffer_size_snv` |
-|                     | `--vep_buffer_size_sv`  |
+| Old parameter       | New parameter                   |
+| ------------------- | ------------------------------- |
+| `--methbat_regions` | `--methylation_regions`         |
+|                     | `--vep_buffer_size_snv`         |
+|                     | `--vep_buffer_size_sv`          |
+|                     | `--splitubam_compression_level` |
 
 ### Module updates
 
@@ -41,6 +44,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | --------------- | ----------- | ----------- |
 | modkit/dmr      |             | 0.6.4       |
 | annotsv/annotsv |             | 3.5.10      |
+| csvtk/concat    | 0.37.0      | 0.39.0      |
+| csvtk/join      | 0.37.0      | 0.39.0      |
+| csvtk/mutate2   | 0.37.0      | 0.39.0      |
+| csvtk/sort      | 0.37.0      | 0.39.0      |
 
 ## 0.13.0 - [2026-11-24]
 
