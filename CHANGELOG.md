@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | csvtk/join      | 0.37.0      | 0.39.0      |
 | csvtk/mutate2   | 0.37.0      | 0.39.0      |
 | csvtk/sort      | 0.37.0      | 0.39.0      |
+| csvtk/cut       |             | 0.39.0      |
 
 ## 0.13.0 - [2026-11-24]
 
