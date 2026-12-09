@@ -3,7 +3,7 @@ BEGIN {
 	OFS = FS
 }
 
-# Skip header:
+# Skip TSV header:
 FNR == 1 {
 	next
 }
