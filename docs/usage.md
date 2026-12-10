@@ -437,9 +437,10 @@ The following additional files are required:
 
 Below are parameters specific to VEP:
 
-| Parameter             | Description                                                                                                                                                                   | Default |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `vep_buffer_size_snv` | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating nuclear and mitochondrial SNVs. Lowering it reduces memory usage at the cost of speed. | `20000` |
+| Parameter             | Description                                                                                                                                                                              | Default |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `vep_buffer_size_snv` | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating nuclear and mitochondrial SNVs. Lowering it reduces memory usage at the cost of speed.            | `20000` |
+| `vep_cache_merged`    | Set to `true` when `vep_cache` is a merged Ensembl/RefSeq cache (e.g. `homo_sapiens_merged_vep_116_GRCh38.tar.gz`). Adds `--merged` to VEP for SNV, mitochondrial SNV and SV annotation. | `false` |
 
 <sup>1</sup> Example file for input with `--vep_plugin_files`
 
@@ -501,6 +502,7 @@ Below are parameters specific to VEP:
 | Parameter            | Description                                                                                                                                        | Default |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | `vep_buffer_size_sv` | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SVs. Lowering it reduces memory usage at the cost of speed. | `100`   |
+| `vep_cache_merged`   | Set to `true` when `vep_cache` is a merged Ensembl/RefSeq cache. Adds `--merged` to VEP. Shared with SNV annotation.                               | `false` |
 
 The SVDB matching settings used when annotating against the databases are set with the parameters below.
 

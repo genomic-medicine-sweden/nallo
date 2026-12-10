@@ -895,6 +895,11 @@
                     "default": 116,
                     "description": "VEP cache version"
                 },
+                "vep_cache_merged": {
+                    "type": "boolean",
+                    "description": "Use a merged (Ensembl and RefSeq) VEP cache by adding `--merged` to VEP",
+                    "help_text": "Set this when `--vep_cache` is a merged cache (e.g. `homo_sapiens_merged_vep_116_GRCh38.tar.gz`). Applies to SNV, mitochondrial SNV and SV annotation."
+                },
                 "vep_mitochondrial_genome_distance": {
                     "type": "integer",
                     "default": 0,
