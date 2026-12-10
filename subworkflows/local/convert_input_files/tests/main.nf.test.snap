@@ -7,7 +7,7 @@
                         {
                             "id": "test_bam"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_PacBio_Revio.bam"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_PacBio_Revio.bam"
                     ],
                     [
                         {
@@ -21,7 +21,7 @@
                         {
                             "id": "test_fastq"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_ONT.fastq.gz"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_ONT.fastq.gz"
                     ]
                 ],
                 "bam": [
@@ -29,7 +29,7 @@
                         {
                             "id": "test_bam"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_PacBio_Revio.bam"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_PacBio_Revio.bam"
                     ],
                     [
                         {
@@ -43,12 +43,12 @@
                         {
                             "id": "test_fastq"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_ONT.fastq.gz"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_ONT.fastq.gz"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-01T19:22:38.76919451",
+        "timestamp": "2026-12-04T12:21:31.672784155",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -62,7 +62,7 @@
                         {
                             "id": "test_bam"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_PacBio_Revio.bam"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_PacBio_Revio.bam"
                     ]
                 ],
                 "1": [
@@ -76,7 +76,7 @@
                         {
                             "id": "test_fastq"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_ONT.fastq.gz"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_ONT.fastq.gz"
                     ]
                 ],
                 "bam": [
@@ -84,7 +84,7 @@
                         {
                             "id": "test_bam"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_PacBio_Revio.bam"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_PacBio_Revio.bam"
                     ]
                 ],
                 "fastq": [
@@ -98,12 +98,12 @@
                         {
                             "id": "test_fastq"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_ONT.fastq.gz"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_ONT.fastq.gz"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-01T19:21:50.715577235",
+        "timestamp": "2026-12-04T12:21:20.064907138",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -117,7 +117,7 @@
                         {
                             "id": "test_bam"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_PacBio_Revio.bam"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_PacBio_Revio.bam"
                     ],
                     [
                         {
@@ -137,7 +137,7 @@
                         {
                             "id": "test_fastq"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_ONT.fastq.gz"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_ONT.fastq.gz"
                     ]
                 ],
                 "bam": [
@@ -145,7 +145,7 @@
                         {
                             "id": "test_bam"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_PacBio_Revio.bam"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_PacBio_Revio.bam"
                     ],
                     [
                         {
@@ -165,12 +165,12 @@
                         {
                             "id": "test_fastq"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_ONT.fastq.gz"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_ONT.fastq.gz"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-01T19:23:14.646874114",
+        "timestamp": "2026-12-04T12:21:49.910957821",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -184,7 +184,7 @@
                         {
                             "id": "test_bam"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_PacBio_Revio.bam"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_PacBio_Revio.bam"
                     ]
                 ],
                 "1": [
@@ -192,7 +192,7 @@
                         {
                             "id": "test_fastq"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_ONT.fastq.gz"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_ONT.fastq.gz"
                     ]
                 ],
                 "bam": [
@@ -200,7 +200,7 @@
                         {
                             "id": "test_bam"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_PacBio_Revio.bam"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_PacBio_Revio.bam"
                     ]
                 ],
                 "fastq": [
@@ -208,12 +208,12 @@
                         {
                             "id": "test_fastq"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_ONT.fastq.gz"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_ONT.fastq.gz"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-01T19:23:48.28934996",
+        "timestamp": "2026-12-04T12:22:24.983707118",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -227,7 +227,7 @@
                         {
                             "id": "test_bam"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_PacBio_Revio.bam"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_PacBio_Revio.bam"
                     ],
                     [
                         {
@@ -247,7 +247,7 @@
                         {
                             "id": "test_fastq"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_ONT.fastq.gz"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_ONT.fastq.gz"
                     ]
                 ],
                 "bam": [
@@ -255,7 +255,7 @@
                         {
                             "id": "test_bam"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_PacBio_Revio.bam"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_PacBio_Revio.bam"
                     ],
                     [
                         {
@@ -275,12 +275,12 @@
                         {
                             "id": "test_fastq"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/testdata/HG002_ONT.fastq.gz"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/testdata/HG002_ONT.fastq.gz"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-01T19:24:25.947050588",
+        "timestamp": "2026-12-04T12:22:36.933175591",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"

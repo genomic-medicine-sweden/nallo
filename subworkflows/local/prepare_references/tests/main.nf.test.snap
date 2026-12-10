@@ -433,7 +433,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/reference/hg38.test.fa"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/reference/hg38.test.fa"
                     ]
                 ],
                 "2": [
@@ -460,7 +460,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/reference/hg38.test.fa"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/reference/hg38.test.fa"
                     ]
                 ],
                 "vep_resources": [
@@ -476,7 +476,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-01T19:28:25.338011422",
+        "timestamp": "2026-12-04T12:23:49.845862577",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
@@ -498,7 +498,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/reference/hg38.test.fa"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/reference/hg38.test.fa"
                     ]
                 ],
                 "2": [
@@ -551,7 +551,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/aksenia/test-datasets/57b62201e3b90afe729e7763fdab721806b63bfc/reference/hg38.test.fa"
+                        "/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/reference/hg38.test.fa"
                     ]
                 ],
                 "vep_resources": [
@@ -593,7 +593,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-01T19:26:28.49044497",
+        "timestamp": "2026-12-04T12:23:18.196595728",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"

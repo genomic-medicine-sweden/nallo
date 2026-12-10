@@ -1,5 +1,5 @@
 {
-    "revio preset with skip_methylation_annotation succeeds without methbat_map": {
+    "revio preset with skip_methylation_annotation succeeds without methylation_map": {
         "content": [
             401,
             {
@@ -318,7 +318,7 @@
                 }
             }
         ],
-        "timestamp": "2026-12-01T17:41:45.451037972",
+        "timestamp": "2026-12-04T12:31:46.820482396",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
