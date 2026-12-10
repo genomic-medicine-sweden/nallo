@@ -186,9 +186,7 @@
                 [
                     "sv_calls_raw:",
                     {
-                        "id": [
-                            "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
-                        ],
+                        "id": "test",
                         "single_end": false,
                         "family_id": "family",
                         "sex": 1,
@@ -298,9 +296,7 @@
                 [
                     "sv_calls_raw:",
                     {
-                        "id": [
-                            "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
-                        ],
+                        "id": "test",
                         "single_end": false,
                         "family_id": "family",
                         "sex": 1,
@@ -493,9 +489,7 @@
                 [
                     "sv_calls_raw:",
                     {
-                        "id": [
-                            "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
-                        ],
+                        "id": "test",
                         "single_end": false,
                         "family_id": "family",
                         "sex": 1,
@@ -536,7 +530,7 @@
                         },
                         "family.vcf.gz",
                         [
-                            
+
                         ]
                     ],
                     [
@@ -551,7 +545,7 @@
                         },
                         "test_1.vcf",
                         [
-                            
+
                         ]
                     ],
                     [
@@ -579,7 +573,7 @@
                         },
                         "severus_all.vcf",
                         [
-                            
+
                         ]
                     ],
                     [
@@ -594,7 +588,7 @@
                         },
                         "test_2.vcf",
                         [
-                            
+
                         ]
                     ],
                     [
@@ -622,7 +616,7 @@
                         },
                         "severus_all.vcf",
                         [
-                            
+
                         ]
                     ]
                 ],
@@ -687,16 +681,16 @@
                     ]
                 ],
                 "sawfish_depth_bw": [
-                    
+
                 ],
                 "sawfish_copynum_bedgraph": [
-                    
+
                 ],
                 "sawfish_gc_bias_corrected_depth_bw": [
-                    
+
                 ],
                 "sawfish_maf_bw": [
-                    
+
                 ]
             }
         ],
@@ -863,20 +857,18 @@
                     ]
                 ],
                 "hificnv_depth": [
-                    
+
                 ],
                 "hificnv_copynum": [
-                    
+
                 ],
                 "hificnv_maf": [
-                    
+
                 ],
                 "sawfish_depth_bw": [
                     [
                         {
-                            "id": [
-                                "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
-                            ],
+                            "id": "test",
                             "family_id": "family"
                         },
                         "depth.bw:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -885,9 +877,7 @@
                 "sawfish_copynum_bedgraph": [
                     [
                         {
-                            "id": [
-                                "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
-                            ],
+                            "id": "test",
                             "family_id": "family"
                         },
                         "copynum.bedgraph:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -896,9 +886,7 @@
                 "sawfish_gc_bias_corrected_depth_bw": [
                     [
                         {
-                            "id": [
-                                "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
-                            ],
+                            "id": "test",
                             "family_id": "family"
                         },
                         "gc_bias_corrected_depth.bw:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -907,9 +895,7 @@
                 "sawfish_maf_bw": [
                     [
                         {
-                            "id": [
-                                "HG002_Revio.bam:md5,f410abffb6583ae4d650f804e33f0e03"
-                            ],
+                            "id": "test",
                             "family_id": "family"
                         },
                         "maf.bw:md5,d41d8cd98f00b204e9800998ecf8427e"
