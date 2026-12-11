@@ -187,13 +187,6 @@
                     "addmostseverepli": "1.2.0",
                     "bgzip": 1.21
                 },
-                "DNASCOPE_LONGREAD": {
-                    "bcftools": "1.23.1",
-                    "bedtools": "2.30.0",
-                    "samtools": "1.23.1",
-                    "sentieon": 202503.04,
-                    "sentieon-cli": "2.0.1"
-                },
                 "ECHTVAR_ANNO": {
                     "echtvar": "0.2.4"
                 },
@@ -239,6 +232,10 @@
                 },
                 "SAMTOOLS_MERGE": {
                     "samtools": 1.25
+                },
+                "SENTIEONCLI_DNASCOPELONGREAD": {
+                    "sentieon": 202503.04,
+                    "sentieon-cli": "2.1.0"
                 },
                 "SENTIEON_GVCFTYPER": {
                     "sentieon": 202503.03
