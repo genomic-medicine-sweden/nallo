@@ -1,7 +1,7 @@
 {
     "samplesheet_multisample_ubam | --sv_callers sniffles1,debreak --sv_callers_to_run sniffles,sniffles1,debreak --phaser whatshap": {
         "content": [
-            424,
+            411,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -230,6 +230,9 @@
                 },
                 "RUN_SNIFFLES1": {
                     "sniffles": "1.0.12"
+                },
+                "RUN_SNIFFLES_JOINT": {
+                    "sniffles": "2.8.1"
                 },
                 "SAMBAMBA_DEPTH": {
                     "sambamba": "1.0.1"
@@ -1269,7 +1272,7 @@
                 ]
             ],
             [
-                
+
             ],
             [
                 [
@@ -1346,7 +1349,7 @@
                 ],
                 [
                     "FAM_sniffles_svs.vcf.gz",
-                    "VcfFile [chromosomes=[chr16], sampleCount=3, variantCount=6, phased=false, phasedAutodetect=false]"
+                    "VcfFile [chromosomes=[chr16], sampleCount=3, variantCount=5, phased=false, phasedAutodetect=false]"
                 ],
                 [
                     "FAM_svs_annotated_ranked_clinical.vcf.gz",
@@ -1362,7 +1365,7 @@
                 ]
             ],
             [
-                
+
             ]
         ],
         "timestamp": "2026-12-09T08:31:52.23254161",
@@ -1373,7 +1376,7 @@
     },
     "samplesheet_multisample_ubam": {
         "content": [
-            436,
+            423,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -1619,6 +1622,9 @@
                     "severus": 1.7
                 },
                 "RUN_SNIFFLES": {
+                    "sniffles": "2.8.1"
+                },
+                "RUN_SNIFFLES_JOINT": {
                     "sniffles": "2.8.1"
                 },
                 "SAMBAMBA_DEPTH": {
@@ -2689,7 +2695,7 @@
                 ]
             ],
             [
-                
+
             ],
             [
                 [
@@ -2770,7 +2776,7 @@
                 ]
             ],
             [
-                
+
             ]
         ],
         "timestamp": "2026-12-08T23:29:21.473939726",

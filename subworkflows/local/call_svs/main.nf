@@ -23,11 +23,13 @@ workflow CALL_SVS {
     ch_sv_calls = channel.empty()
 
     if (sv_callers_to_run.contains('sniffles')) {
+
         SNIFFLES(
             ch_bam_bai,
             ch_fasta,
             ch_tandem_repeats,
         )
+
         ch_sv_calls = ch_sv_calls.mix(SNIFFLES.out.vcf.map { meta, vcf -> [meta, vcf, []] })
     }
 
