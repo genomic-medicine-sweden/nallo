@@ -2,10 +2,10 @@
 // Workflow to call SNVs
 //
 
-include { BCFTOOLS_PLUGINFIXPLOIDY                         } from '../../../modules/nf-core/bcftools/pluginfixploidy/main'
-include { BEDTOOLS_INTERSECT                               } from '../../../modules/nf-core/bedtools/intersect/main'
-include { DEEPVARIANT_RUNDEEPVARIANT                       } from '../../../modules/nf-core/deepvariant/rundeepvariant/main'
-include { DNASCOPE_LONGREAD_CALL_SNVS as DNASCOPE_LONGREAD } from '../../../modules/local/sentieon/dnascope_longread/main'
+include { BCFTOOLS_PLUGINFIXPLOIDY     } from '../../../modules/nf-core/bcftools/pluginfixploidy/main'
+include { BEDTOOLS_INTERSECT           } from '../../../modules/nf-core/bedtools/intersect/main'
+include { DEEPVARIANT_RUNDEEPVARIANT   } from '../../../modules/nf-core/deepvariant/rundeepvariant/main'
+include { SENTIEONCLI_DNASCOPELONGREAD } from '../../../modules/local/sentieoncli/dnascopelongread/main'
 
 workflow CALL_SNVS {
     take:
@@ -93,11 +93,13 @@ workflow CALL_SNVS {
             .join(ch_diploid_regions_out)
             .join(ch_haploid_regions_out)
 
-        DNASCOPE_LONGREAD(
+        SENTIEONCLI_DNASCOPELONGREAD(
             ch_dnascope_in,
             ch_fasta,
             ch_fai,
             ch_sentieon_model_bundle,
+            [[], []],
+            [[], []],
             ch_sentieon_population_vcf,
             ch_sentieon_population_tbi,
             sentieon_tech,
@@ -108,7 +110,7 @@ workflow CALL_SNVS {
         // process re-encodes haploid GTs as diploid for the VCF.
         // The GVCF is similarily recoded in the GVCF joint-calling workflow.
         BCFTOOLS_PLUGINFIXPLOIDY(
-            DNASCOPE_LONGREAD.out.vcf.join(DNASCOPE_LONGREAD.out.vcf_tbi),
+            SENTIEONCLI_DNASCOPELONGREAD.out.vcf.join(SENTIEONCLI_DNASCOPELONGREAD.out.vcf_tbi),
             [],
             [],
             [],
@@ -117,8 +119,8 @@ workflow CALL_SNVS {
 
         ch_vcf = BCFTOOLS_PLUGINFIXPLOIDY.out.vcf
         ch_index = BCFTOOLS_PLUGINFIXPLOIDY.out.index
-        ch_gvcf = DNASCOPE_LONGREAD.out.gvcf
-        ch_gvcf_index = DNASCOPE_LONGREAD.out.gvcf_tbi
+        ch_gvcf = SENTIEONCLI_DNASCOPELONGREAD.out.gvcf
+        ch_gvcf_index = SENTIEONCLI_DNASCOPELONGREAD.out.gvcf_tbi
     }
 
     emit:
