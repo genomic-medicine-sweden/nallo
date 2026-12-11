@@ -178,6 +178,7 @@ Workflow options specific to genomic-medicine-sweden/nallo
 | `alignment_processes` | If alignment_processes is bigger than 1, input files will be split and aligned in parallel to reduce processing time. | `integer` | 8 |  |  |
 | `snv_calling_processes` | If snv_calling_processes is bigger than 1, short variant calling will be done in parallel to reduce processing time. Must be `1` when `--snv_caller sentieon` is used. | `integer` | 13 |  |  |
 | `vep_cache_version` | VEP cache version | `integer` | 116 |  |  |
+| `vep_cache_merged` | Use a merged (Ensembl and RefSeq) VEP cache by adding `--merged` to VEP <details><summary>Help</summary><small>Expects `--vep_cache` to be a merged cache (e.g. `homo_sapiens_merged_vep_116_GRCh38.tar.gz`). Set to `false` when using a non-merged Ensembl cache. Applies to SNV, mitochondrial SNV and SV annotation.</small></details>| `boolean` | True |  |  |
 | `vep_mitochondrial_genome_distance` | The distance parameter used in VEP for mitochondrial SNVs | `integer` | 0 |  |  |
 | `vep_nuclear_genome_distance` | The distance parameter used in VEP for nuclear SNVs | `integer` | 5000 |  |  |
 | `vep_buffer_size_snv` | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SNVs | `integer` | 20000 |  |  |
@@ -244,4 +245,4 @@ Workflow options specific to genomic-medicine-sweden/nallo
 | `skip_kivvi` | Whether to skip running Kivvi. | `boolean` | False |  |  |
 | `paraphase_config` | Configuration file for Paraphase. | `string` | None |  |  |
 | `trgt_spanning_repeats_output_format` | Output format for TRGT spanning repeats. Supported arguments are BAM or CRAM. (accepted: `bam`\|`cram`) | `string` | bam |  |  |
-| `splitubam_compression_level`| Set the `--compression` for splitubam | int | 6 | | |
+| `splitubam_compression_level` | Compression level for splitubam output. | `integer` | 6 |  |  |
