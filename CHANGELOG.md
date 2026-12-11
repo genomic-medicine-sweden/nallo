@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Changed `--skip_methylation_annotation` to default to `false` whenever a methylation caller runs (previously only methbat); methylation annotation now requires phasing and `--methylation_regions`
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Removed `--buffer_size` from the defaults of `--extra_vep_options_snv`, `--extra_vep_options_snv_mito` and `--extra_vep_options_sv`; it is now set with `--vep_buffer_size_snv` and `--vep_buffer_size_sv`
 - [#1369](https://github.com/genomic-medicine-sweden/nallo/pull/1084) - Updated nf-core modules for `csvtk` to v0.39.0
-- [#1374](https://github.com/genomic-medicine-sweden/nallo/pull/1374) - Pipeline by default expects a merged VEP cache, alinging with https://github.com/genomic-medicine-sweden/nallorefs
+- [#1374](https://github.com/genomic-medicine-sweden/nallo/pull/1374) - Pipeline by default expects a merged VEP cache, aligning with https://github.com/genomic-medicine-sweden/nallorefs
 
 ### Removed
 
