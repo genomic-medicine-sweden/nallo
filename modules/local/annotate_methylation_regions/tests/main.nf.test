@@ -1,0 +1,70 @@
+nextflow_process {
+
+    name "Test Process ANNOTATE_METHYLATION_REGIONS"
+    script "../main.nf"
+    process "ANNOTATE_METHYLATION_REGIONS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "annotate_methylation_regions"
+
+    test("labelled map - 2 samples") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'FAM', methylation_caller:'methbat' ],
+                    [ 'test', 'test2' ],
+                    [
+                        file(params.pipelines_testdata_base_path + 'testdata/HG002_methbat_profile_regions.tsv', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'testdata/HG002_methbat_profile_regions.tsv', checkIfExists: true),
+                    ]
+                ]
+                input[1] = [
+                    [ id:'methylation_map_labelled' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/methylation_map_labelled.tsv', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("labelled map - 2 samples - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'FAM', methylation_caller:'methbat' ],
+                    [ 'test', 'test2' ],
+                    [
+                        file(params.pipelines_testdata_base_path + 'testdata/HG002_methbat_profile_regions.tsv', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'testdata/HG002_methbat_profile_regions.tsv', checkIfExists: true),
+                    ]
+                ]
+                input[1] = [
+                    [ id:'methylation_map_labelled' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/methylation_map_labelled.tsv', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

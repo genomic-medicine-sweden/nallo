@@ -298,7 +298,7 @@
                 "snvs/sample/HG002_ONT_C/HG002_ONT_C_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-12-01T13:38:11.014205808",
+        "timestamp": "2026-12-02T20:34:50.638530681",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"

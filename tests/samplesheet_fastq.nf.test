@@ -10,7 +10,7 @@ nextflow_pipeline {
 
         when {
             params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/'
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/2d4130603e94fe61ab9ed89e3c711549979a773d/'
                 input                        = "$projectDir/assets/samplesheet_fastq.csv"
                 outdir                       = "$outputDir"
                 alignment_output_format      = "cram"
@@ -39,9 +39,9 @@ nextflow_pipeline {
             def versions         = removeNextflowVersion("$outputDir/pipeline_info/nallo_software_mqc_versions.yml")
             assertAll(
                 { assert workflow.success },
-                { assert versions.containsKey('METHBAT_PROFILE') },    // methbat runs for revio
-                { assert !versions.containsKey('MODKIT_PILEUP') },      // modkit does not run for revio
-                { assert versions.containsKey('CSVTK_MUTATE2') },       // methylation annotation runs for revio
+                { assert versions.containsKey('METHBAT_PROFILE') },              // methbat runs for revio
+                { assert !versions.containsKey('MODKIT_PILEUP') },               // modkit does not run for revio
+                { assert versions.containsKey('ANNOTATE_METHYLATION_REGIONS') }, // methylation annotation runs for revio
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),

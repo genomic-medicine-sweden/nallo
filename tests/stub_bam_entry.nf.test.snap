@@ -1,8 +1,11 @@
 {
     "stub | bam entry_point | Revio trio": {
         "content": [
-            360,
+            351,
             {
+                "ANNOTATE_METHYLATION_REGIONS": {
+                    "annotate_methylation_regions": "1.0.0"
+                },
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
                 },
@@ -77,18 +80,6 @@
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
                 },
-                "CSVTK_CONCAT": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_JOIN": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_MUTATE2": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_SORT": {
-                    "csvtk": "0.39.0"
-                },
                 "CUSTOM_ADDMOSTSEVERECONSEQUENCE": {
                     "addmostsevereconsequence": "1.2.0",
                     "bgzip": 1.21
@@ -135,6 +126,9 @@
                     "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
+                    "gawk": "5.3.1"
+                },
+                "GAWK_METHBAT_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_STRIP_CONTIG_HEADER": {
@@ -759,7 +753,7 @@
                 "visualization_tracks/HG004/HG004_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-08T23:54:44.013987794",
+        "timestamp": "2026-12-02T20:31:04.040751916",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"

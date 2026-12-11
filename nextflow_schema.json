@@ -260,7 +260,8 @@
                     "pattern": "^\\S+\\.tsv$",
                     "format": "file-path",
                     "description": "A tsv file with regions of interest for methylation profiling with methbat and haplotype comparison with modkit dmr: either regions only (example here: https://github.com/PacificBiosciences/MethBat/blob/main/data/cpgIslandExt.sorted.hg38.tsv) or regions with background cohort values (example here: https://github.com/PacificBiosciences/MethBat/blob/main/data/meth_profile_model.tsv), made with methbat build",
-                    "exists": true
+                    "exists": true,
+                    "schema": "assets/schema_methylation_regions.json"
                 },
                 "cramino_regions": {
                     "type": "string",
@@ -1213,10 +1214,11 @@
                     "description": "Which aligner to use for assembly alignment. Supported arguments are mm2plus or minimap2.",
                     "enum": ["mm2plus", "minimap2"]
                 },
-                "methbat_map": {
+                "methylation_map": {
                     "type": "string",
                     "format": "file-path",
-                    "description": "Mapping file that can be used to filter and annotate the methbat output based on regions."
+                    "description": "Mapping file with `chrom`, `start`, `end` and `hgnc_id` columns; its other columns (e.g. gene, region type, region label) are added to the annotated methbat and modkit dmr tables at the same coordinates.",
+                    "schema": "assets/schema_methylation_map.json"
                 },
                 "kivvi_preset": {
                     "type": "string",
