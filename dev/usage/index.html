@@ -2218,7 +2218,7 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 <tbody>
 <tr>
 <td><code>vep_cache</code></td>
-<td>VEP cache matching your reference genome, either as a <code>.tar.gz</code> archive or path to a directory (e.g. <a href="https://ftp.ensembl.org/pub/release-110/variation/vep/homo_sapiens_vep_110_GRCh38.tar.gz">homo_sapiens_vep_110_GRCh38.tar.gz</a>)</td>
+<td>VEP cache matching your reference genome, either as a <code>.tar.gz</code> archive or path to a directory. A merged Ensembl/RefSeq cache is expected by default (e.g. <a href="https://ftp.ensembl.org/pub/release-116/variation/vep/homo_sapiens_merged_vep_116_GRCh38.tar.gz">homo_sapiens_merged_vep_116_GRCh38.tar.gz</a>); set <code>vep_cache_merged</code> to <code>false</code> for a non-merged cache</td>
 </tr>
 <tr>
 <td><code>vep_plugin_files</code> <sup>1</sup></td>
@@ -2256,6 +2256,11 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 <td><code>vep_buffer_size_snv</code></td>
 <td>The number of variants VEP reads into memory at once (<code>--buffer_size</code>) when annotating nuclear and mitochondrial SNVs. Lowering it reduces memory usage at the cost of speed.</td>
 <td><code>20000</code></td>
+</tr>
+<tr>
+<td><code>vep_cache_merged</code></td>
+<td>Whether <code>vep_cache</code> is a merged Ensembl/RefSeq cache. Adds <code>--merged</code> to VEP for SNV, mitochondrial SNV and SV annotation. Set to <code>false</code> when using a non-merged Ensembl cache.</td>
+<td><code>true</code></td>
 </tr>
 </tbody>
 </table>
@@ -2323,7 +2328,7 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </tr>
 <tr>
 <td><code>vep_cache</code></td>
-<td>VEP cache matching your reference genome, either as a <code>.tar.gz</code> archive or path to a directory (e.g. <a href="https://ftp.ensembl.org/pub/release-110/variation/vep/homo_sapiens_vep_110_GRCh38.tar.gz">homo_sapiens_vep_110_GRCh38.tar.gz</a>)</td>
+<td>VEP cache matching your reference genome, either as a <code>.tar.gz</code> archive or path to a directory. A merged Ensembl/RefSeq cache is expected by default (e.g. <a href="https://ftp.ensembl.org/pub/release-116/variation/vep/homo_sapiens_merged_vep_116_GRCh38.tar.gz">homo_sapiens_merged_vep_116_GRCh38.tar.gz</a>); set <code>vep_cache_merged</code> to <code>false</code> for a non-merged cache</td>
 </tr>
 <tr>
 <td><code>vep_plugin_files</code> <sup>2</sup></td>
@@ -2353,6 +2358,11 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 <td><code>vep_buffer_size_sv</code></td>
 <td>The number of variants VEP reads into memory at once (<code>--buffer_size</code>) when annotating SVs. Lowering it reduces memory usage at the cost of speed.</td>
 <td><code>100</code></td>
+</tr>
+<tr>
+<td><code>vep_cache_merged</code></td>
+<td>Whether <code>vep_cache</code> is a merged Ensembl/RefSeq cache. Adds <code>--merged</code> to VEP. Set to <code>false</code> when using a non-merged Ensembl cache. Shared with SNV annotation.</td>
+<td><code>true</code></td>
 </tr>
 </tbody>
 </table>

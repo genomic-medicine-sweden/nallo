@@ -1768,6 +1768,14 @@
 <td></td>
 </tr>
 <tr>
+<td><code>vep_cache_merged</code></td>
+<td>Use a merged (Ensembl and RefSeq) VEP cache by adding <code>--merged</code> to VEP <details><summary>Help</summary><small>Expects <code>--vep_cache</code> to be a merged cache (e.g. <code>homo_sapiens_merged_vep_116_GRCh38.tar.gz</code>). Set to <code>false</code> when using a non-merged Ensembl cache. Applies to SNV, mitochondrial SNV and SV annotation.</small></details></td>
+<td><code>boolean</code></td>
+<td>True</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
 <td><code>vep_mitochondrial_genome_distance</code></td>
 <td>The distance parameter used in VEP for mitochondrial SNVs</td>
 <td><code>integer</code></td>
@@ -2297,8 +2305,8 @@
 </tr>
 <tr>
 <td><code>splitubam_compression_level</code></td>
-<td>Set the <code>--compression</code> for splitubam</td>
-<td>int</td>
+<td>Compression level for splitubam output.</td>
+<td><code>integer</code></td>
 <td>6</td>
 <td></td>
 <td></td>
