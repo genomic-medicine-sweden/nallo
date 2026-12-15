@@ -433,7 +433,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/reference/hg38.test.fa"
+                        "/genomic-medicine-sweden/test-datasets/7700c3eccaf70988ceecc69cc84b2935c24c1da6/reference/hg38.test.fa"
                     ]
                 ],
                 "2": [
@@ -460,7 +460,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/reference/hg38.test.fa"
+                        "/genomic-medicine-sweden/test-datasets/7700c3eccaf70988ceecc69cc84b2935c24c1da6/reference/hg38.test.fa"
                     ]
                 ],
                 "vep_resources": [
@@ -498,7 +498,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/reference/hg38.test.fa"
+                        "/genomic-medicine-sweden/test-datasets/7700c3eccaf70988ceecc69cc84b2935c24c1da6/reference/hg38.test.fa"
                     ]
                 ],
                 "2": [
@@ -551,7 +551,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/reference/hg38.test.fa"
+                        "/genomic-medicine-sweden/test-datasets/7700c3eccaf70988ceecc69cc84b2935c24c1da6/reference/hg38.test.fa"
                     ]
                 ],
                 "vep_resources": [

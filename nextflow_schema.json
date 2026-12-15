@@ -623,7 +623,7 @@
                     "type": "string",
                     "fa_icon": "far fa-check-circle",
                     "description": "Base URL or local path to location of pipeline test dataset files",
-                    "default": "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/",
+                    "default": "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/7700c3eccaf70988ceecc69cc84b2935c24c1da6/",
                     "hidden": true
                 },
                 "trace_report_suffix": {
@@ -927,7 +927,7 @@
                     "type": "string",
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.(csv|tsv|json|ya?ml)$",
-                    "description": "Path to a CSV/TSV/JSON/YAML file with vep_files as header, and then paths to vep plugin files. Paths to pLI_values.txt and LoFtool_scores.txt are required for SNV annotation; only pLI_values.txt is required for SV annotation.",
+                    "description": "Path to a CSV/TSV/JSON/YAML file with vep_files as header, and then paths to vep plugin files. Path to pLI_values.txt is required for SNV and SV annotation; add files for any extra plugins enabled via extra_vep_options_snv, extra_vep_options_snv_mito or extra_vep_options_sv.",
                     "schema": "assets/vep_plugin_files_schema.json"
                 },
                 "force_sawfish_joint_call_single_samples": {

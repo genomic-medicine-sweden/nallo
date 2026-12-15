@@ -101,6 +101,17 @@
             "nextflow": "26.04.4"
         }
     },
+    "severus, fasta, svdb, vep_cache, '116', pLI plugin only": {
+        "content": [
+            "4677b3b69d46be44c9365cca2eee3cf7",
+            "test.vcf.gz.tbi"
+        ],
+        "timestamp": "2026-12-14T16:49:04.001998569",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
     "severus, fasta, svdb, vep_cache, '116', vep_plugin_files, with extra_vep_options_sv": {
         "content": [
             "892e5b578929d3a033eaf2864dcda485",
@@ -110,6 +121,57 @@
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
+        }
+    },
+    "severus, fasta, svdb, vep_cache, '116', pLI plugin only -stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false,
+                            "project": "project"
+                        },
+                        "test.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false,
+                            "project": "project"
+                        },
+                        "test.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "tbi": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false,
+                            "project": "project"
+                        },
+                        "test.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "vcf": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false,
+                            "project": "project"
+                        },
+                        "test.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-14T16:49:12.37201306",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     },
     "severus, fasta, svdb, vep_cache, '116', vep_plugin_files": {

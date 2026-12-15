@@ -25,8 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Removed `--buffer_size` from the defaults of `--extra_vep_options_snv`, `--extra_vep_options_snv_mito` and `--extra_vep_options_sv`; it is now set with `--vep_buffer_size_snv` and `--vep_buffer_size_sv`
 - [#1369](https://github.com/genomic-medicine-sweden/nallo/pull/1084) - Updated nf-core modules for `csvtk` to v0.39.0
 - [#1374](https://github.com/genomic-medicine-sweden/nallo/pull/1374) - Pipeline by default expects a merged VEP cache, aligning with https://github.com/genomic-medicine-sweden/nallorefs
+- [#XXXX](https://github.com/genomic-medicine-sweden/nallo/pull/XXXX) - Documented that SV annotation does not require LoFtool in `--vep_plugin_files`
+- [#XXXX](https://github.com/genomic-medicine-sweden/nallo/pull/XXXX) - Updated commit hash for test dataset paths to use an SNV rank model without LoFtool
 
 ### Removed
+
+- [#XXXX](https://github.com/genomic-medicine-sweden/nallo/pull/XXXX) - Removed the LoFtool VEP plugin from SNV annotation; `--vep_plugin_files` now only requires `pLI_values.txt`. LoFtool can be re-enabled via `--extra_vep_options_snv`. SNV rank models (`--genmod_score_config_snvs`) that reference `LoFtool` must be updated or the plugin re-enabled, otherwise GENMOD fails
 
 ### Fixed
 
