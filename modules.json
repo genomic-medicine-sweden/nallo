@@ -92,12 +92,12 @@
                     },
                     "cat/cat": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "fc11e6092349477cf22e1e85d4cb80a23e86acca",
                         "installed_by": ["modules"]
                     },
                     "cat/fastq": {
                         "branch": "master",
-                        "git_sha": "3ed7dbab112fa8802f0affff345b8fa2ac935e5c",
+                        "git_sha": "00fdf569ffa4f4157e6a93317032d0acf1cbdd93",
                         "installed_by": ["modules"]
                     },
                     "chromograph": {
