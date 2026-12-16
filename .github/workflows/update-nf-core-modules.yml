@@ -11,7 +11,7 @@ on:
       max_prs:
         description: "Maximum number of tool PRs to open in this run"
         type: number
-        default: 10
+        default: 2 # TODO: temporarily 2 while testing, raise to 10
       only_tool:
         description: "Only update this tool group (e.g. csvtk, or swf-<subworkflow>)"
         type: string
@@ -50,7 +50,7 @@ jobs:
         id: find
         env:
           GH_TOKEN: ${{ github.token }}
-          MAX_PRS: ${{ inputs.max_prs || 10 }}
+          MAX_PRS: ${{ inputs.max_prs || 2 }}
           ONLY_TOOL: ${{ inputs.only_tool }}
           BASE: ${{ inputs.base || 'dev' }}
         run: |
