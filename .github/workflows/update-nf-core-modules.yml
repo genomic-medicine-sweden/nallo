@@ -55,7 +55,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MAX_PRS: ${{ inputs.max_prs || 2 }}
-          ONLY_TOOL: ${{ inputs.only_tool }}
+          # TODO: temporary, push runs only test genmod (a version bump), remove before merging
+          ONLY_TOOL: ${{ inputs.only_tool || (github.event_name == 'push' && 'genmod') || '' }}
           BASE: ${{ inputs.base || (github.event_name == 'push' && github.ref_name) || 'dev' }}
         run: |
           python .github/scripts/find_outdated_modules.py \

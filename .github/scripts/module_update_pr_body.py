@@ -17,7 +17,7 @@ UPSTREAM = "https://github.com/nf-core/modules"
 MAX_DIFF_CHARS = 40000
 # Process names in versions maps, e.g. "BCFTOOLS_CONCAT" or "CSVTK_JOIN"
 PROCESS_KEY = re.compile(r"^[A-Z0-9_]+$")
-CONDA_DEP = re.compile(r"^\s*-\s*(?:[\w.-]+::)?([\w.-]+)\s*[=<>]+\s*([^\s#]+)")
+CONDA_DEP = re.compile(r"""^\s*-\s*["']?(?:[\w.-]+::)?([\w.-]+)\s*[=<>]+\s*([^\s#"']+)""")
 
 
 def git(*args, check=True):
