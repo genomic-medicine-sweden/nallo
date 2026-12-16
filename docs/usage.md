@@ -483,6 +483,10 @@ This subworkflow ranks SNVs, and relies on the alignment, SNV calling and SNV an
 
 Turned off with `--skip_rank_variants`.
 
+!!!warning
+
+    Nuclear SNVs are ranked separately in each of the `--snv_calling_processes` regions, and the ranked VCFs are concatenated afterwards. GENMOD can only detect compound heterozygous variants when both variants are in the same region. See [Target regions](#target-regions) for what this means when using `--target_regions` or `--snv_call_regions`.
+
 #### SV annotation
 
 This subworkflow relies on the alignment and SV calling subworkflows. If SV phasing is enabled, phased SVs will be annotated.
@@ -583,7 +587,9 @@ The `--target_regions` parameter can be used to limit parts of the analysis to i
 
 !!!warning
 
-    Note that when using `--snv_call_regions` together with `--snv_calling_processes > 1` and you are interested in ranking compound variants, make sure that the regions in your BED file doesn't break any genes, since genmod relies on the variants being in the same file. Because of this, Nallo will not split entries in the BED file any further.
+    SNVs are called, annotated and ranked in parallel regions (`--snv_calling_processes`, default 13), and the regions are only concatenated after ranking. GENMOD can therefore only detect compound heterozygous variants when both variants end up in the same region.
+
+    Without `--snv_call_regions`, the regions are built from whole chromosomes, so genes are never split. When `--snv_call_regions` (or `--target_regions`) is set with `--snv_calling_processes > 1`, the records in the BED file are distributed across the regions. Overlapping and adjacent records are merged first, and Nallo never splits a record, but separate records can end up in different regions. If you are interested in compound heterozygous variants, make sure each gene is covered by a single BED record, for example one record per gene rather than one per exon, or set `--snv_calling_processes 1`.
 
 !!!note
 
