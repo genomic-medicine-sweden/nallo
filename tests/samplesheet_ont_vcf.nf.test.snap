@@ -497,12 +497,12 @@
                 "hg002_chromograph_coverage_chrM.png:md5,0700e02e44d094b214d74680f8529d59",
                 "hg002_chromograph_coverage_chrX.png:md5,e8ceecdb88c3277c0aa64a0548982fbf",
                 "hg002_chromograph_coverage_chrY.png:md5,954482b960865332f37d386da5c9fb75",
-                "hg002_modkit_pileup_combined_indexed.bed.gz:md5,3551a340bd069247837f7155a69cb288",
-                "hg002_modkit_pileup_combined_indexed.bed.gz.tbi:md5,346b0cbc697a1ab3d4d0a49d1451bcc9",
-                "hg002_modkit_pileup_hp1_indexed.bed.gz:md5,46d3aea523012c61a8b8722fda9bef9a",
-                "hg002_modkit_pileup_hp1_indexed.bed.gz.tbi:md5,80fa9ceefc67d42a02656c4e48fd5e59",
-                "hg002_modkit_pileup_hp2_indexed.bed.gz:md5,abbbce52c065b6d669ca1f3f423a5df8",
-                "hg002_modkit_pileup_hp2_indexed.bed.gz.tbi:md5,2e2cc58321361bc908b931e21292bf3c",
+                "hg002_modkit_pileup_combined_indexed.bed.gz:md5,de44bbadc14e09278c514cbb0129b942",
+                "hg002_modkit_pileup_combined_indexed.bed.gz.tbi:md5,ea245201b5876f64e3cc8c8c18776c06",
+                "hg002_modkit_pileup_hp1_indexed.bed.gz:md5,766a038ed174afc60483dfdfd8c22363",
+                "hg002_modkit_pileup_hp1_indexed.bed.gz.tbi:md5,a4b571a030a4ee1b0b9f6252e07c4290",
+                "hg002_modkit_pileup_hp2_indexed.bed.gz:md5,fce54e03c4469b593062aeee620a81e8",
+                "hg002_modkit_pileup_hp2_indexed.bed.gz.tbi:md5,66d1c32cfd89b9892c47d6624ce319b6",
                 "fastqc-status-check-heatmap.txt:md5,1d927bc4f778ba9da73c0ae634119c3c",
                 "fastqc_adapter_content_plot.txt:md5,23f8db4b533b9975e1ed0001b33a8b9d",
                 "fastqc_overrepresented_sequences_plot.txt:md5,a73b02c44493153a0aeeb1efe98502d4",
@@ -547,9 +547,9 @@
                 "hg002_whatshap_stats.gtf.gz.tbi:md5,cdb4d0b6ece69c137fd9f363f7ff2445",
                 "hg002_whatshap_stats.tsv:md5,a9046c801e42467fff7b1104b72979aa",
                 "hg002_sambamba_depth.bed:md5,5d2024d4d04772150443ee1c79343574",
-                "hg002_modkit_pileup_combined.bw:md5,1817df8b35eefb010e1754ba60af2f06",
-                "hg002_modkit_pileup_hp1.bw:md5,280cedd7177a11db733bdde19bfda209",
-                "hg002_modkit_pileup_hp2.bw:md5,542165a29261c538afabe06e3034c66f"
+                "hg002_modkit_pileup_combined.bw:md5,f3a3e3f3392697c4ad06f8a350d32b47",
+                "hg002_modkit_pileup_hp1.bw:md5,b62500422314eaa8000b1643e8a726ec",
+                "hg002_modkit_pileup_hp2.bw:md5,343e91ce4bbe2d2307f334003e6db253"
             ],
             [
                 [
@@ -590,7 +590,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-01T13:34:34.658402489",
+        "timestamp": "2026-12-16T15:34:09.506166019",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
