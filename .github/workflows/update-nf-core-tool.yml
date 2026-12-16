@@ -84,8 +84,14 @@ jobs:
           done
           mv update.log "$RUNNER_TEMP/update.log"
 
+      # `modules update` already regenerates conf/containers_*; this command (nf-core tools >= 4.2) is a safety net
       - name: Regenerate container configs
-        run: nf-core pipelines containers create-configs
+        run: |
+          if nf-core pipelines containers --help > /dev/null 2>&1; then
+            nf-core pipelines containers create-configs
+          else
+            echo "nf-core $(nf-core --version) has no 'pipelines containers', relying on modules update"
+          fi
 
       - name: Run prek
         run: |
