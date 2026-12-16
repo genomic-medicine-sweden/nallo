@@ -79,16 +79,16 @@
                     "gawk": "5.3.1"
                 },
                 "GENMOD_ANNOTATE": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_COMPOUND": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_MODELS": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_SCORE": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GUNZIP_FASTA": {
                     "gunzip": 1.13
@@ -590,7 +590,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-01T13:34:34.658402489",
+        "timestamp": "2026-12-16T19:42:32.554796561",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.3"
