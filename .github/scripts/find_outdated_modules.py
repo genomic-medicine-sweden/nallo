@@ -124,7 +124,7 @@ def main():
     parser.add_argument("--modules-json", default="modules.json")
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
     parser.add_argument("--base", default="dev", help="Base branch the PRs target")
-    parser.add_argument("--max-prs", type=int, default=10)
+    parser.add_argument("--max-prs", type=int, default=50)
     parser.add_argument("--only-tool", default="", help="Only consider this group (e.g. csvtk)")
     parser.add_argument("--check-pr", metavar="GROUP", help="Exit 1 if the open PR for GROUP is not bot-only")
     parser.add_argument("--dry-run", action="store_true", help="Print groups, do not check open PRs")

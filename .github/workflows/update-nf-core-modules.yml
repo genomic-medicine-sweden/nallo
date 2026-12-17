@@ -1,21 +1,18 @@
 name: Update nf-core modules
-# Weekly: find outdated nf-core modules/subworkflows and open one PR per tool with the
+# Twice a week: find outdated nf-core modules/subworkflows and open one PR per tool with the
 # update, regenerated container configs and regenerated snapshots of the related tests.
 # The per-tool work is done in update-nf-core-tool.yml.
 
 on:
-  # TODO: temporary trigger for testing in #1383, remove before merging.
-  # A push to this branch uses it as the base, so bot PRs target auto-update-modules, not dev.
-  push:
-    branches: [auto-update-modules]
   schedule:
-    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+    # Tuesdays and Fridays 17:00 UTC (18:00 Swedish winter time, 19:00 summer time)
+    - cron: "0 17 * * 2,5"
   workflow_dispatch:
     inputs:
       max_prs:
         description: "Maximum number of tool PRs to open in this run"
         type: number
-        default: 2 # TODO: temporarily 2 while testing, raise to 10
+        default: 50
       only_tool:
         description: "Only update this tool group (e.g. csvtk, or swf-<subworkflow>)"
         type: string
@@ -44,7 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
-          ref: ${{ inputs.base || (github.event_name == 'push' && github.ref_name) || 'dev' }}
+          ref: ${{ inputs.base || 'dev' }}
 
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
         with:
@@ -54,10 +51,9 @@ jobs:
         id: find
         env:
           GH_TOKEN: ${{ github.token }}
-          MAX_PRS: ${{ inputs.max_prs || 2 }}
-          # TODO: temporary, push runs only test genmod (a version bump), remove before merging
-          ONLY_TOOL: ${{ inputs.only_tool || (github.event_name == 'push' && 'genmod') || '' }}
-          BASE: ${{ inputs.base || (github.event_name == 'push' && github.ref_name) || 'dev' }}
+          MAX_PRS: ${{ inputs.max_prs || 50 }}
+          ONLY_TOOL: ${{ inputs.only_tool }}
+          BASE: ${{ inputs.base || 'dev' }}
         run: |
           python .github/scripts/find_outdated_modules.py \
             --base "$BASE" \
@@ -76,7 +72,7 @@ jobs:
     uses: ./.github/workflows/update-nf-core-tool.yml
     with:
       group: ${{ toJson(matrix.group) }}
-      base: ${{ inputs.base || (github.event_name == 'push' && github.ref_name) || 'dev' }}
+      base: ${{ inputs.base || 'dev' }}
     secrets: inherit
 
   # Bot-only PRs for tools that are no longer outdated, e.g. because they were updated by hand
