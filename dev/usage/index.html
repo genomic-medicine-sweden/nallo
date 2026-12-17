@@ -2221,8 +2221,8 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 <td>VEP cache matching your reference genome, either as a <code>.tar.gz</code> archive or path to a directory. A merged Ensembl/RefSeq cache is expected by default (e.g. <a href="https://ftp.ensembl.org/pub/release-116/variation/vep/homo_sapiens_merged_vep_116_GRCh38.tar.gz">homo_sapiens_merged_vep_116_GRCh38.tar.gz</a>); set <code>vep_cache_merged</code> to <code>false</code> for a non-merged cache</td>
 </tr>
 <tr>
-<td><code>vep_plugin_files</code> <sup>1</sup></td>
-<td>A CSV/TSV/JSON/YAML file with VEP plugin files, pLI and LoFtool are required. Example provided below.</td>
+<td><code>vep_files</code> <sup>1</sup></td>
+<td>A CSV/TSV/JSON/YAML file with VEP plugin and custom annotation files, and the VEP options that use them. pLI and LoFtool are required. Example provided below.</td>
 </tr>
 <tr>
 <td><code>echtvar_snv_databases</code> <sup>2</sup></td>
@@ -2264,14 +2264,18 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </tr>
 </tbody>
 </table>
-<p><sup>1</sup> Example file for input with <code>--vep_plugin_files</code></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>vep_files
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/spliceai_21_scores_raw_indel_-v1.3-.vcf.gz.tbi
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/spliceai_21_scores_raw_indel_-v1.3-.vcf.gz
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/spliceai_21_scores_raw_snv_-v1.3-.vcf.gz.tbi
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/pLI_values.txt
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/LoFtool_scores.txt
+<p><sup>1</sup> Example file for input with <code>--vep_files</code></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>file,type,options,snv,snv_mito,sv
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>/path/to/LoFtool_scores.txt,plugin,"LoFtool,LoFtool_scores.txt",true,true,false
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>/path/to/pLI_values.txt,plugin,"pLI,pLI_values.txt",true,true,true
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>/path/to/spliceai_scores.raw.snv.hg38.vcf.gz,plugin,"SpliceAI,snv=spliceai_scores.raw.snv.hg38.vcf.gz,indel=spliceai_scores.raw.indel.hg38.vcf.gz",true,false,false
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>/path/to/spliceai_scores.raw.snv.hg38.vcf.gz.tbi,,,,,
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>/path/to/spliceai_scores.raw.indel.hg38.vcf.gz,,,,,
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>/path/to/spliceai_scores.raw.indel.hg38.vcf.gz.tbi,,,,,
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>/path/to/clinvar.vcf.gz,custom,"clinvar.vcf.gz,CLINVAR,vcf,exact,0,CLNSIG,CLNVID,CLNREVSTAT",true,true,false
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>/path/to/clinvar.vcf.gz.tbi,,,,,
 </span></code></pre></div>
+<p>All files are staged in the VEP working directory, so options should refer to files by their file name only. <code>type</code> (<code>plugin</code> or <code>custom</code>) and <code>options</code> are added to the VEP command as <code>--&lt;type&gt; &lt;options&gt;</code>, in the order the rows are listed, when annotating the variant types set to <code>true</code>: nuclear SNVs (<code>snv</code>), mitochondrial SNVs (<code>snv_mito</code>) and SVs (<code>sv</code>). Rows without <code>type</code> and <code>options</code>, such as indices, only stage the file. Since the options contain commas, they need to be quoted in a CSV file.</p>
 <p><sup>2</sup> Example file for input with <code>--echtvar_snv_databases</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sample,file
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>gnomad,/path/to/gnomad.v3.1.2.echtvar.popmax.v2.zip
@@ -2335,8 +2339,8 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 <td>VEP cache matching your reference genome, either as a <code>.tar.gz</code> archive or path to a directory. A merged Ensembl/RefSeq cache is expected by default (e.g. <a href="https://ftp.ensembl.org/pub/release-116/variation/vep/homo_sapiens_merged_vep_116_GRCh38.tar.gz">homo_sapiens_merged_vep_116_GRCh38.tar.gz</a>); set <code>vep_cache_merged</code> to <code>false</code> for a non-merged cache</td>
 </tr>
 <tr>
-<td><code>vep_plugin_files</code> <sup>2</sup></td>
-<td>A CSV/TSV/JSON/YAML file with VEP plugin files, pLI and LoFtool are required. Example provided below.</td>
+<td><code>vep_files</code> <sup>2</sup></td>
+<td>A CSV/TSV/JSON/YAML file with VEP plugin and custom annotation files, and the VEP options that use them. pLI is required. Example provided below.</td>
 </tr>
 <tr>
 <td><code>extra_vep_options_sv</code></td>
@@ -2412,14 +2416,18 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>https://github.com/genomic-medicine-sweden/test-datasets/raw/b9ff54b59cdd39df5b6e278a30b08d94075a644c/reference/colorsdb.test_data.vcf.gz,AF,AC,colorsdb_af,colorsdb_ac
 </span></code></pre></div>
 <p>These databases could for example come from <a href="https://zenodo.org/records/13145123">CoLoRSdb</a>.</p>
-<p><sup>2</sup> Example file for input with <code>--vep_plugin_files</code></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>vep_files
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/spliceai_21_scores_raw_indel_-v1.3-.vcf.gz.tbi
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/spliceai_21_scores_raw_indel_-v1.3-.vcf.gz
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/spliceai_21_scores_raw_snv_-v1.3-.vcf.gz.tbi
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/pLI_values.txt
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/LoFtool_scores.txt
+<p><sup>2</sup> Example file for input with <code>--vep_files</code></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>file,type,options,snv,snv_mito,sv
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>/path/to/LoFtool_scores.txt,plugin,"LoFtool,LoFtool_scores.txt",true,true,false
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>/path/to/pLI_values.txt,plugin,"pLI,pLI_values.txt",true,true,true
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>/path/to/spliceai_scores.raw.snv.hg38.vcf.gz,plugin,"SpliceAI,snv=spliceai_scores.raw.snv.hg38.vcf.gz,indel=spliceai_scores.raw.indel.hg38.vcf.gz",true,false,false
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>/path/to/spliceai_scores.raw.snv.hg38.vcf.gz.tbi,,,,,
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>/path/to/spliceai_scores.raw.indel.hg38.vcf.gz,,,,,
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>/path/to/spliceai_scores.raw.indel.hg38.vcf.gz.tbi,,,,,
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>/path/to/clinvar.vcf.gz,custom,"clinvar.vcf.gz,CLINVAR,vcf,exact,0,CLNSIG,CLNVID,CLNREVSTAT",true,true,false
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>/path/to/clinvar.vcf.gz.tbi,,,,,
 </span></code></pre></div>
+<p>All files are staged in the VEP working directory, so options should refer to files by their file name only. <code>type</code> (<code>plugin</code> or <code>custom</code>) and <code>options</code> are added to the VEP command as <code>--&lt;type&gt; &lt;options&gt;</code>, in the order the rows are listed, when annotating the variant types set to <code>true</code>: nuclear SNVs (<code>snv</code>), mitochondrial SNVs (<code>snv_mito</code>) and SVs (<code>sv</code>). Rows without <code>type</code> and <code>options</code>, such as indices, only stage the file. Since the options contain commas, they need to be quoted in a CSV file.</p>
 <p>Turned off with <code>--skip_sv_annotation</code>.</p>
 <h4 id="rank-svs">Rank SVs</h4>
 <p>This subworkflow ranks SVs, and relies on the mapping, SV calling and SV annotation subworkflows, and requires the following additional files:</p>
