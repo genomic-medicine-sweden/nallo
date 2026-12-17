@@ -1,0 +1,19 @@
+# Temporary: end-to-end test of genomic-medicine-sweden/nf-module-updater@v1 (delete with this branch).
+name: Test nf-module-updater
+
+on:
+  push:
+    branches: [test-module-updater]
+
+jobs:
+  update:
+    uses: genomic-medicine-sweden/nf-module-updater/.github/workflows/update-modules.yml@v1
+    with:
+      base: test-module-updater
+      only-tool: genmod
+      max-prs: 1
+      bot-name: nallo-module-updater
+      bot-email: nallo-module-updater@users.noreply.github.com
+    secrets:
+      app-id: ${{ secrets.NF_GUIDELINES_APP_ID }}
+      app-private-key: ${{ secrets.NF_GUIDELINES_APP_PRIVATE_KEY }}
