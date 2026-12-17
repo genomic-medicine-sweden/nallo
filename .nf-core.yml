@@ -29,9 +29,8 @@ lint:
     - .github/workflows/linting.yml
     - .github/workflows/branch.yml
     - .prettierignore
-  modules_config: false
-  # nf-core/configs does not provide pipeline/nallo.config.
   included_configs: false
+  modules_config: false
   multiqc_config:
     - report_comment
   nextflow_config:
