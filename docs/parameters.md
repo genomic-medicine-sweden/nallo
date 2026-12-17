@@ -125,7 +125,7 @@ Less common options for the pipeline, typically set in a config file.
 | `multiqc_logo` | Custom logo file to supply to MultiQC. File name must also be set in the MultiQC config file | `string` |  |  | True |
 | `multiqc_methods_description` | Custom MultiQC yaml file containing HTML including a methods description. | `string` |  |  |  |
 | `validate_params` | Boolean whether to validate parameters against the schema at runtime | `boolean` | True |  | True |
-| `pipelines_testdata_base_path` | Base URL or local path to location of pipeline test dataset files | `string` | https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/ |  | True |
+| `pipelines_testdata_base_path` | Base URL or local path to location of pipeline test dataset files | `string` | https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/ |  | True |
 | `trace_report_suffix` | Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss. | `string` |  |  | True |
 | `help` | Display the help message. | `['boolean', 'string']` |  |  |  |
 | `help_full` | Display the full detailed help message. | `boolean` |  |  |  |
@@ -183,7 +183,7 @@ Workflow options specific to genomic-medicine-sweden/nallo
 | `vep_nuclear_genome_distance` | The distance parameter used in VEP for nuclear SNVs | `integer` | 5000 |  |  |
 | `vep_buffer_size_snv` | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SNVs | `integer` | 20000 |  |  |
 | `vep_buffer_size_sv` | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SVs | `integer` | 100 |  |  |
-| `vep_files` | Path to a CSV/TSV/JSON/YAML file with the columns file, type, options, snv, snv_mito and sv. file is a path to a VEP plugin or custom annotation file. type (plugin or custom) and options are added to the VEP command as `--<type> <options>`, e.g. `--plugin pLI,pLI_values.txt`, when annotating the variant types set to true in snv, snv_mito and sv. The pLI plugin is required for SNV and SV annotation, and LoFtool for SNV annotation. | `string` |  |  |  |
+| `vep_files` | Path to a CSV/TSV/JSON/YAML file with the columns file, type, options, snv, snv_mito and sv. file is a path to a VEP plugin or custom annotation file. type (plugin or custom) and options are added to the VEP command as `--<type> <options>`, e.g. `--plugin pLI,pLI_values.txt`, when annotating the variant types set to true in snv, snv_mito and sv. The pLI plugin with path to pLI_values.txt is required for SNV and SV annotation. | `string` |  |  |  |
 | `force_sawfish_joint_call_single_samples` | Force sawfish to run joint-call on single samples instead of all samples from the same family. This effectively causes SVDB to merge the samples into family VCFs instead. | `boolean` |  |  |  |
 | `filter_variants_hgnc_ids` | A tsv/csv file with a `hgnc_ids` column header, and then one numerical HGNC ID per row. E.g. `4281` or `HGNC:4281`. | `string` |  |  |  |
 | `filter_bcftools_snvs_expression` | An expression that is passed to bcftools view to filter SNVs, e.g. --filter_bcftools_snvs_expression "-e 'INFO/AQ>60'" | `string` | None |  |  |

@@ -623,7 +623,7 @@
                     "type": "string",
                     "fa_icon": "far fa-check-circle",
                     "description": "Base URL or local path to location of pipeline test dataset files",
-                    "default": "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/bf80152d00c9fb4c8b4aa3f00761f779173cfb79/",
+                    "default": "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/",
                     "hidden": true
                 },
                 "trace_report_suffix": {
@@ -927,7 +927,7 @@
                     "type": "string",
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.(csv|tsv|json|ya?ml)$",
-                    "description": "Path to a CSV/TSV/JSON/YAML file with the columns file, type, options, snv, snv_mito and sv. file is a path to a VEP plugin or custom annotation file. type (plugin or custom) and options are added to the VEP command as `--<type> <options>`, e.g. `--plugin pLI,pLI_values.txt`, when annotating the variant types set to true in snv, snv_mito and sv. The pLI plugin is required for SNV and SV annotation, and LoFtool for SNV annotation.",
+                    "description": "Path to a CSV/TSV/JSON/YAML file with the columns file, type, options, snv, snv_mito and sv. file is a path to a VEP plugin or custom annotation file. type (plugin or custom) and options are added to the VEP command as `--<type> <options>`, e.g. `--plugin pLI,pLI_values.txt`, when annotating the variant types set to true in snv, snv_mito and sv. The pLI plugin with path to pLI_values.txt is required for SNV and SV annotation.",
                     "schema": "assets/schema_vep_files.json"
                 },
                 "force_sawfish_joint_call_single_samples": {
