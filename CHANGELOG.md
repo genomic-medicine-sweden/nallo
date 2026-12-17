@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1369](https://github.com/genomic-medicine-sweden/nallo/pull/1084) - Updated nf-core modules for `csvtk` to v0.39.0
 - [#1374](https://github.com/genomic-medicine-sweden/nallo/pull/1374) - Pipeline by default expects a merged VEP cache, aligning with https://github.com/genomic-medicine-sweden/nallorefs
 - [#1380](https://github.com/genomic-medicine-sweden/nallo/pull/1380) - Clarified in the usage docs that SNVs are ranked per parallel region, so compound heterozygous variants are only detected within a region, and how `--snv_call_regions` records are distributed across regions
+- [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Updated pipeline template to nf-core/tools 4.2.1
+- [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Bumped minimum Nextflow version to 26.10.4
+- [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Updated nf-schema plugin to 2.7.3
+- [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Excluded nf-core modules and subworkflows (everything outside `modules/local` and `subworkflows/local`) from the `nextflow-lint` pre-commit hook so it no longer reformats them
 
 ### Removed
 
