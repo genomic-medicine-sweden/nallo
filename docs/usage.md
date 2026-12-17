@@ -426,14 +426,14 @@ The following additional files are required:
 
 <!-- TODO: genmod_score_config_snvs, genmod_reduced_penetrance and variant_consequences_snvs should link to real examples -->
 
-| Parameter                            | Description                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `vep_cache`                          | VEP cache matching your reference genome, either as a `.tar.gz` archive or path to a directory. A merged Ensembl/RefSeq cache is expected by default (e.g. [homo_sapiens_merged_vep_116_GRCh38.tar.gz](https://ftp.ensembl.org/pub/release-116/variation/vep/homo_sapiens_merged_vep_116_GRCh38.tar.gz)); set `vep_cache_merged` to `false` for a non-merged cache                                                           |
-| `vep_plugin_files` <sup>1</sup>      | A CSV/TSV/JSON/YAML file with VEP plugin files, only pLI (`pLI_values.txt`) is required. Example provided below.                                                                                                                                                                                                                                                                                                             |
-| `echtvar_snv_databases` <sup>2</sup> | **Optional**: A CSV/TSV/JSON/YAML file with annotation databases from [echtvar encode](https://github.com/brentp/echtvar) (e.g. [`gnomad.v3.1.2.echtvar.popmax.v2.zip`](https://surfdrive.surf.nl/files/index.php/s/LddbAYQAYPqtYu6/download))                                                                                                                                                                               |
-| `extra_vep_options_snv`              | **Optional**: Options appended to the VEP core command for nuclear SNV annotation. Defaults to standard enrichment annotations including SIFT and PolyPhen. To add plugins (e.g. CADD, SpliceAI), supply the default flags plus your additions (e.g. `'--appris --biotype ... --plugin CADD,snv.tsv.gz'`, or `--plugin LoFtool,LoFtool_scores.txt` for LoFtool scores). Plugin files must be included in `vep_plugin_files`. |
-| `extra_vep_options_snv_mito`         | **Optional**: Options appended to the VEP core command for mitochondrial SNV annotation. Defaults to the same enrichment annotations as `extra_vep_options_snv` minus nuclear-only flags (`--sift`, `--polyphen`, `--humdiv`). To add MT-specific plugins (e.g. `gnomADMt` for heteroplasmy-aware allele frequencies), supply the default flags plus your additions. Plugin files must be included in `vep_plugin_files`.    |
-| `variant_consequences_snvs`          | A list of SO terms listed in the order of severity from most severe to lease severe for annotating genomic and mitochondrial SNVs. Sample file [here](https://github.com/nf-core/test-datasets/blob/raredisease/reference/variant_consequences_v2.txt). You can learn more about these terms [here](https://ensembl.org/info/genome/variation/prediction/predicted_data.html)                                                |
+| Parameter                            | Description                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vep_cache`                          | VEP cache matching your reference genome, either as a `.tar.gz` archive or path to a directory. A merged Ensembl/RefSeq cache is expected by default (e.g. [homo_sapiens_merged_vep_116_GRCh38.tar.gz](https://ftp.ensembl.org/pub/release-116/variation/vep/homo_sapiens_merged_vep_116_GRCh38.tar.gz)); set `vep_cache_merged` to `false` for a non-merged cache                                                        |
+| `vep_files` <sup>1</sup>             | A CSV/TSV/JSON/YAML file with VEP plugin and custom annotation files, and the VEP options that use them. pLI and LoFtool are required. Example provided below.                                                                                                                                                                                                                                                            |
+| `echtvar_snv_databases` <sup>2</sup> | **Optional**: A CSV/TSV/JSON/YAML file with annotation databases from [echtvar encode](https://github.com/brentp/echtvar) (e.g. [`gnomad.v3.1.2.echtvar.popmax.v2.zip`](https://surfdrive.surf.nl/files/index.php/s/LddbAYQAYPqtYu6/download))                                                                                                                                                                            |
+| `extra_vep_options_snv`              | **Optional**: Options appended to the VEP core command for nuclear SNV annotation. Defaults to standard enrichment annotations including SIFT and PolyPhen. To add plugins (e.g. CADD, SpliceAI), supply the default flags plus your additions (e.g. `'--appris --biotype ... --plugin CADD,snv.tsv.gz'`). Plugin files must be included in `vep_plugin_files`.                                                           |
+| `extra_vep_options_snv_mito`         | **Optional**: Options appended to the VEP core command for mitochondrial SNV annotation. Defaults to the same enrichment annotations as `extra_vep_options_snv` minus nuclear-only flags (`--sift`, `--polyphen`, `--humdiv`). To add MT-specific plugins (e.g. `gnomADMt` for heteroplasmy-aware allele frequencies), supply the default flags plus your additions. Plugin files must be included in `vep_plugin_files`. |
+| `variant_consequences_snvs`          | A list of SO terms listed in the order of severity from most severe to lease severe for annotating genomic and mitochondrial SNVs. Sample file [here](https://github.com/nf-core/test-datasets/blob/raredisease/reference/variant_consequences_v2.txt). You can learn more about these terms [here](https://ensembl.org/info/genome/variation/prediction/predicted_data.html)                                             |
 
 Below are parameters specific to VEP:
 
@@ -442,15 +442,21 @@ Below are parameters specific to VEP:
 | `vep_buffer_size_snv` | The number of variants VEP reads into memory at once (`--buffer_size`) when annotating nuclear and mitochondrial SNVs. Lowering it reduces memory usage at the cost of speed.    | `20000` |
 | `vep_cache_merged`    | Whether `vep_cache` is a merged Ensembl/RefSeq cache. Adds `--merged` to VEP for SNV, mitochondrial SNV and SV annotation. Set to `false` when using a non-merged Ensembl cache. | `true`  |
 
-<sup>1</sup> Example file for input with `--vep_plugin_files`
+<sup>1</sup> Example file for input with `--vep_files`
 
 ```
-vep_files
-https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/spliceai_21_scores_raw_indel_-v1.3-.vcf.gz.tbi
-https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/spliceai_21_scores_raw_indel_-v1.3-.vcf.gz
-https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/spliceai_21_scores_raw_snv_-v1.3-.vcf.gz.tbi
-https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/pLI_values.txt
+file,type,options,snv,snv_mito,sv
+/path/to/LoFtool_scores.txt,plugin,"LoFtool,LoFtool_scores.txt",true,true,false
+/path/to/pLI_values.txt,plugin,"pLI,pLI_values.txt",true,true,true
+/path/to/spliceai_scores.raw.snv.hg38.vcf.gz,plugin,"SpliceAI,snv=spliceai_scores.raw.snv.hg38.vcf.gz,indel=spliceai_scores.raw.indel.hg38.vcf.gz",true,false,false
+/path/to/spliceai_scores.raw.snv.hg38.vcf.gz.tbi,,,,,
+/path/to/spliceai_scores.raw.indel.hg38.vcf.gz,,,,,
+/path/to/spliceai_scores.raw.indel.hg38.vcf.gz.tbi,,,,,
+/path/to/clinvar.vcf.gz,custom,"clinvar.vcf.gz,CLINVAR,vcf,exact,0,CLNSIG,CLNVID,CLNREVSTAT",true,true,false
+/path/to/clinvar.vcf.gz.tbi,,,,,
 ```
+
+All files are staged in the VEP working directory, so options should refer to files by their file name only. `type` (`plugin` or `custom`) and `options` are added to the VEP command as `--<type> <options>`, in the order the rows are listed, when annotating the variant types set to `true`: nuclear SNVs (`snv`), mitochondrial SNVs (`snv_mito`) and SVs (`sv`). Rows without `type` and `options`, such as indices, only stage the file. Since the options contain commas, they need to be quoted in a CSV file.
 
 <sup>2</sup> Example file for input with `--echtvar_snv_databases`:
 
@@ -486,6 +492,10 @@ This subworkflow ranks SNVs, and relies on the alignment, SNV calling and SNV an
 
 Turned off with `--skip_rank_variants`.
 
+!!!warning
+
+    Nuclear SNVs are ranked separately in each of the `--snv_calling_processes` regions, and the ranked VCFs are concatenated afterwards. GENMOD can only detect compound heterozygous variants when both variants are in the same region. See [Target regions](#target-regions) for what this means when using `--target_regions` or `--snv_call_regions`.
+
 #### SV annotation
 
 This subworkflow relies on the alignment and SV calling subworkflows. If SV phasing is enabled, phased SVs will be annotated.
@@ -496,7 +506,7 @@ The following additional files are required:
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `svdb_sv_databases` <sup>1</sup> | CSV/TSV/JSON/YAML file with databases (VCFs) used for structural variant annotation                                                                                                                                                                                                                                                                                |
 | `vep_cache`                      | VEP cache matching your reference genome, either as a `.tar.gz` archive or path to a directory. A merged Ensembl/RefSeq cache is expected by default (e.g. [homo_sapiens_merged_vep_116_GRCh38.tar.gz](https://ftp.ensembl.org/pub/release-116/variation/vep/homo_sapiens_merged_vep_116_GRCh38.tar.gz)); set `vep_cache_merged` to `false` for a non-merged cache |
-| `vep_plugin_files` <sup>2</sup>  | A CSV/TSV/JSON/YAML file with VEP plugin files, only pLI (`pLI_values.txt`) is required. Example provided below.                                                                                                                                                                                                                                                   |
+| `vep_files` <sup>2</sup>         | A CSV/TSV/JSON/YAML file with VEP plugin and custom annotation files, and the VEP options that use them. pLI is required. Example provided below.                                                                                                                                                                                                                  |
 | `extra_vep_options_sv`           | **Optional**: Options appended to the VEP core command for SV annotation. Defaults to standard enrichment annotations. To add plugins, supply the default flags plus your additions (e.g. `'--appris --biotype ... --plugin CADD,sv.tsv.gz'`). Plugin files must be included in `vep_plugin_files`.                                                                |
 | `variant_consequences_svs`       | A list of SO terms listed in the order of severity from most severe to lease severe for annotating SVs. Sample file [here](https://github.com/nf-core/test-datasets/blob/raredisease/reference/variant_consequences_v2.txt). You can learn more about these terms [here](https://ensembl.org/info/genome/variation/prediction/predicted_data.html)                 |
 
@@ -526,12 +536,21 @@ https://github.com/genomic-medicine-sweden/test-datasets/raw/b9ff54b59cdd39df5b6
 
 These databases could for example come from [CoLoRSdb](https://zenodo.org/records/13145123).
 
-<sup>2</sup> Example file for input with `--vep_plugin_files`
+<sup>2</sup> Example file for input with `--vep_files`
 
 ```
-vep_files
-https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/nallo/reference/vep_plugins/pLI_values.txt
+file,type,options,snv,snv_mito,sv
+/path/to/LoFtool_scores.txt,plugin,"LoFtool,LoFtool_scores.txt",true,true,false
+/path/to/pLI_values.txt,plugin,"pLI,pLI_values.txt",true,true,true
+/path/to/spliceai_scores.raw.snv.hg38.vcf.gz,plugin,"SpliceAI,snv=spliceai_scores.raw.snv.hg38.vcf.gz,indel=spliceai_scores.raw.indel.hg38.vcf.gz",true,false,false
+/path/to/spliceai_scores.raw.snv.hg38.vcf.gz.tbi,,,,,
+/path/to/spliceai_scores.raw.indel.hg38.vcf.gz,,,,,
+/path/to/spliceai_scores.raw.indel.hg38.vcf.gz.tbi,,,,,
+/path/to/clinvar.vcf.gz,custom,"clinvar.vcf.gz,CLINVAR,vcf,exact,0,CLNSIG,CLNVID,CLNREVSTAT",true,true,false
+/path/to/clinvar.vcf.gz.tbi,,,,,
 ```
+
+All files are staged in the VEP working directory, so options should refer to files by their file name only. `type` (`plugin` or `custom`) and `options` are added to the VEP command as `--<type> <options>`, in the order the rows are listed, when annotating the variant types set to `true`: nuclear SNVs (`snv`), mitochondrial SNVs (`snv_mito`) and SVs (`sv`). Rows without `type` and `options`, such as indices, only stage the file. Since the options contain commas, they need to be quoted in a CSV file.
 
 Turned off with `--skip_sv_annotation`.
 
@@ -582,7 +601,9 @@ The `--target_regions` parameter can be used to limit parts of the analysis to i
 
 !!!warning
 
-    Note that when using `--snv_call_regions` together with `--snv_calling_processes > 1` and you are interested in ranking compound variants, make sure that the regions in your BED file doesn't break any genes, since genmod relies on the variants being in the same file. Because of this, Nallo will not split entries in the BED file any further.
+    SNVs are called, annotated and ranked in parallel regions (`--snv_calling_processes`, default 13), and the regions are only concatenated after ranking. GENMOD can therefore only detect compound heterozygous variants when both variants end up in the same region.
+
+    Without `--snv_call_regions`, the regions are built from whole chromosomes, so genes are never split. When `--snv_call_regions` (or `--target_regions`) is set with `--snv_calling_processes > 1`, the records in the BED file are distributed across the regions. Overlapping and adjacent records are merged first, and Nallo never splits a record, but separate records can end up in different regions. If you are interested in compound heterozygous variants, make sure each gene is covered by a single BED record, for example one record per gene rather than one per exon, or set `--snv_calling_processes 1`.
 
 !!!note
 
@@ -647,7 +668,7 @@ If `-profile` is not specified, the pipeline will run locally and expect all sof
 - `apptainer`
   - A generic configuration profile to be used with [Apptainer](https://apptainer.org/)
 - `wave`
-  - A generic configuration profile to enable [Wave](https://seqera.io/wave/) containers. Use together with one of the above (requires Nextflow ` 24.03.0-edge` or later).
+  - A generic configuration profile to enable [Wave](https://seqera.io/wave/) containers. Use together with one of the above (requires Nextflow `24.03.0-edge` or later).
 - `conda`
   - A generic configuration profile to be used with [Conda](https://conda.io/docs/). Please only use Conda as a last resort i.e. when it's not possible to run the pipeline with Docker, Singularity, Podman, Shifter, Charliecloud, or Apptainer.
 
