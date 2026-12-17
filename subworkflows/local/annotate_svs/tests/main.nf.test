@@ -205,7 +205,7 @@ nextflow_workflow {
 
         when {
             params {
-                extra_vep_options_sv = '--dir_plugins . --plugin pLI,pLI_values.txt'
+                extra_vep_options_sv = ''
             }
             workflow {
                 """
@@ -223,6 +223,7 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugins/pLI_values.txt', checkIfExists: true)
                 ])
+                input[6] = channel.value('--plugin pLI,pLI_values.txt')
                 """
             }
         }
@@ -246,7 +247,7 @@ nextflow_workflow {
 
         when {
             params {
-                extra_vep_options_sv = '--dir_plugins . --plugin pLI,pLI_values.txt'
+                extra_vep_options_sv = ''
             }
             workflow {
                 """
@@ -264,6 +265,7 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugins/pLI_values.txt', checkIfExists: true)
                 ])
+                input[6] = channel.value('--plugin pLI,pLI_values.txt')
                 """
             }
         }
