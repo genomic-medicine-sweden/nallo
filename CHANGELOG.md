@@ -36,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [#XXXX](https://github.com/genomic-medicine-sweden/nallo/pull/XXXX) - Fixed unstable modkit pileup snapshots in the ONT pipeline tests and the `CALL_METHYLATION_MODKIT` subworkflow tests by using a fixed `--filter-threshold`; the threshold modkit estimates from sampled reads depends on the thread count and thread timing, even with `--seed`
+
 ### Parameters
 
 | Old parameter        | New parameter                   |
