@@ -43,7 +43,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 |                      | `--vep_cache_merged`            |
 | `--vep_plugin_files` | `--vep_files`                   |
 
-
 ### Module updates
 
 | Tool          | Old version | New version |
