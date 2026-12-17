@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2222,7 +2222,7 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </tr>
 <tr>
 <td><code>vep_files</code> <sup>1</sup></td>
-<td>A CSV/TSV/JSON/YAML file with VEP plugin and custom annotation files, and the VEP options that use them. pLI and LoFtool are required. Example provided below.</td>
+<td>A CSV/TSV/JSON/YAML file with VEP plugin and custom annotation files, and the VEP options that use them. pLI is required. Example provided below.</td>
 </tr>
 <tr>
 <td><code>echtvar_snv_databases</code> <sup>2</sup></td>
@@ -2230,11 +2230,11 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </tr>
 <tr>
 <td><code>extra_vep_options_snv</code></td>
-<td><strong>Optional</strong>: Options appended to the VEP core command for nuclear SNV annotation. Defaults to standard enrichment annotations including SIFT and PolyPhen. To add plugins (e.g. CADD, SpliceAI), supply the default flags plus your additions (e.g. <code>'--appris --biotype ... --plugin CADD,snv.tsv.gz'</code>). Plugin files must be included in <code>vep_plugin_files</code>.</td>
+<td><strong>Optional</strong>: Options appended to the VEP core command for nuclear SNV annotation. Defaults to standard enrichment annotations including SIFT and PolyPhen. To add plugins (e.g. CADD, SpliceAI), supply the default flags plus your additions (e.g. <code>'--appris --biotype ... --plugin CADD,snv.tsv.gz'</code>). Plugin files must be included in <code>vep_files</code>.</td>
 </tr>
 <tr>
 <td><code>extra_vep_options_snv_mito</code></td>
-<td><strong>Optional</strong>: Options appended to the VEP core command for mitochondrial SNV annotation. Defaults to the same enrichment annotations as <code>extra_vep_options_snv</code> minus nuclear-only flags (<code>--sift</code>, <code>--polyphen</code>, <code>--humdiv</code>). To add MT-specific plugins (e.g. <code>gnomADMt</code> for heteroplasmy-aware allele frequencies), supply the default flags plus your additions. Plugin files must be included in <code>vep_plugin_files</code>.</td>
+<td><strong>Optional</strong>: Options appended to the VEP core command for mitochondrial SNV annotation. Defaults to the same enrichment annotations as <code>extra_vep_options_snv</code> minus nuclear-only flags (<code>--sift</code>, <code>--polyphen</code>, <code>--humdiv</code>). To add MT-specific plugins (e.g. <code>gnomADMt</code> for heteroplasmy-aware allele frequencies), supply the default flags plus your additions. Plugin files must be included in <code>vep_files</code>.</td>
 </tr>
 <tr>
 <td><code>variant_consequences_snvs</code></td>
@@ -2306,7 +2306,7 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </tr>
 <tr>
 <td><code>genmod_score_config_snvs_mito</code></td>
-<td>Required when ranking mitochondrial SNVs; not required with <code>--skip_mitochondrial_calling</code> or <code>--skip_rank_variants</code>. Should reference only fields produced by the MT VEP command (i.e. exclude nuclear-only annotations such as SIFT, PolyPhen, SpliceAI, LoFtool).</td>
+<td>Required when ranking mitochondrial SNVs; not required with <code>--skip_mitochondrial_calling</code> or <code>--skip_rank_variants</code>. Should reference only fields produced by the MT VEP command (i.e. exclude nuclear-only annotations such as SIFT, PolyPhen and any plugins added through <code>vep_files</code> with <code>snv_mito</code> set to <code>false</code>, e.g. SpliceAI).</td>
 </tr>
 <tr>
 <td><code>genmod_reduced_penetrance</code></td>
@@ -2314,6 +2314,10 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>LoFtool is not annotated by default. GENMOD fails if <code>genmod_score_config_snvs</code> references a CSQ field that is missing from the VCF, so either remove sections that use <code>csq_key = LoFtool</code> from the rank model, or add the LoFtool plugin and <code>LoFtool_scores.txt</code> to <code>vep_files</code>.</p>
+</div>
 <p>Turned off with <code>--skip_rank_variants</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
