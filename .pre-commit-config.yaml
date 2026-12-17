@@ -47,6 +47,7 @@ repos:
     hooks:
       - id: nextflow-lint
         files: '\.nf$|nextflow\.config$'
+        exclude: "^(modules|subworkflows)/(?!local/)"
         args: ["-output", "json", "-format", "-harshil-alignment"]
   - repo: local
     hooks:
