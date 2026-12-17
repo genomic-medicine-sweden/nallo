@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Added `--vep_buffer_size_snv` (used for both nuclear and mitochondrial SNVs) and `--vep_buffer_size_sv` to set the VEP `--buffer_size`
 - [#1363](https://github.com/genomic-medicine-sweden/nallo/pull/1363) - Added `splitubam_compression_level` parameter.
 - [#1374](https://github.com/genomic-medicine-sweden/nallo/pull/1374) - Added `--vep_cache_merged` (default `true`) to add `--merged` to VEP for a merged Ensembl/RefSeq VEP cache; set it to `false` for a non-merged cache
-- [#1383](https://github.com/genomic-medicine-sweden/nallo/pull/1383) - Added a GitHub Actions workflow, run on Tuesdays and Fridays, that opens one PR per tool for outdated nf-core modules, with regenerated container configs and `--update-snapshot` runs of the related nf-test tests
+- [#1383](https://github.com/genomic-medicine-sweden/nallo/pull/1383) - Added a workflow, run on Tuesdays and Fridays, that uses [nf-module-updater](https://github.com/genomic-medicine-sweden/nf-module-updater) to open one PR per tool for outdated nf-core modules, with regenerated container configs, nf-test snapshots and a CHANGELOG line
 
 ### Changed
 
