@@ -1,7 +1,7 @@
 {
     "samplesheet_bam | aligned_bam column": {
         "content": [
-            369,
+            356,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -223,6 +223,9 @@
                     "severus": 1.7
                 },
                 "RUN_SNIFFLES": {
+                    "sniffles": "2.8.1"
+                },
+                "RUN_SNIFFLES_JOINT": {
                     "sniffles": "2.8.1"
                 },
                 "SAMBAMBA_DEPTH": {
@@ -1073,8 +1076,8 @@
                 "HG002_pbcpgtools.combined.bed.gz.tbi:md5,90ae4eebbc401d6c3630bc04b0965e87",
                 "HG002_pbcpgtools.hap1.bed.gz:md5,23c944121757e96e697e4af83059ebca",
                 "HG002_pbcpgtools.hap1.bed.gz.tbi:md5,75984e5d2fb5932c07f2313a42401814",
-                "HG002_pbcpgtools.hap2.bed.gz:md5,25d776bf2ecda21f476a2d6d0fa61360",
-                "HG002_pbcpgtools.hap2.bed.gz.tbi:md5,d01cfdb2bef072e5af86be65a21def45",
+                "HG002_pbcpgtools.hap2.bed.gz:md5,17d7097a96de41ddb75e1bd3140ba79f",
+                "HG002_pbcpgtools.hap2.bed.gz.tbi:md5,bf8cfd7e753d81859079c02f40cb314c",
                 "HG003_pbcpgtools.combined.bed.gz:md5,15c43e701e4ef4e134a54e83fc99d8ff",
                 "HG003_pbcpgtools.combined.bed.gz.tbi:md5,b08932c1b729c5344b9614fbf8900799",
                 "HG003_pbcpgtools.hap1.bed.gz:md5,9a9001948f797a0c0b87e809173b8fc2",
@@ -1108,11 +1111,11 @@
                 "multiqc_bcftools_stats.txt:md5,bde59835db1cd3f3282d0e3c128dba2c",
                 "multiqc_citations.txt:md5,b3367d20aa6e8306ca1c32c0f5993899",
                 "multiqc_fastqc.txt:md5,41417ff3ad3b211922498c6968f53a92",
-                "multiqc_general_stats.txt:md5,c01a070d3584d7a01a7c46238f5f24ad",
+                "multiqc_general_stats.txt:md5,2e1b7e87bed969a32396afdce4b743cf",
                 "multiqc_whatshap_phased_bp_plot.txt:md5,84b18ab73d2569912d69a20b3b2bf869",
                 "peddy_relatedness_plot.txt:md5,ccb7576c82712746a7805e4b08f8de11",
                 "somalier_stats.txt:md5,2087a0114648e698a828f29eac18f5e4",
-                "whatshap-stats-table.txt:md5,1ca5af732f10591c7ab20687185a1018",
+                "whatshap-stats-table.txt:md5,7423dbfc8ab8f4a5f133195eb19a6dcd",
                 "FAM.ped:md5,c1be629e4d55fe3bd2b661c340ddedc1",
                 "HG002_cramino_aligned_phased.arrow:md5,4a7bb8400aab52dacada11e880a49f8f",
                 "HG003_cramino_aligned_phased.arrow:md5,e1f9acb0a19c97dcd57075c003f3ab7c",
@@ -1147,13 +1150,13 @@
                 "FAM.vs.html:md5,d5231a6c1f32ad5eb149d5dadadfa35a",
                 "HG002_whatshap_stats.gtf.gz:md5,c190bf878ed9b0a434e40ad46b820677",
                 "HG002_whatshap_stats.gtf.gz.tbi:md5,28ba5f31c3b148837eb1f1dfb1c17b56",
-                "HG002_whatshap_stats.tsv:md5,505494acabcfe860b4578b1d3a473bc2",
+                "HG002_whatshap_stats.tsv:md5,3537531f0efd516eb6a539b72afb9d40",
                 "HG003_whatshap_stats.gtf.gz:md5,3ac719a2f40a1cea540123454c081fd5",
                 "HG003_whatshap_stats.gtf.gz.tbi:md5,e6ea891c3185bfbc9850f6f16de0aa89",
-                "HG003_whatshap_stats.tsv:md5,71f8c76f446c659020365942a827c452",
+                "HG003_whatshap_stats.tsv:md5,89fb23e837eefe57498704cf66fbf04d",
                 "HG004_whatshap_stats.gtf.gz:md5,bbe8ad019edcf079d26f1645c79fe2c5",
                 "HG004_whatshap_stats.gtf.gz.tbi:md5,de03190e068e222d46a3fb2749af7f27",
-                "HG004_whatshap_stats.tsv:md5,8ae3802adb0796e8765c40a9bdfb965b",
+                "HG004_whatshap_stats.tsv:md5,b6ebed38f030859369d001f678da0e5d",
                 "HG002_sambamba_depth.bed:md5,7acdc503fab76e33fa6b00446a82971c",
                 "HG003_sambamba_depth.bed:md5,6b87e82e7624db10f2d15a890bcfe6cf",
                 "HG004_sambamba_depth.bed:md5,ad9af0d845359cfd0ee86e478e5960d7",
@@ -1162,7 +1165,7 @@
                 "HG002_hificnv.maf.bw:md5,c56d5595cc537591a4bda214715ef223",
                 "HG002_pbcpgtools.combined.bw:md5,364560bf139066bba4500dcc9dd63297",
                 "HG002_pbcpgtools.hap1.bw:md5,9bc2fde6a47087e8ee3f433422228375",
-                "HG002_pbcpgtools.hap2.bw:md5,e744626ec53bab864676d2b6f9191d0b",
+                "HG002_pbcpgtools.hap2.bw:md5,70633c8f28f266ea994ad59df7de6765",
                 "HG003_hificnv.copynum.bedgraph:md5,ae903b00036ac3a24be0e3e4abff3594",
                 "HG003_hificnv.depth.bw:md5,6c28b05317e277eba3b4ffefb443ae62",
                 "HG003_hificnv.maf.bw:md5,f89f151bd6fcefde976c2c8574caff23",
@@ -1284,15 +1287,15 @@
                 ],
                 [
                     "FAM_svs_annotated_ranked_clinical.vcf.gz",
-                    "VcfFile [chromosomes=[chr16], sampleCount=3, variantCount=7, phased=false, phasedAutodetect=false]"
+                    "VcfFile [chromosomes=[chr16], sampleCount=3, variantCount=6, phased=false, phasedAutodetect=false]"
                 ],
                 [
                     "FAM_svs_annotated_ranked_research.vcf.gz",
-                    "VcfFile [chromosomes=[chrX, chr16, chr17, chrM], sampleCount=3, variantCount=37, phased=false, phasedAutodetect=false]"
+                    "VcfFile [chromosomes=[chrX, chr16, chr17, chrM], sampleCount=3, variantCount=36, phased=false, phasedAutodetect=false]"
                 ],
                 [
                     "FAM_svs_unphased.vcf.gz",
-                    "VcfFile [chromosomes=[chrX, chr16, chr17, chrM], sampleCount=3, variantCount=37, phased=false, phasedAutodetect=false]"
+                    "VcfFile [chromosomes=[chrX, chr16, chr17, chrM], sampleCount=6, variantCount=36, phased=false, phasedAutodetect=false]"
                 ]
             ],
             [
