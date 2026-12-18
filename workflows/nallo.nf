@@ -91,6 +91,7 @@ RUN MAIN WORKFLOW
 
 workflow NALLO {
     take:
+    ch_annotsv_annotations
     ch_cadd_header
     ch_cadd_prescored_indels
     ch_cadd_resources
@@ -141,6 +142,8 @@ workflow NALLO {
     ch_vep_cache_unprocessed
     ch_vep_files                                // channel: [mandatory] [ path(file), val(type), val(options), val(snv), val(snv_mito), val(sv) ]
     val_alignment_processes
+    val_annotate_annotsv
+    val_annotsv_info_fields
     val_assembly_aligner
     val_bigwig_modcodes
     val_convert_unphased_aligned_reads_to_cram
@@ -1123,6 +1126,9 @@ workflow NALLO {
     // Annotate SVs
     //
     if (!val_skip_sv_annotation) {
+        def val_annotsv_info_fields_list = val_annotsv_info_fields
+            ? val_annotsv_info_fields.split(',').collect { field -> field.trim() }.unique()
+            : []
 
         ANNOTATE_SVS(
             ch_sv_vcf_for_annotation,
@@ -1132,6 +1138,9 @@ workflow NALLO {
             val_vep_cache_version,
             getVepFiles(ch_vep_files),
             getVepOptions(ch_vep_files, 'sv'),
+            val_annotate_annotsv,
+            ch_annotsv_annotations,
+            val_annotsv_info_fields_list,
         )
 
         ch_clin_research_svs_vcf = ANNOTATE_SVS.out.vcf.multiMap { meta, vcf ->
@@ -1600,9 +1609,7 @@ def buildRankVariantsInputChannel(ch_vcf, ch_ped, variant_type, ch_score_config,
  */
 def getVepFiles(ch_vep_files) {
     return ch_vep_files
-        // Skip the empty default value used when no samplesheet is given
         .filter { row -> row }
-        // Name the samplesheet columns
         .map { file, type, options, snv, snv_mito, sv ->
             [
                 file: file,
@@ -1611,9 +1618,7 @@ def getVepFiles(ch_vep_files) {
                 annotate: [snv: snv == true, snv_mito: snv_mito == true, sv: sv == true],
             ]
         }
-        // All files are staged for every VEP run, also those only used as indices
         .map { plugin -> plugin.file }
-        // Gather all files into one list for the VEP process
         .collect()
 }
 
@@ -1631,9 +1636,7 @@ def getVepOptions(ch_vep_files, variant_type) {
     }
 
     return ch_vep_files
-        // Skip the empty default value used when no samplesheet is given
         .filter { row -> row }
-        // Name the samplesheet columns
         .map { _file, type, options, snv, snv_mito, sv ->
             [
                 type: type,
@@ -1641,11 +1644,8 @@ def getVepOptions(ch_vep_files, variant_type) {
                 annotate: [snv: snv == true, snv_mito: snv_mito == true, sv: sv == true],
             ]
         }
-        // Keep rows with options that should be added to this variant type
         .filter { plugin -> plugin.type && plugin.options && plugin.annotate[variant_type] }
-        // Build the VEP option, e.g. --plugin pLI,pLI_values.txt or --custom clinvar.vcf.gz,CLINVAR,...
         .map { plugin -> "--${plugin.type} ${plugin.options}" }
-        // Join all options in samplesheet order into one string, empty if there are none
         .collect()
         .map { options -> options.join(' ') }
         .ifEmpty('')
