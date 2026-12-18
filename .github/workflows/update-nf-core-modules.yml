@@ -28,8 +28,10 @@ jobs:
       pull-requests: read
     # Scheduled runs only in the main repository; forks can still run it manually
     if: github.event_name == 'workflow_dispatch' || github.repository == 'genomic-medicine-sweden/nallo'
-    uses: genomic-medicine-sweden/nf-module-updater/.github/workflows/update-modules.yml@v1
+    # Pinned to a commit, not a tag, because the App key is passed to this code. Bump both deliberately.
+    uses: genomic-medicine-sweden/nf-module-updater/.github/workflows/update-modules.yml@c49563e094b043a0e29d9d3d685d04d721b35411 # v1.0.1
     with:
+      updater-ref: c49563e094b043a0e29d9d3d685d04d721b35411 # same commit as in `uses:`
       base: dev
       max-prs: ${{ inputs.max_prs || 50 }}
       only-tool: ${{ inputs.only_tool }}
