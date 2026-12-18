@@ -17,8 +17,15 @@ on:
         type: number
         default: 50
 
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   update:
+    permissions:
+      contents: read
+      pull-requests: read
     # Scheduled runs only in the main repository; forks can still run it manually
     if: github.event_name == 'workflow_dispatch' || github.repository == 'genomic-medicine-sweden/nallo'
     uses: genomic-medicine-sweden/nf-module-updater/.github/workflows/update-modules.yml@v1
@@ -26,6 +33,7 @@ jobs:
       base: dev
       max-prs: ${{ inputs.max_prs || 50 }}
       only-tool: ${{ inputs.only_tool }}
+      nf-test-version: "0.9.5" # keep equal to NFT_VER in nf-test-matrix.yml
       # Keep this identity: the bot only refreshes or closes PRs whose commits all use it
       bot-name: nallo-module-updater
       bot-email: nallo-module-updater@users.noreply.github.com
