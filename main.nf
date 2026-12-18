@@ -81,7 +81,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     ch_variant_consequences_svs
     ch_vcfexpress_prelude
     ch_vep_cache_unprocessed
-    ch_vep_plugin_files
+    ch_vep_files
     val_alignment_processes
     val_annotate_annotsv
     val_annotsv_info_fields
@@ -207,7 +207,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
         ch_variant_consequences_svs,
         ch_vcfexpress_prelude,
         ch_vep_cache_unprocessed,
-        ch_vep_plugin_files,
+        ch_vep_files,
         val_alignment_processes,
         val_annotate_annotsv,
         val_annotsv_info_fields,
@@ -491,7 +491,7 @@ workflow {
         params.variant_consequences_snvs,
         params.variant_consequences_svs,
         params.vep_cache,
-        params.vep_plugin_files,
+        params.vep_files,
         params.version,
     )
 
@@ -550,7 +550,7 @@ workflow {
         createReferenceChannelFromPath(params.variant_consequences_svs),
         file("${projectDir}/assets/vcf_express_found_in_prelude.lua"),
         createReferenceChannelFromPath(params.vep_cache, channel.value([[], []])),
-        createReferenceChannelFromSamplesheet(params.vep_plugin_files, 'assets/schema_vep_plugin_files.json', channel.value([])),
+        createReferenceChannelFromSamplesheet(params.vep_files, 'assets/schema_vep_files.json', channel.value([])),
         params.alignment_processes,
         params.annotsv_annotations,
         params.annotsv_info_fields,

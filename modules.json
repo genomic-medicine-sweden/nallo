@@ -184,7 +184,7 @@
                     },
                     "fastqc": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "e53065dc88b45d4764d0149f32d76e6270e1c9d6",
                         "installed_by": ["modules"]
                     },
                     "find/concatenate": {
@@ -336,7 +336,7 @@
                     },
                     "multiqc": {
                         "branch": "master",
-                        "git_sha": "868791e991feaaeff234b79f7910b6b442627529",
+                        "git_sha": "772fed86c946e28a6cbf34c5c97967f01250a6d1",
                         "installed_by": ["modules"]
                     },
                     "paraphase": {
@@ -555,17 +555,17 @@
                 "nf-core": {
                     "utils_nextflow_pipeline": {
                         "branch": "master",
-                        "git_sha": "05954dab2ff481bcb999f24455da29a5828af08d",
+                        "git_sha": "c2b22d85f30a706a3073387f30380704fcae013b",
                         "installed_by": ["subworkflows"]
                     },
                     "utils_nfcore_pipeline": {
                         "branch": "master",
-                        "git_sha": "a3fb7351b1fdb2b1de282b765816bbea190e86a8",
+                        "git_sha": "6ef220fd9252b42fb3c50348bbdbcb6246730686",
                         "installed_by": ["subworkflows"]
                     },
                     "utils_nfschema_plugin": {
                         "branch": "master",
-                        "git_sha": "fdc08b8b1ae74f56686ce21f7ea11ad11990ce57",
+                        "git_sha": "a7b27fd25bfa8dcc07d299e88bd790585901a436",
                         "installed_by": ["subworkflows"]
                     },
                     "vcf_filter_bcftools_ensemblvep": {

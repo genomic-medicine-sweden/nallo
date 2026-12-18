@@ -71,9 +71,10 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
-                input[6] = false
-                input[7] = channel.value([[:], []])
-                input[8] = []
+                input[6] = channel.value("")
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
                 """
             }
         }
@@ -112,9 +113,10 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
-                input[6] = false
-                input[7] = channel.value([[:], []])
-                input[8] = []
+                input[6] = channel.value("")
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
                 """
             }
         }
@@ -156,9 +158,10 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
-                input[6] = false
-                input[7] = channel.value([[:], []])
-                input[8] = []
+                input[6] = channel.value("")
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
                 """
             }
         }
@@ -193,9 +196,10 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
-                input[6] = false
-                input[7] = channel.value([[:], []])
-                input[8] = []
+                input[6] = channel.value("")
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
                 """
             }
         }
@@ -205,6 +209,90 @@ nextflow_workflow {
                 { assert workflow.success },
                 { assert !workflow.trace.succeeded().any { task -> task.name.contains('ANNOTSV_ANNOTSV') } },
                 { assert !workflow.trace.succeeded().any { task -> task.name.contains('BCFTOOLS_IMPORT_ANNOTSV_FIELDS') } },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+
+    }
+
+    test("severus, fasta, svdb, vep_cache, '116', pLI plugin only") {
+
+        when {
+            params {
+                extra_vep_options_sv = ''
+            }
+            workflow {
+                """
+                input[0] = SEVERUS.out.all_vcf
+                input[1] = GUNZIP.out.gunzip
+                input[2] = channel.of([
+                    'https://github.com/genomic-medicine-sweden/test-datasets/raw/b9ff54b59cdd39df5b6e278a30b08d94075a644c/reference/colorsdb.test_data.vcf.gz',
+                    'AF',
+                    'AC',
+                    'colorsdb_af',
+                    'colorsdb_ac'
+                ])
+                input[3] = UNTAR.out.untar
+                input[4] = channel.value(params.vep_cache_version as String)
+                input[5] = channel.of([
+                    file(params.pipelines_testdata_base_path + 'reference/vep_plugins/pLI_values.txt', checkIfExists: true)
+                ])
+                input[6] = channel.value('--plugin pLI,pLI_values.txt')
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert path(workflow.out.vcf.get(0).get(1)).linesGzip.find { line -> line.startsWith('##INFO=<ID=CSQ') }.contains('pLI') },
+                { assert snapshot(
+                    path(workflow.out.vcf.get(0).get(1)).vcf.variantsMD5,
+                    file(workflow.out.tbi.get(0).get(1)).name
+                ).match() }
+            )
+        }
+
+    }
+
+    test("severus, fasta, svdb, vep_cache, '116', pLI plugin only -stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                extra_vep_options_sv = ''
+            }
+            workflow {
+                """
+                input[0] = SEVERUS.out.all_vcf
+                input[1] = GUNZIP.out.gunzip
+                input[2] = channel.of([
+                    'https://github.com/genomic-medicine-sweden/test-datasets/raw/b9ff54b59cdd39df5b6e278a30b08d94075a644c/reference/colorsdb.test_data.vcf.gz',
+                    'AF',
+                    'AC',
+                    'colorsdb_af',
+                    'colorsdb_ac'
+                ])
+                input[3] = UNTAR.out.untar
+                input[4] = channel.value(params.vep_cache_version as String)
+                input[5] = channel.of([
+                    file(params.pipelines_testdata_base_path + 'reference/vep_plugins/pLI_values.txt', checkIfExists: true)
+                ])
+                input[6] = channel.value('--plugin pLI,pLI_values.txt')
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
                 { assert snapshot(workflow.out).match() }
             )
         }
@@ -233,9 +321,10 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
-                input[6] = true
-                input[7] = channel.value([[id: 'test_annotations'], file(projectDir)])
-                input[8] = ['ACMG_class', 'AnnotSV_ranking_score']
+                input[6] = channel.value("")
+                input[7] = true
+                input[8] = channel.value([[id: 'test_annotations'], file(projectDir)])
+                input[9] = ['ACMG_class', 'AnnotSV_ranking_score']
                 """
             }
         }

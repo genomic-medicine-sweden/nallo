@@ -10,6 +10,7 @@ workflow ANNOTATE_SVS {
     ch_vep_cache            // channel: [mandatory] [ val(meta), path(cache) ]
     val_vep_cache_version   // string: [mandatory] default: 116
     ch_vep_extra_files      // channel: [mandatory] [ path(files) ]
+    ch_vep_options_sv       // channel: [mandatory] val(options) VEP options from the --vep_files samplesheet for SVs
     val_annotate_annotsv    // bool: [mandatory] should AnnotSV annotate family SVs
     ch_annotsv_annotations  // channel: [optional] [ val(meta), path(annotations directory) ]
     val_annotsv_info_fields // list: validated AnnotSV TSV column names to copy to INFO
@@ -35,7 +36,7 @@ workflow ANNOTATE_SVS {
     )
 
     ENSEMBLVEP_SV(
-        SVDB_QUERY.out.vcf.map { meta, vcf -> [meta, vcf, []] },
+        SVDB_QUERY.out.vcf.combine(ch_vep_options_sv).map { meta, vcf, options -> [meta + [vep_options: options], vcf, []] },
         "GRCh38",
         "homo_sapiens",
         val_vep_cache_version,
@@ -45,8 +46,8 @@ workflow ANNOTATE_SVS {
         [[], []],
     )
 
-    ch_annotated_vcf = ENSEMBLVEP_SV.out.vcf
-    ch_annotated_tbi = ENSEMBLVEP_SV.out.tbi
+    ch_annotated_vcf = ENSEMBLVEP_SV.out.vcf.map { meta, vcf -> [meta - meta.subMap('vep_options'), vcf] }
+    ch_annotated_tbi = ENSEMBLVEP_SV.out.tbi.map { meta, tbi -> [meta - meta.subMap('vep_options'), tbi] }
 
     if (val_annotate_annotsv) {
         ANNOTATE_ANNOTSV(
