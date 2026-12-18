@@ -74,16 +74,16 @@
                     "gawk": "5.3.1"
                 },
                 "GENMOD_ANNOTATE": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_COMPOUND": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_MODELS": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_SCORE": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GUNZIP_FASTA": {
                     "gunzip": 1.13
@@ -298,7 +298,7 @@
                 "svs/family/hg002/hg002_svs_annotated_ranked_research.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-17T15:13:38.979670632",
+        "timestamp": "2026-12-18T23:08:42.937901852",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -388,16 +388,16 @@
                     "gawk": "5.3.1"
                 },
                 "GENMOD_ANNOTATE": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_COMPOUND": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_MODELS": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_SCORE": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GUNZIP_FASTA": {
                     "gunzip": 1.13
@@ -804,7 +804,7 @@
                 "svs/family/FAM/FAM_svs_annotated_ranked_research.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-17T15:13:05.356349641",
+        "timestamp": "2026-12-18T23:07:37.477758477",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
