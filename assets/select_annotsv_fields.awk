@@ -31,7 +31,13 @@ FNR == 1 {
 		if (value == "" || value == "NA") {
 			value = "."
 		}
-		# Use commas for AnnotSV's semicolon separators in e.g Gene_name,
+		# Escape literal punctuation before inserting VCF list separators.
+		# Escape '%' first so literal text cannot mimic an escape.
+		gsub(/%/, "%25", value)
+		gsub(/ /, "%20", value)
+		gsub(/:/, "%3A", value)
+		gsub(/=/, "%3D", value)
+		gsub(/,/, "%2C", value)
 		gsub(/;/, ",", value)
 		row = row OFS value
 	}

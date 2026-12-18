@@ -504,6 +504,8 @@ To specify which annotations to copy from the whole-variant (`full`) TSV rows to
 
 Nallo matches report rows to VCF records by chromosome, position, and ID. This combination is expected to identify a single VCF record and a single report row. Records without an imported annotation are retained in the VCF.
 
+Imported INFO fields use `Type=String,Number=.`. AnnotSV entries separated by semicolons become comma-delimited VCF lists. Literal commas inside an entry are percent-encoded. In a Genmod scoring config, use `separators = ',',` to score list elements.
+
 Below are parameters specific to VEP:
 
 | Parameter            | Description                                                                                                                                        | Default |

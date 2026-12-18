@@ -26,11 +26,11 @@ workflow ANNOTATE_ANNOTSV {
         [[], []],
     )
 
-    // Write one INFO header row per selected annotsv field for bcftools annotate.
+    // Imported INFO strings may contain one or more AnnotSV entries.
     // TODO: Use AnnotSV's VCF INFO definitions for the selected fields once its
     //       VCF export works reliably.
     def header_lines = val_annotsv_info_fields.collect { field ->
-        "##INFO=<ID=${field},Number=1,Type=String,Description=\"Annotation sourced from AnnotSV TSV\">"
+        "##INFO=<ID=${field},Number=.,Type=String,Description=\"Annotation sourced from AnnotSV TSV\">"
     }
     ch_annotsv_header = channel.value(header_lines.join('\n'))
         .collectFile(name: 'header.txt', newLine: true)
