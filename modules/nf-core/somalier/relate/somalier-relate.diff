@@ -1,14 +1,4 @@
 Changes in component 'nf-core/somalier/relate'
-Changes in 'somalier/relate/environment.yml':
---- modules/nf-core/somalier/relate/environment.yml
-+++ modules/nf-core/somalier/relate/environment.yml
-@@ -4,4 +4,4 @@
-   - conda-forge
-   - bioconda
- dependencies:
--  - bioconda::somalier=0.3.6
-+  - bioconda::somalier=0.2.18
-
 Changes in 'somalier/relate/main.nf':
 --- modules/nf-core/somalier/relate/main.nf
 +++ modules/nf-core/somalier/relate/main.nf
@@ -23,7 +13,7 @@ Changes in 'somalier/relate/main.nf':
  
      input:
      tuple val(meta), path(extract), path(ped)
-@@ -45,6 +45,10 @@
+@@ -48,6 +48,10 @@
      """
      touch ${prefix}.html
      touch ${prefix}.pairs.tsv
@@ -39,7 +29,7 @@ Changes in 'somalier/relate/main.nf':
 Changes in 'somalier/relate/meta.yml':
 --- modules/nf-core/somalier/relate/meta.yml
 +++ modules/nf-core/somalier/relate/meta.yml
-@@ -107,27 +107,3 @@
+@@ -120,27 +120,3 @@
  maintainers:
    - "@ashotmarg"
    - "@nvnieuwk"
@@ -68,8 +58,18 @@ Changes in 'somalier/relate/meta.yml':
 -    linux/arm64:
 -      lock_file: modules/nf-core/somalier/relate/.conda-lock/linux_arm64-bd-76b5278bf32df42f_1.txt
 
-'modules/nf-core/somalier/relate/.conda-lock/linux_arm64-bd-76b5278bf32df42f_1.txt' is unchanged
+Changes in 'somalier/relate/environment.yml':
+--- modules/nf-core/somalier/relate/environment.yml
++++ modules/nf-core/somalier/relate/environment.yml
+@@ -4,4 +4,4 @@
+   - conda-forge
+   - bioconda
+ dependencies:
+-  - bioconda::somalier=0.3.6
++  - bioconda::somalier=0.2.18
+
 'modules/nf-core/somalier/relate/.conda-lock/linux_amd64-bd-127e0e29751f4940_1.txt' is unchanged
+'modules/nf-core/somalier/relate/.conda-lock/linux_arm64-bd-76b5278bf32df42f_1.txt' is unchanged
 'modules/nf-core/somalier/relate/tests/main.nf.test.snap' is unchanged
 'modules/nf-core/somalier/relate/tests/main.nf.test' is unchanged
 ************************************************************
