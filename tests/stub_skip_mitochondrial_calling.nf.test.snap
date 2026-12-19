@@ -195,7 +195,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "RELATE_INFER": {
                     "somalier": "0.2.18"
@@ -275,7 +275,7 @@
                 "snvs/sample/HG002_Revio/HG002_Revio_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-23T13:20:04.931296798",
+        "timestamp": "2026-12-19T00:05:22.731708914",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -348,7 +348,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "RELATE_INFER": {
                     "somalier": "0.2.18"
@@ -421,7 +421,7 @@
                 "snvs/sample/HG002_Revio/HG002_Revio_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-23T13:19:37.502687064",
+        "timestamp": "2026-12-19T00:04:31.986226459",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
