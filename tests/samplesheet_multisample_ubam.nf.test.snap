@@ -181,7 +181,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "MOSDEPTH": {
                     "gzip": 1.14,
@@ -1365,10 +1365,10 @@
                 
             ]
         ],
-        "timestamp": "2026-12-09T08:31:52.23254161",
+        "timestamp": "2026-12-18T23:25:27.232423004",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.4"
         }
     },
     "samplesheet_multisample_ubam": {
@@ -1559,7 +1559,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "MOSDEPTH": {
                     "gzip": 1.14,
@@ -2773,10 +2773,10 @@
                 
             ]
         ],
-        "timestamp": "2026-12-08T23:29:21.473939726",
+        "timestamp": "2026-12-18T23:52:45.792735093",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.4"
         }
     }
 }

@@ -190,7 +190,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "MOSDEPTH": {
                     "gzip": 1.14,
@@ -869,10 +869,10 @@
                 
             ]
         ],
-        "timestamp": "2026-12-08T23:42:08.711653937",
+        "timestamp": "2026-12-18T23:20:34.149837367",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.4"
         }
     }
 }
