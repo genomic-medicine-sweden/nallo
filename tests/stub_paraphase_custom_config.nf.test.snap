@@ -70,7 +70,7 @@
                     "tiddit": "3.9.7"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "genomic-medicine-sweden/nallo": "v0.14.0dev"
@@ -288,7 +288,7 @@
                 "qc/somalier/relate/test/test.samples.tsv"
             ]
         ],
-        "timestamp": "2026-11-17T15:06:50.955757408",
+        "timestamp": "2026-12-19T06:42:33.068792352",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

@@ -119,7 +119,7 @@
                     "tagbam": "0.1.0"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -206,7 +206,7 @@
                 "visualization_tracks/test/test_gc_bias_corrected_depth_sawfish.bw"
             ]
         ],
-        "timestamp": "2026-11-17T15:12:13.643303383",
+        "timestamp": "2026-12-19T06:49:37.579881835",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
