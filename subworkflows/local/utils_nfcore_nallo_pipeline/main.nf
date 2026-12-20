@@ -451,7 +451,13 @@ def validateInputParameters(statusMap, workflowMap, workflowDependencies, fileDe
 //
 def validateUniqueFilenamesPerSample(input) {
     // Filenames needs to be unique for each sample to avoid collisions when merging
-    def fileNames = input[2].collect { input_path -> new File(input_path.toString()).name }
+    // For bam/vcf entry, file is 0 and the input is aligned_bam
+    def fileNames = [input[1], input[2]]
+        .transpose()
+        .collect { meta, input_path ->
+            def path = meta.aligned_bam && meta.aligned_bam != "0" ? meta.aligned_bam : input_path
+            new File(path.toString()).name
+        }
     if (fileNames.size() != fileNames.unique().size()) {
         error("Error: Input filenames needs to be unique for each sample.")
     }
