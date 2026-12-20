@@ -40,7 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - [#1390](https://github.com/genomic-medicine-sweden/nallo/pull/1390) - Fixed unstable modkit pileup snapshots in the ONT pipeline tests and the `CALL_METHYLATION_MODKIT` subworkflow tests by using a fixed `--filter-threshold`; the threshold modkit estimates from sampled reads depends on the thread count and thread timing, even with `--seed`
-- [#XXXX](https://github.com/genomic-medicine-sweden/nallo/pull/XXXX) - Fixed `bam` and `vcf` entry points failing for samples with several rows in `aligned_bam`; each row's BAM is now merged instead of only the first
+- [#1413](https://github.com/genomic-medicine-sweden/nallo/pull/1413) - Fixed `bam` and `vcf` entry points failing for samples with several rows in `aligned_bam`; each row's BAM is now merged instead of only the first
 
 ### Parameters
 
