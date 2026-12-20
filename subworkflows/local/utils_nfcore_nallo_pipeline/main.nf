@@ -303,11 +303,14 @@ workflow PIPELINE_INITIALISATION {
             validateUniqueFilenamesPerSample(id_meta_reads)
             validateUniqueSampleIDs(id_meta_reads)
         }
-        .map { sample, metas, reads ->
-            [sample, metas[0] + [single_end: true], reads]
+        .flatMap { _sample, metas, reads ->
+            // aligned_bam differs between rows of a multi-BAM sample, so keep it per row
+            [metas, reads]
+                .transpose()
+                .collect { meta, read ->
+                    [metas[0] + meta.subMap('aligned_bam') + [single_end: true], read]
+                }
         }
-        .map { _sample, meta, reads -> tuple(meta, reads) }
-        .transpose()
         .map { meta, reads -> [meta.family_id, meta, reads] }
         .groupTuple()
         .map { _family, metas, reads ->
