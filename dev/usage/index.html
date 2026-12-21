@@ -1667,7 +1667,7 @@ NB: The order of profiles is important! They are loaded in sequence, so later pr
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Multiple files per sample</p>
-<p>If you have multiple files per sample, they can be added on separate rows. Keep all columns except <code>file</code> identical for each sample. The files will be merged after alignment or before assembly.</p>
+<p>If you have multiple files per sample, they can be added on separate rows. Keep all columns except <code>file</code> (or <code>aligned_bam</code> for <code>bam</code> and <code>vcf</code> entry points) identical for each sample. The files will be merged after alignment or before assembly.</p>
 </div>
 <h3 id="entry-points">Entry points</h3>
 <p>The pipeline automatically detects the entry point for each sample from the samplesheet columns. All samples in the same family must share the same entry point.</p>
