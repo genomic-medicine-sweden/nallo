@@ -4,6 +4,7 @@ include { GAWK as GAWK_SELECT_ANNOTSV_FIELDS                  } from '../../../m
 include { CSVTK_SORT                                          } from '../../../modules/nf-core/csvtk/sort/main'
 include { HTSLIB_BGZIPTABIX                                   } from '../../../modules/nf-core/htslib/bgziptabix/main'
 include { BCFTOOLS_ANNOTATE as BCFTOOLS_IMPORT_ANNOTSV_FIELDS } from '../../../modules/nf-core/bcftools/annotate/main'
+include { BCFTOOLS_ANNOTATE as BCFTOOLS_REMOVE_ANNOTSV_TAGS   } from '../../../modules/nf-core/bcftools/annotate/main'
 include { VCFEXPRESS as VCFEXPRESS_ADD_ANNOTSV_CHROM          } from '../../../modules/nf-core/vcfexpress/main'
 
 workflow ANNOTATE_ANNOTSV {
@@ -75,7 +76,13 @@ workflow ANNOTATE_ANNOTSV {
 
     BCFTOOLS_IMPORT_ANNOTSV_FIELDS(ch_import_annotsv_fields_in)
 
+    // Remove the temporary INFO definitions and values after matching.
+    ch_remove_annotsv_tags_in = BCFTOOLS_IMPORT_ANNOTSV_FIELDS.out.vcf
+        .join(BCFTOOLS_IMPORT_ANNOTSV_FIELDS.out.index, failOnMismatch: true, failOnDuplicate: true)
+        .map { meta, vcf, index -> [meta, vcf, index, [], [], [], [], []] }
+    BCFTOOLS_REMOVE_ANNOTSV_TAGS(ch_remove_annotsv_tags_in)
+
     emit:
-    vcf = BCFTOOLS_IMPORT_ANNOTSV_FIELDS.out.vcf   // channel: [ val(meta), path(vcf) ]
-    tbi = BCFTOOLS_IMPORT_ANNOTSV_FIELDS.out.index // channel: [ val(meta), path(tbi) ]
+    vcf = BCFTOOLS_REMOVE_ANNOTSV_TAGS.out.vcf   // channel: [ val(meta), path(vcf) ]
+    tbi = BCFTOOLS_REMOVE_ANNOTSV_TAGS.out.index // channel: [ val(meta), path(tbi) ]
 }

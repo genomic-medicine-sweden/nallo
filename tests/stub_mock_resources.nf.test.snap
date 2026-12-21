@@ -477,7 +477,7 @@
     },
     "Test AnnotSV with mock resources": {
         "content": [
-            33,
+            34,
             {
                 "ANNOTSV_ANNOTSV": {
                     "annotsv": "3.5.10"
@@ -489,6 +489,9 @@
                     "bcftools": 1.25
                 },
                 "BCFTOOLS_REHEADER": {
+                    "bcftools": 1.25
+                },
+                "BCFTOOLS_REMOVE_ANNOTSV_TAGS": {
                     "bcftools": 1.25
                 },
                 "BCFTOOLS_SORT_SVS": {
