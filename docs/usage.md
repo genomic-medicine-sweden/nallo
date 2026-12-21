@@ -95,7 +95,7 @@ Three additional columns - `aligned_bam`, `snv_vcf`, `sv_vcf` - are required whe
 
 !!!tip "Multiple files per sample"
 
-    If you have multiple files per sample, they can be added on separate rows. Keep all columns except `file` identical for each sample. The files will be merged after alignment or before assembly.
+    If you have multiple files per sample, they can be added on separate rows. Keep all columns except `file` (or `aligned_bam` for `bam` and `vcf` entry points) identical for each sample. The files will be merged after alignment or before assembly.
 
 ### Entry points
 

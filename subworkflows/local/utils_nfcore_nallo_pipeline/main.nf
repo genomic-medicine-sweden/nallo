@@ -303,11 +303,14 @@ workflow PIPELINE_INITIALISATION {
             validateUniqueFilenamesPerSample(id_meta_reads)
             validateUniqueSampleIDs(id_meta_reads)
         }
-        .map { sample, metas, reads ->
-            [sample, metas[0] + [single_end: true], reads]
+        .flatMap { _sample, metas, reads ->
+            // aligned_bam differs between rows of a multi-BAM sample, so keep it per row
+            [metas, reads]
+                .transpose()
+                .collect { meta, read ->
+                    [metas[0] + meta.subMap('aligned_bam') + [single_end: true], read]
+                }
         }
-        .map { _sample, meta, reads -> tuple(meta, reads) }
-        .transpose()
         .map { meta, reads -> [meta.family_id, meta, reads] }
         .groupTuple()
         .map { _family, metas, reads ->
@@ -448,7 +451,13 @@ def validateInputParameters(statusMap, workflowMap, workflowDependencies, fileDe
 //
 def validateUniqueFilenamesPerSample(input) {
     // Filenames needs to be unique for each sample to avoid collisions when merging
-    def fileNames = input[2].collect { input_path -> new File(input_path.toString()).name }
+    // For bam/vcf entry, file is 0 and the input is aligned_bam
+    def fileNames = [input[1], input[2]]
+        .transpose()
+        .collect { meta, input_path ->
+            def path = meta.aligned_bam && meta.aligned_bam != "0" ? meta.aligned_bam : input_path
+            new File(path.toString()).name
+        }
     if (fileNames.size() != fileNames.unique().size()) {
         error("Error: Input filenames needs to be unique for each sample.")
     }
