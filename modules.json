@@ -144,7 +144,7 @@
                     },
                     "debreak": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "f6a8b8013d487fe9f1604c805c52d954a55a44b9",
                         "installed_by": ["modules"]
                     },
                     "deepvariant/rundeepvariant": {
