@@ -169,7 +169,7 @@
                     },
                     "ensemblvep/vep": {
                         "branch": "master",
-                        "git_sha": "1b655c602466209048278ecde232df9a447b6e67",
+                        "git_sha": "c1a270b21f6da31c8a1981277d674a7ae576501f",
                         "installed_by": ["modules"]
                     },
                     "fastqc": {
