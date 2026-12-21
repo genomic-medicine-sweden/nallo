@@ -1,5 +1,4 @@
 Changes in component 'nf-core/untar'
-'modules/nf-core/untar/environment.yml' is unchanged
 Changes in 'untar/main.nf':
 --- modules/nf-core/untar/main.nf
 +++ modules/nf-core/untar/main.nf
@@ -36,6 +35,9 @@ Changes in 'untar/main.nf':
          for i in `tar -tf ${archive}`;
 
 'modules/nf-core/untar/meta.yml' is unchanged
+'modules/nf-core/untar/environment.yml' is unchanged
+'modules/nf-core/untar/.conda-lock/linux_amd64-bd-75de417642c556ca_1.txt' is unchanged
+'modules/nf-core/untar/.conda-lock/linux_arm64-bd-fcec4f7ab9e41e8d_1.txt' is unchanged
 'modules/nf-core/untar/tests/main.nf.test.snap' is unchanged
 'modules/nf-core/untar/tests/main.nf.test' is unchanged
 ************************************************************
