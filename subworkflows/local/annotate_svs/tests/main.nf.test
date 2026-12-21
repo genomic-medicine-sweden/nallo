@@ -334,6 +334,7 @@ nextflow_workflow {
                 { assert workflow.success },
                 { assert workflow.out.vcf.size() == 1 },
                 { assert workflow.out.tbi.size() == 1 },
+                { assert !workflow.out.vcf[0][0].containsKey('vep_options') },
                 { assert file(workflow.out.vcf[0][1]).name == 'test_vep_annotsv.vcf.gz' },
                 { assert file(workflow.out.tbi[0][1]).name == 'test_vep_annotsv.vcf.gz.tbi' },
             )
