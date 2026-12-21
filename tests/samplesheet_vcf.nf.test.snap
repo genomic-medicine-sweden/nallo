@@ -224,7 +224,7 @@
                     "trgt": "5.1.0-ec66463"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -1108,10 +1108,10 @@
                 
             ]
         ],
-        "timestamp": "2026-12-08T23:45:59.943536553",
+        "timestamp": "2026-12-19T06:33:26.617336483",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.4"
         }
     }
 }

@@ -160,7 +160,7 @@
                     "tiddit": "3.9.7"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -470,10 +470,10 @@
                 "visualization_tracks/HG002_ONT_C/HG002_ONT_C_hificnv.maf.bw"
             ]
         ],
-        "timestamp": "2026-12-01T13:35:58.476153968",
+        "timestamp": "2026-12-19T06:44:32.592816965",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.4"
         }
     }
 }
