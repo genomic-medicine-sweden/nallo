@@ -331,7 +331,7 @@
                     },
                     "paraphase": {
                         "branch": "master",
-                        "git_sha": "9638b276356e5a51afbdf811ebc38d34a18dd34c",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
                         "installed_by": ["modules"]
                     },
                     "paraphrase": {
