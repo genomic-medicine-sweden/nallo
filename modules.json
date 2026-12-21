@@ -296,7 +296,7 @@
                     },
                     "mm2plus/align": {
                         "branch": "master",
-                        "git_sha": "2ea7b517421e97210c41585f2347ad113e643a12",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
                         "installed_by": ["modules"]
                     },
                     "mm2plus/index": {
