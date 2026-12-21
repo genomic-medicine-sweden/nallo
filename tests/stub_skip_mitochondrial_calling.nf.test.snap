@@ -195,7 +195,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "RELATE_INFER": {
                     "somalier": "0.2.18"
@@ -348,7 +348,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "RELATE_INFER": {
                     "somalier": "0.2.18"

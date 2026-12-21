@@ -291,7 +291,7 @@
                     },
                     "mitorsaw/haplotype": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "fdf16d9e6fc320e625cc9804cd790c99a5a75289",
                         "installed_by": ["modules"]
                     },
                     "mm2plus/align": {
