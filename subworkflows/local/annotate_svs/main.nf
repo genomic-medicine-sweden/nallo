@@ -51,7 +51,7 @@ workflow ANNOTATE_SVS {
 
     if (val_annotate_annotsv) {
         ANNOTATE_ANNOTSV(
-            ENSEMBLVEP_SV.out.vcf,
+            ch_annotated_vcf,
             ch_annotsv_annotations,
             val_annotsv_info_fields,
         )
