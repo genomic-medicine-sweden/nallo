@@ -66,7 +66,7 @@ workflow ANNOTATE_ANNOTSV {
         'tsv',
     )
 
-    ch_import_annotsv_fields_in = ch_vcf
+    ch_import_annotsv_fields_in = VCFEXPRESS_ADD_ANNOTSV_CHROM.out.vcf
         .join(HTSLIB_BGZIPTABIX.out.output, failOnMismatch: true, failOnDuplicate: true)
         .join(HTSLIB_BGZIPTABIX.out.index, failOnMismatch: true, failOnDuplicate: true)
         .combine(ch_annotsv_columns)
