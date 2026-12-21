@@ -23,9 +23,20 @@ FNR == 1 {
 	if ($2 != chrom && $2 != "chr" chrom && "chr" $2 != chrom) {
 		next
 	}
+	# Use the original position even when AnnotSV rescues a mate on the same contig.
+	if (! match($1, /(^|;)NALLO_ANNOTSV_POS=([1-9][0-9]*)(;|$)/, entry)) {
+		print("AnnotSV import: missing or invalid source position on line " FNR) > "/dev/stderr"
+		exit 1
+	}
+	pos = entry[2]
+	if (! match($1, /(^|;)NALLO_ANNOTSV_RECORD=([1-9][0-9]*)(;|$)/, entry)) {
+		print("AnnotSV import: missing or invalid source record number on line " FNR) > "/dev/stderr"
+		exit 1
+	}
+	record_number = entry[2]
 	# Build and clean up TSV rows:
-	row = chrom OFS $3 OFS $4 OFS $5
-	for (i = 6; i <= NF; i++) {
+	row = chrom OFS pos OFS record_number
+	for (i = 3; i <= NF; i++) {
 		value = $i
 		# Encode missing values as "."
 		if (value == "" || value == "NA") {
