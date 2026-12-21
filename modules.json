@@ -479,7 +479,7 @@
                     },
                     "svdb/merge": {
                         "branch": "master",
-                        "git_sha": "d47037a36629d6abfdd58720800263e04741f4fa",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
                         "installed_by": ["modules"]
                     },
                     "svdb/query": {
