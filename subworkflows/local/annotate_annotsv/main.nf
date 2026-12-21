@@ -36,8 +36,8 @@ workflow ANNOTATE_ANNOTSV {
         .collectFile(name: 'header.txt', newLine: true)
         .first()
 
-    // Repeat the report's start column for the tabix lookup and the exact POS match.
-    def column_names = ['CHROM', 'POS', '~STR', '~INT'] + val_annotsv_info_fields.collect { field -> "+INFO/${field}" }
+    // Use source coordinates for tabix and the source record number for exact matching.
+    def column_names = ['CHROM', 'POS', '~INT'] + val_annotsv_info_fields.collect { field -> "+INFO/${field}" }
     ch_annotsv_columns = channel.value(column_names.join('\n'))
         .collectFile(name: 'columns.txt', newLine: true)
         .first()
@@ -46,7 +46,7 @@ workflow ANNOTATE_ANNOTSV {
         ANNOTSV_ANNOTSV.out.tsv,
         'tsv',
         'tsv',
-        (['INFO', 'SV_chrom', 'SV_start', 'ID', 'SV_start'] + val_annotsv_info_fields).join(','),
+        (['INFO', 'SV_chrom'] + val_annotsv_info_fields).join(','),
     )
 
     GAWK_SELECT_ANNOTSV_FIELDS(
