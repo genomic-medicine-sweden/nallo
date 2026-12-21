@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Bumped minimum Nextflow version to 26.10.4
 - [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Updated nf-schema plugin to 2.7.3
 - [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Excluded nf-core modules and subworkflows (everything outside `modules/local` and `subworkflows/local`) from the `nextflow-lint` pre-commit hook so it no longer reformats them
+- [#1393](https://github.com/genomic-medicine-sweden/nallo/pull/1393) - Updated nf-core `custom` modules
 - [#1394](https://github.com/genomic-medicine-sweden/nallo/pull/1394) - Updated nf-core `debreak` modules
 - [#1395](https://github.com/genomic-medicine-sweden/nallo/pull/1395) - Updated nf-core `ensemblvep` modules
 - [#1398](https://github.com/genomic-medicine-sweden/nallo/pull/1398) - Updated nf-core `mm2plus` modules
