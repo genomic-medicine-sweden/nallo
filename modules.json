@@ -291,7 +291,7 @@
                     },
                     "mitorsaw/haplotype": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "fdf16d9e6fc320e625cc9804cd790c99a5a75289",
                         "installed_by": ["modules"]
                     },
                     "mm2plus/align": {
@@ -509,7 +509,7 @@
                     },
                     "untar": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "44cf6baa3e6e0bf21b0d947642eb90df9e90c40a",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/untar/untar.diff"
                     },
@@ -545,12 +545,12 @@
                 "nf-core": {
                     "utils_nextflow_pipeline": {
                         "branch": "master",
-                        "git_sha": "c2b22d85f30a706a3073387f30380704fcae013b",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["subworkflows"]
                     },
                     "utils_nfcore_pipeline": {
                         "branch": "master",
-                        "git_sha": "6ef220fd9252b42fb3c50348bbdbcb6246730686",
+                        "git_sha": "59322e9676aba172018cfbd2d4d7c11d78fa435d",
                         "installed_by": ["subworkflows"]
                     },
                     "utils_nfschema_plugin": {

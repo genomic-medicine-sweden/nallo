@@ -219,7 +219,7 @@
                     "tiddit": "3.9.7"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -715,7 +715,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-18T22:51:08.741949993",
+        "timestamp": "2026-12-19T06:33:44.625350344",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

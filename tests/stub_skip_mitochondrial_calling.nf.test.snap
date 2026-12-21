@@ -73,7 +73,7 @@
                     "splitubam": "0.1.1"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -119,7 +119,7 @@
                 "snvs/sample/HG002_Revio/HG002_Revio_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-23T13:20:30.785567899",
+        "timestamp": "2026-12-19T06:49:59.585496379",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -195,7 +195,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "RELATE_INFER": {
                     "somalier": "0.2.18"
@@ -222,7 +222,7 @@
                     "splitubam": "0.1.1"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -275,7 +275,7 @@
                 "snvs/sample/HG002_Revio/HG002_Revio_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-23T13:20:04.931296798",
+        "timestamp": "2026-12-19T06:49:14.712438851",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -348,7 +348,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "RELATE_INFER": {
                     "somalier": "0.2.18"
@@ -375,7 +375,7 @@
                     "splitubam": "0.1.1"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -421,7 +421,7 @@
                 "snvs/sample/HG002_Revio/HG002_Revio_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-23T13:19:37.502687064",
+        "timestamp": "2026-12-19T06:48:24.214467898",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -584,7 +584,7 @@
                     "xz": "5.8.3"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -652,7 +652,7 @@
                 "visualization_tracks/HG002_Revio/HG002_Revio_hificnv.maf.bw"
             ]
         ],
-        "timestamp": "2026-12-18T23:06:04.861509978",
+        "timestamp": "2026-12-19T06:52:39.415702973",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

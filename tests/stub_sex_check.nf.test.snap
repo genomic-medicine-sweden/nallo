@@ -79,7 +79,7 @@
                     "tagbam": "0.1.0"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "genomic-medicine-sweden/nallo": "v0.14.0dev"
@@ -146,7 +146,7 @@
                 "qc/sambamba_depth/HG002_Revio/HG002_Revio_sambamba_depth.bed"
             ]
         ],
-        "timestamp": "2026-11-17T10:16:37.287647273",
+        "timestamp": "2026-12-19T06:45:52.599291306",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -270,7 +270,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "MOSDEPTH": {
                     "gzip": 1.14,
@@ -322,7 +322,7 @@
                     "trgt": "5.1.0-ec66463"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -507,10 +507,10 @@
                 "visualization_tracks/HG004/HG004_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-09T00:33:55.22996099",
+        "timestamp": "2026-12-19T06:49:20.237614567",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.4"
         }
     }
 }
