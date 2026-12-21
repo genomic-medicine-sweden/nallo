@@ -474,6 +474,8 @@ This subworkflow ranks SNVs, and relies on the alignment, SNV calling and SNV an
 | `genmod_score_config_snvs_mito` | Required when ranking mitochondrial SNVs; not required with `--skip_mitochondrial_calling` or `--skip_rank_variants`. Should reference only fields produced by the MT VEP command (i.e. exclude nuclear-only annotations such as SIFT, PolyPhen, SpliceAI, LoFtool). |
 | `genmod_reduced_penetrance`     | A list of loci that show [reduced penetrance](https://medlineplus.gov/genetics/understanding/inheritance/penetranceexpressivity/) in people. Sample file [here](https://github.com/nf-core/test-datasets/blob/raredisease/reference/reduced_penetrance.tsv)          |
 
+By default, genmod models does not use phasing information when evaluating compound heterozygotes. Set `--genmod_models_phased` to pass `--phased` to genmod models; this requires phased variants (i.e. phasing not skipped).
+
 Turned off with `--skip_rank_variants`.
 
 #### SV annotation
