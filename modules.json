@@ -474,7 +474,7 @@
                     },
                     "strdust": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2",
                         "installed_by": ["modules"]
                     },
                     "svdb/merge": {
