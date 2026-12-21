@@ -35,6 +35,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Updated nf-schema plugin to 2.7.3
 - [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Excluded nf-core modules and subworkflows (everything outside `modules/local` and `subworkflows/local`) from the `nextflow-lint` pre-commit hook so it no longer reformats them
 - [#1401](https://github.com/genomic-medicine-sweden/nallo/pull/1401) - Updated nf-core `samtools` modules
+- [#1402](https://github.com/genomic-medicine-sweden/nallo/pull/1402) - Updated nf-core `sniffles` modules
+- [#1405](https://github.com/genomic-medicine-sweden/nallo/pull/1405) - Updated nf-core `strdrop` modules
+- [#1404](https://github.com/genomic-medicine-sweden/nallo/pull/1404) - Updated nf-core `stranger` modules
+- [#1406](https://github.com/genomic-medicine-sweden/nallo/pull/1406) - Updated nf-core `strdust` modules
+- [#1407](https://github.com/genomic-medicine-sweden/nallo/pull/1407) - Updated nf-core `svdb` modules
+- [#1392](https://github.com/genomic-medicine-sweden/nallo/pull/1392) - Updated nf-core `bcftools` modules
+- [#1400](https://github.com/genomic-medicine-sweden/nallo/pull/1400) - Updated nf-core `sentieon` modules
+- [#1411](https://github.com/genomic-medicine-sweden/nallo/pull/1411) - Updated nf-core `trgt` modules
 
 ### Removed
 
