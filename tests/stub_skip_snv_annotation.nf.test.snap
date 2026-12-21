@@ -139,7 +139,7 @@
                     "tiddit": "3.9.7"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -231,7 +231,7 @@
                 "visualization_tracks/HG002_Revio/HG002_Revio_hificnv.maf.bw"
             ]
         ],
-        "timestamp": "2026-11-17T15:11:16.264842186",
+        "timestamp": "2026-12-19T06:50:14.762972715",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -314,7 +314,7 @@
                     "splitubam": "0.1.1"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -372,7 +372,7 @@
                 "snvs/sample/HG002_Revio/HG002_Revio_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-17T15:11:43.159040741",
+        "timestamp": "2026-12-19T06:51:03.674024138",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
