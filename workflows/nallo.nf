@@ -1609,7 +1609,9 @@ def buildRankVariantsInputChannel(ch_vcf, ch_ped, variant_type, ch_score_config,
  */
 def getVepFiles(ch_vep_files) {
     return ch_vep_files
+        // Skip the empty default value used when no samplesheet is given
         .filter { row -> row }
+        // Name the samplesheet columns
         .map { file, type, options, snv, snv_mito, sv ->
             [
                 file: file,
@@ -1618,7 +1620,9 @@ def getVepFiles(ch_vep_files) {
                 annotate: [snv: snv == true, snv_mito: snv_mito == true, sv: sv == true],
             ]
         }
+        // All files are staged for every VEP run, also those only used as indices
         .map { plugin -> plugin.file }
+        // Gather all files into one list for the VEP process
         .collect()
 }
 
@@ -1636,7 +1640,9 @@ def getVepOptions(ch_vep_files, variant_type) {
     }
 
     return ch_vep_files
+        // Skip the empty default value used when no samplesheet is given
         .filter { row -> row }
+        // Name the samplesheet columns
         .map { _file, type, options, snv, snv_mito, sv ->
             [
                 type: type,
@@ -1644,8 +1650,11 @@ def getVepOptions(ch_vep_files, variant_type) {
                 annotate: [snv: snv == true, snv_mito: snv_mito == true, sv: sv == true],
             ]
         }
+        // Keep rows with options that should be added to this variant type
         .filter { plugin -> plugin.type && plugin.options && plugin.annotate[variant_type] }
+        // Build the VEP option, e.g. --plugin pLI,pLI_values.txt or --custom clinvar.vcf.gz,CLINVAR,...
         .map { plugin -> "--${plugin.type} ${plugin.options}" }
+        // Join all options in samplesheet order into one string, empty if there are none
         .collect()
         .map { options -> options.join(' ') }
         .ifEmpty('')

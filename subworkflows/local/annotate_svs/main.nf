@@ -36,6 +36,7 @@ workflow ANNOTATE_SVS {
     )
 
     ENSEMBLVEP_SV(
+        // VEP options are passed through meta to ext.args, and removed from meta after annotation
         SVDB_QUERY.out.vcf.combine(ch_vep_options_sv).map { meta, vcf, options -> [meta + [vep_options: options], vcf, []] },
         "GRCh38",
         "homo_sapiens",
