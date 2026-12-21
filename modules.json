@@ -469,7 +469,7 @@
                     },
                     "strdrop/call": {
                         "branch": "master",
-                        "git_sha": "a09b8547c2ee560d45e55f79f1557f45548cf39e",
+                        "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2",
                         "installed_by": ["modules"]
                     },
                     "strdust": {
