@@ -47,6 +47,29 @@
                 [
                     "sv_vcf_output:",
                     {
+                        "id": "FAM",
+                        "sv_caller": "sniffles"
+                    },
+                    {
+                        "vcf_sample_name": [
+                            "HG002",
+                            "HG003",
+                            "HG004"
+                        ]
+                    },
+                    {
+                        "file_name": "FAM_sniffles_reheader.vcf.gz"
+                    },
+                    {
+                        "summary": "VcfFile [chromosomes=[chrX, chr16, chr17, chrM, chr20], sampleCount=3, variantCount=45, phased=false, phasedAutodetect=false]"
+                    },
+                    {
+                        "variants_md5": "6ada193690d2260edf296c65308ca585"
+                    }
+                ],
+                [
+                    "sv_vcf_output:",
+                    {
                         "id": "HG002_Revio",
                         "sv_caller": "sniffles"
                     },
@@ -145,6 +168,14 @@
                 [
                     "sv_tbi_output:",
                     {
+                        "id": "FAM",
+                        "sv_caller": "sniffles"
+                    },
+                    "FAM_sniffles_reheader.vcf.gz.tbi"
+                ],
+                [
+                    "sv_tbi_output:",
+                    {
                         "id": "HG002_Revio",
                         "sv_caller": "sniffles"
                     },
@@ -160,10 +191,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-08-29T15:18:55.975832499",
+        "timestamp": "2026-12-03T10:31:25.539302704",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.6"
         }
     },
     "severus, sniffles, and debreak VCFs are reheadered to meta.id": {
@@ -498,6 +529,19 @@
                 "0": [
                     [
                         {
+                            "id": "FAM",
+                            "family_id": "FAM",
+                            "sv_caller": "sniffles",
+                            "needs_header_repair": true,
+                            "sample_ids": [
+                                "test_1",
+                                "test_2"
+                            ]
+                        },
+                        "FAM_sniffles_reheader.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ],
+                    [
+                        {
                             "id": "HG002_Revio",
                             "family_id": "FAM",
                             "sv_caller": "debreak",
@@ -552,6 +596,19 @@
                     ]
                 ],
                 "1": [
+                    [
+                        {
+                            "id": "FAM",
+                            "family_id": "FAM",
+                            "sv_caller": "sniffles",
+                            "needs_header_repair": true,
+                            "sample_ids": [
+                                "test_1",
+                                "test_2"
+                            ]
+                        },
+                        "FAM_sniffles_reheader.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
                     [
                         {
                             "id": "HG002_Revio",
@@ -610,6 +667,19 @@
                 "tbi": [
                     [
                         {
+                            "id": "FAM",
+                            "family_id": "FAM",
+                            "sv_caller": "sniffles",
+                            "needs_header_repair": true,
+                            "sample_ids": [
+                                "test_1",
+                                "test_2"
+                            ]
+                        },
+                        "FAM_sniffles_reheader.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
                             "id": "HG002_Revio",
                             "family_id": "FAM",
                             "sv_caller": "debreak",
@@ -664,6 +734,19 @@
                     ]
                 ],
                 "vcf": [
+                    [
+                        {
+                            "id": "FAM",
+                            "family_id": "FAM",
+                            "sv_caller": "sniffles",
+                            "needs_header_repair": true,
+                            "sample_ids": [
+                                "test_1",
+                                "test_2"
+                            ]
+                        },
+                        "FAM_sniffles_reheader.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ],
                     [
                         {
                             "id": "HG002_Revio",
@@ -721,10 +804,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-10T14:02:41.179554887",
+        "timestamp": "2026-11-27T14:16:56.436699314",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.6"
         }
     }
 }

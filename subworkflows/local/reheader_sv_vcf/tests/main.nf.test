@@ -5,6 +5,30 @@ nextflow_workflow {
     config "./nextflow.config"
     workflow "REHEADER_SV_VCF"
 
+    setup {
+        run("GUNZIP") {
+            script "../../../../modules/nf-core/gunzip/main.nf"
+            process {
+                """
+                input[0] = [
+                    [id: 'test'],
+                    file(params.pipelines_testdata_base_path +'reference/hg38.test.fa.gz', checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        run("SAMTOOLS_FAIDX") {
+            script "../../../../modules/nf-core/samtools/faidx/main.nf"
+            process {
+                """
+                input[0] = GUNZIP.out.gunzip.map { meta, fasta ->[meta, fasta, []] }
+                input[1] = false
+                """
+            }
+        }
+    }
+
     test("severus, sniffles, sniffles1, and debreak VCFs are reheadered to meta.id") {
 
         when {
@@ -40,9 +64,14 @@ nextflow_workflow {
                         [ id: 'HG002_Revio', family_id: 'FAM', sv_caller: 'sniffles1', needs_reheader: true ],
                         file(params.pipelines_testdata_base_path + 'testdata/sniffles1_test.vcf.gz', checkIfExists: true),
                         file(params.pipelines_testdata_base_path + 'testdata/sniffles1_test.vcf.gz.tbi', checkIfExists: true)
-                    ]
+                    ],
+                    [
+                        [ id: 'FAM', family_id: 'FAM', sv_caller: 'sniffles', needs_reheader: false, needs_header_repair: true, sample_ids: ['HG002', 'HG003', 'HG004'] ],
+                        file(params.pipelines_testdata_base_path + 'testdata/FAM_revio_svs_unphased.vcf.gz', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'testdata/FAM_revio_svs_unphased.vcf.gz.tbi', checkIfExists: true)
+                    ],
                 )
-                input[1] = channel.of([[], []])
+                input[1] = SAMTOOLS_FAIDX.out.fai
                 """
             }
         }
@@ -50,10 +79,10 @@ nextflow_workflow {
         then {
             assertAll(
                 { assert workflow.success },
-                { assert workflow.out.vcf.size() == 6 },
-                { assert workflow.out.tbi.size() == 6 },
-                { assert workflow.out.vcf.every { meta, _vcf -> meta.id == 'HG002_Revio' } },
-                { assert workflow.out.tbi.every { meta, _tbi -> meta.id == 'HG002_Revio' } },
+                { assert workflow.out.vcf.size() == 7 },
+                { assert workflow.out.tbi.size() == 7 },
+                { assert workflow.out.vcf.every { meta, _vcf -> meta.id == 'HG002_Revio' || meta.id == 'FAM' } },
+                { assert workflow.out.tbi.every { meta, _tbi -> meta.id == 'HG002_Revio' || meta.id == 'FAM' } },
                 { assert snapshot(
                     workflow.out.vcf
                         // Only inspect reheadered callers — hificnv and sawfish pass through without any
@@ -130,7 +159,12 @@ nextflow_workflow {
                         [ id: 'HG002_Revio', family_id: 'FAM', sv_caller: 'sniffles1', needs_reheader: true ],
                         file(params.pipelines_testdata_base_path + 'testdata/sniffles1_test.vcf.gz', checkIfExists: true),
                         file(params.pipelines_testdata_base_path + 'testdata/sniffles1_test.vcf.gz.tbi', checkIfExists: true)
-                    ]
+                    ],
+                    [
+                        [ id: 'FAM', family_id: 'FAM', sv_caller: 'sniffles', needs_header_repair: true, sample_ids: ['test_1', 'test_2'] ],
+                        file(params.pipelines_testdata_base_path + 'testdata/sniffles2_test.vcf.gz', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'testdata/sniffles2_test.vcf.gz.tbi', checkIfExists: true)
+                    ],
                 )
                 input[1] = channel.of([[], []])
                 """
@@ -140,8 +174,8 @@ nextflow_workflow {
         then {
             assertAll(
                 { assert workflow.success },
-                { assert workflow.out.vcf.size() == 6 },
-                { assert workflow.out.tbi.size() == 6 },
+                { assert workflow.out.vcf.size() == 7 },
+                { assert workflow.out.tbi.size() == 7 },
                 { assert snapshot(workflow.out).match() }
             )
         }
