@@ -49,7 +49,7 @@ workflow PIPELINE_INITIALISATION {
     val_gens_panel_of_normals_male
     val_input
     val_methbat_map
-    val_methbat_regions
+    val_methylation_regions
     val_methylation_callers
     val_mitochondrial_caller
     val_par_regions
@@ -94,7 +94,7 @@ workflow PIPELINE_INITIALISATION {
     val_variant_consequences_snvs
     val_variant_consequences_svs
     val_vep_cache
-    val_vep_plugin_files
+    val_vep_files
     version                           // boolean: Display version and exit
 
     main:
@@ -142,6 +142,7 @@ workflow PIPELINE_INITIALISATION {
         before_text,
         after_text,
         command,
+        null,
     )
 
     //
@@ -205,7 +206,7 @@ workflow PIPELINE_INITIALISATION {
         repeat_calling: ["mapping", "snv_calling", "phasing"],
         repeat_annotation: ["mapping", "snv_calling", "phasing", "repeat_calling"],
         methylation: ["mapping", "snv_calling"],
-        methylation_annotation: ["mapping", "snv_calling", "methylation"],
+        methylation_annotation: ["mapping", "snv_calling", "phasing", "methylation"],
         mitochondrial: ["mapping"],
         gens: ["mapping", "snv_calling"],
         portello: ["mapping", "assembly"],
@@ -220,14 +221,15 @@ workflow PIPELINE_INITIALISATION {
         assembly: ["fasta"],
         sambamba_depth: ["sambamba_regions"],
         snv_calling: ["fasta", "par_regions"],
-        snv_annotation: ["vep_cache", "vep_plugin_files", "variant_consequences_snvs"],
+        snv_annotation: ["vep_cache", "vep_files", "variant_consequences_snvs"],
         sv_calling: ["fasta"],
-        sv_annotation: ["svdb_sv_databases", "vep_cache", "vep_plugin_files", "variant_consequences_svs"],
+        sv_annotation: ["svdb_sv_databases", "vep_cache", "vep_files", "variant_consequences_svs"],
         rank_variants: ["genmod_reduced_penetrance", "genmod_score_config_snvs", "genmod_score_config_svs"],
         repeat_calling: ["str_bed"],
         repeat_annotation: ["stranger_repeat_catalog"],
         gens: ["gens_baf_positions", "gens_panel_of_normals_female", "gens_panel_of_normals_male", "gens_coverage_bins"],
         sex_check: ["somalier_sites"],
+        methylation_annotation: ["methylation_regions"],
     ]
 
     def parameterStatus = [workflow: [
@@ -272,11 +274,12 @@ workflow PIPELINE_INITIALISATION {
         genmod_score_config_svs: val_genmod_score_config_svs,
         variant_consequences_snvs: val_variant_consequences_snvs,
         variant_consequences_svs: val_variant_consequences_svs,
-        vep_plugin_files: val_vep_plugin_files,
+        vep_files: val_vep_files,
         gens_baf_positions: val_gens_baf_positions,
         gens_panel_of_normals_female: val_gens_panel_of_normals_female,
         gens_panel_of_normals_male: val_gens_panel_of_normals_male,
         gens_coverage_bins: val_gens_coverage_bins,
+        methylation_regions: val_methylation_regions,
     ]]
 
     //
@@ -300,11 +303,14 @@ workflow PIPELINE_INITIALISATION {
             validateUniqueFilenamesPerSample(id_meta_reads)
             validateUniqueSampleIDs(id_meta_reads)
         }
-        .map { sample, metas, reads ->
-            [sample, metas[0] + [single_end: true], reads]
+        .flatMap { _sample, metas, reads ->
+            // aligned_bam differs between rows of a multi-BAM sample, so keep it per row
+            [metas, reads]
+                .transpose()
+                .collect { meta, read ->
+                    [metas[0] + meta.subMap('aligned_bam') + [single_end: true], read]
+                }
         }
-        .map { _sample, meta, reads -> tuple(meta, reads) }
-        .transpose()
         .map { meta, reads -> [meta.family_id, meta, reads] }
         .groupTuple()
         .map { _family, metas, reads ->
@@ -340,19 +346,21 @@ workflow PIPELINE_INITIALISATION {
         error("Error: --genmod_score_config_snvs_mito must be provided when running without --skip_rank_variants and --skip_mitochondrial_calling. Provide a rank model config or use --skip_rank_variants or --skip_mitochondrial_calling.")
     }
 
-    // Check that methbat_regions is provided when methbat is active
-    if (!val_skip_methylation_calling && val_methylation_callers.tokenize(',').collect { caller -> caller.trim().toLowerCase() }.contains('methbat') && !val_methbat_regions) {
-        error("Error: --methbat_regions file must be provided when methbat is in --methylation_callers. Remove methbat from --methylation_callers or use --skip_methylation_calling to disable methylation calling.")
+    def methylation_callers = val_methylation_callers.tokenize(',').collect { caller -> caller.trim().toLowerCase() }
+
+    // Check that methylation_regions is provided when methbat is active
+    if (!val_skip_methylation_calling && methylation_callers.contains('methbat') && !val_methylation_regions) {
+        error("Error: --methylation_regions file must be provided when methbat is in --methylation_callers. Remove methbat from --methylation_callers or use --skip_methylation_calling to disable methylation calling.")
     }
 
-    // Check that methbat_map is provided when methylation annotation is active
-    if (!val_skip_methylation_annotation && !val_methbat_map) {
+    // Check that methbat_map is provided when methbat annotation is active
+    if (!val_skip_methylation_annotation && methylation_callers.contains('methbat') && !val_methbat_map) {
         error("Error: --methbat_map must be provided when running without --skip_methylation_annotation. Provide a mapping file or use --skip_methylation_annotation to disable methylation annotation.")
     }
 
-    // Check that methbat is in --methylation_callers when methylation annotation is active
-    if (!val_skip_methylation_annotation && !val_methylation_callers.tokenize(',').collect { caller -> caller.trim().toLowerCase() }.contains('methbat')) {
-        error("Error: methbat must be in --methylation_callers when running without --skip_methylation_annotation. Add methbat to --methylation_callers or use --skip_methylation_annotation to disable methylation annotation.")
+    // Check that a methylation caller is selected when methylation annotation is active
+    if (!val_skip_methylation_annotation && !methylation_callers) {
+        error("Error: methbat or modkit must be in --methylation_callers when running without --skip_methylation_annotation. Add a caller to --methylation_callers or use --skip_methylation_annotation to disable methylation annotation.")
     }
 
     // Check that target_regions is provided when using the ONT_R10_AS preset
@@ -414,7 +422,7 @@ workflow PIPELINE_COMPLETION {
                 plaintext_email,
                 outdir,
                 monochrome_logs,
-                multiqc_reports.getVal(),
+                multiqc_reports.isBound() ? multiqc_reports.getVal() : [],
             )
         }
 
@@ -443,7 +451,13 @@ def validateInputParameters(statusMap, workflowMap, workflowDependencies, fileDe
 //
 def validateUniqueFilenamesPerSample(input) {
     // Filenames needs to be unique for each sample to avoid collisions when merging
-    def fileNames = input[2].collect { input_path -> new File(input_path.toString()).name }
+    // For bam/vcf entry, file is 0 and the input is aligned_bam
+    def fileNames = [input[1], input[2]]
+        .transpose()
+        .collect { meta, input_path ->
+            def path = meta.aligned_bam && meta.aligned_bam != "0" ? meta.aligned_bam : input_path
+            new File(path.toString()).name
+        }
     if (fileNames.size() != fileNames.unique().size()) {
         error("Error: Input filenames needs to be unique for each sample.")
     }

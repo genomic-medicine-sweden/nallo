@@ -113,7 +113,7 @@ workflow NALLO {
     ch_samplesheet
     ch_cramino_regions
     ch_methbat_map
-    ch_methbat_regions
+    ch_methylation_regions
     ch_modkit_call_regions
     ch_mosdepth_regions
     ch_paraphrase_rules
@@ -139,7 +139,7 @@ workflow NALLO {
     ch_variant_consequences_svs
     ch_vcfexpress_prelude
     ch_vep_cache_unprocessed
-    ch_vep_plugin_files
+    ch_vep_files                                // channel: [mandatory] [ path(file), val(type), val(options), val(snv), val(snv_mito), val(sv) ]
     val_alignment_processes
     val_assembly_aligner
     val_bigwig_modcodes
@@ -789,7 +789,7 @@ workflow NALLO {
         BCFTOOLS_SORT_SVS(VEP_PREP_SV.out.vcf)
 
         ch_sv_calls_all = BCFTOOLS_SORT_SVS.out.vcf
-            .join(BCFTOOLS_SORT_SVS.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+            .join(BCFTOOLS_SORT_SVS.out.index, failOnMismatch: true, failOnDuplicate: true)
             .mix(ch_sv_calls_branched.no_vep_prep)
 
         // Optionally filter to call regions
@@ -801,7 +801,7 @@ workflow NALLO {
                 [],
                 [],
             )
-            ch_sv_calls_filtered = BCFTOOLS_VIEW_SVS.out.vcf.join(BCFTOOLS_VIEW_SVS.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+            ch_sv_calls_filtered = BCFTOOLS_VIEW_SVS.out.vcf.join(BCFTOOLS_VIEW_SVS.out.index, failOnMismatch: true, failOnDuplicate: true)
         }
         else {
             ch_sv_calls_filtered = ch_sv_calls_all
@@ -893,10 +893,10 @@ workflow NALLO {
 
         // Mix called families (concatenated) with vcf entry families (already whole-genome)
         ch_phasing_snv_vcf = BCFTOOLS_CONCAT_PHASING.out.vcf.mix(ch_vcf_entry_phasing_vcf)
-        ch_phasing_snv_tbi = BCFTOOLS_CONCAT_PHASING.out.tbi.mix(ch_vcf_entry_phasing_tbi)
+        ch_phasing_snv_tbi = BCFTOOLS_CONCAT_PHASING.out.index.mix(ch_vcf_entry_phasing_tbi)
         // Publish only pipeline-produced VCFs (vcf entry files are user inputs, not republished)
         ch_snvs_family_joint_vcf = BCFTOOLS_CONCAT_PHASING.out.vcf
-        ch_snvs_family_joint_tbi = BCFTOOLS_CONCAT_PHASING.out.tbi
+        ch_snvs_family_joint_tbi = BCFTOOLS_CONCAT_PHASING.out.index
 
         // Provide a PED file to let whatshap activate pedigree phasing
         // Or pass 'empty_PED' if 'whatshap_pedigree_phasing==false'
@@ -941,7 +941,7 @@ workflow NALLO {
         // Targeted runs whose capture does not cover chrM produce an empty mito BED; call_mitochondrial_variants
         // skips those families, so without this check groupKey would wait for N+1 items and hang.
         ch_snv_vcf_tbi_nuclear_for_annotation = BCFTOOLS_VIEW_PHASING.out.vcf
-            .join(BCFTOOLS_VIEW_PHASING.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+            .join(BCFTOOLS_VIEW_PHASING.out.index, failOnMismatch: true, failOnDuplicate: true)
             .combine(ch_mito_nonempty)
             .combine(ch_vcf_entry_family_ids)
             .map { meta, vcf, tbi, mito_nonempty, vcf_ids_wrap ->
@@ -984,13 +984,15 @@ workflow NALLO {
             ch_fai,
             PREPARE_REFERENCES.out.vep_resources,
             val_vep_cache_version,
-            ch_vep_plugin_files.collect(),
+            getVepFiles(ch_vep_files),
             ch_cadd_resources && ch_cadd_prescored_indels,
             val_echtvar_snv_databases,
             ch_cadd_header,
             ch_cadd_resources,
             ch_cadd_prescored_indels,
             val_pre_vep_snv_filter_expression != '',
+            getVepOptions(ch_vep_files, 'snv'),
+            getVepOptions(ch_vep_files, 'snv_mito'),
         )
 
         ch_clin_research_snvs_vcf = ANNOTATE_SNVS.out.vep_annotated_vcf.multiMap { meta, vcf ->
@@ -1109,7 +1111,7 @@ workflow NALLO {
         CHROMOGRAPH(
             ch_bam_bai,
             split_family_vcf_for_chromograph ? BCFTOOLS_VIEW_CHROMOGRAPH.out.vcf : channel.empty(),
-            split_family_vcf_for_chromograph ? BCFTOOLS_VIEW_CHROMOGRAPH.out.tbi : channel.empty(),
+            split_family_vcf_for_chromograph ? BCFTOOLS_VIEW_CHROMOGRAPH.out.index : channel.empty(),
             val_plot_chromograph_coverage,
             val_plot_chromograph_autozygosity,
         )
@@ -1128,7 +1130,8 @@ workflow NALLO {
             ch_svdb_sv_databases,
             PREPARE_REFERENCES.out.vep_resources,
             val_vep_cache_version,
-            ch_vep_plugin_files.collect(),
+            getVepFiles(ch_vep_files),
+            getVepOptions(ch_vep_files, 'sv'),
         )
 
         ch_clin_research_svs_vcf = ANNOTATE_SVS.out.vcf.multiMap { meta, vcf ->
@@ -1270,14 +1273,16 @@ workflow NALLO {
             ch_fasta,
             ch_fai,
             ch_modkit_call_regions,
+            ch_methylation_regions,
             val_bigwig_modcodes,
+            val_skip_methylation_annotation,
         )
     }
 
     if (!val_skip_methbat) {
         CALL_METHYLATION_METHBAT(
             (!val_skip_phasing ? PHASING.out.haplotagged_bam_bai : ch_bam_bai),
-            ch_methbat_regions,
+            ch_methylation_regions,
         )
 
         ch_methylation_profiles = CALL_METHYLATION_METHBAT.out.region_profile
@@ -1445,7 +1450,7 @@ workflow NALLO {
     kivvi_bai                           = val_skip_kivvi ? channel.empty() : KIVVI.out.bai                                                                                                 // channel: [ val(meta), path(bai) ]
     kivvi_crai                          = val_skip_kivvi || !val_cram_output ? channel.empty() : SAMTOOLS_CONVERT_KIVVI.out.crai                                                           // channel: [ val(meta), path(crai) ]
     kivvi_cram                          = val_skip_kivvi || !val_cram_output ? channel.empty() : SAMTOOLS_CONVERT_KIVVI.out.cram                                                           // channel: [ val(meta), path(cram) ]
-    methylation_family_annotated        = val_skip_methylation_annotation ? channel.empty() : ANNOTATE_METHYLATION.out.methylation_annotation                                              // channel: [ val(meta), path(methylated_regions_by_family) ]
+    methylation_family_annotated        = val_skip_methylation_annotation || val_skip_methbat ? channel.empty() : ANNOTATE_METHYLATION.out.methylation_annotation                          // channel: [ val(meta), path(methylated_regions_by_family) ]
     methylation_methbat_combined_bed    = val_skip_methbat ? channel.empty() : CALL_METHYLATION_METHBAT.out.pbcpg_combined_bed                                                             // channel: [ val(meta), path(bed.gz) ]
     methylation_methbat_combined_bigwig = val_skip_methbat ? channel.empty() : CALL_METHYLATION_METHBAT.out.pbcpg_combined_bigwig                                                          // channel: [ val(meta), path(combined.bw) ]
     methylation_methbat_combined_index  = val_skip_methbat ? channel.empty() : CALL_METHYLATION_METHBAT.out.pbcpg_combined_index                                                           // channel: [ val(meta), path(bed.gz.tbi) ]
@@ -1457,6 +1462,7 @@ workflow NALLO {
     methylation_methbat_hap2_index      = val_skip_methbat ? channel.empty() : CALL_METHYLATION_METHBAT.out.pbcpg_hap2_index                                                               // channel: [ val(meta), path(bed.gz.tbi) ]
     methylation_methbat_profiles        = val_skip_methbat ? channel.empty() : CALL_METHYLATION_METHBAT.out.region_profile                                                                 // channel: [ val(meta), path(region_profile) ]
     methylation_modkit_bed              = val_skip_modkit ? channel.empty() : CALL_METHYLATION_MODKIT.out.bed                                                                              // channel: [ val(meta), path(bed.gz) ]
+    methylation_modkit_dmr              = val_skip_modkit ? channel.empty() : CALL_METHYLATION_MODKIT.out.dmr                                                                              // channel: [ val(meta), path(bed) ]
     methylation_modkit_bigwig           = val_skip_modkit ? channel.empty() : CALL_METHYLATION_MODKIT.out.bigwig                                                                           // channel: [ val(meta), path(bw) ]
     methylation_modkit_tbi              = val_skip_modkit ? channel.empty() : CALL_METHYLATION_MODKIT.out.tbi                                                                              // channel: [ val(meta), path(bed.gz.tbi) ]
     mosdepth_global_dist                = val_skip_qc ? channel.empty() : QC_ALIGNED_READS.out.mosdepth_global_dist                                                                        // channel: [ val(meta), path(txt) ]
@@ -1584,4 +1590,63 @@ def buildRankVariantsInputChannel(ch_vcf, ch_ped, variant_type, ch_score_config,
         .map { vcf_meta, vcf, _ped_meta, ped, _score_config_meta, score_config ->
             [vcf_meta, vcf, ped, score_config]
         }
+}
+
+/**
+ * Get all files from the --vep_files samplesheet, to be staged for VEP.
+ *
+ * @param ch_vep_files Channel of [ path(file), val(type), val(options), val(snv), val(snv_mito), val(sv) ]
+ * @return             Channel of [ path(files) ]
+ */
+def getVepFiles(ch_vep_files) {
+    return ch_vep_files
+        // Skip the empty default value used when no samplesheet is given
+        .filter { row -> row }
+        // Name the samplesheet columns
+        .map { file, type, options, snv, snv_mito, sv ->
+            [
+                file: file,
+                type: type,
+                options: options,
+                annotate: [snv: snv == true, snv_mito: snv_mito == true, sv: sv == true],
+            ]
+        }
+        // All files are staged for every VEP run, also those only used as indices
+        .map { plugin -> plugin.file }
+        // Gather all files into one list for the VEP process
+        .collect()
+}
+
+/**
+ * Build the VEP --plugin and --custom options from the --vep_files samplesheet that should be added when annotating a variant type.
+ *
+ * @param ch_vep_files Channel of [ path(file), val(type), val(options), val(snv), val(snv_mito), val(sv) ]
+ * @param variant_type Variant type to build options for: snv, snv_mito or sv
+ * @return             Channel of val(options)
+ */
+def getVepOptions(ch_vep_files, variant_type) {
+    def variant_types = ['snv', 'snv_mito', 'sv']
+    if (!variant_types.contains(variant_type)) {
+        error("Unknown VEP variant type '${variant_type}', expected one of: ${variant_types.join(', ')}")
+    }
+
+    return ch_vep_files
+        // Skip the empty default value used when no samplesheet is given
+        .filter { row -> row }
+        // Name the samplesheet columns
+        .map { _file, type, options, snv, snv_mito, sv ->
+            [
+                type: type,
+                options: options,
+                annotate: [snv: snv == true, snv_mito: snv_mito == true, sv: sv == true],
+            ]
+        }
+        // Keep rows with options that should be added to this variant type
+        .filter { plugin -> plugin.type && plugin.options && plugin.annotate[variant_type] }
+        // Build the VEP option, e.g. --plugin pLI,pLI_values.txt or --custom clinvar.vcf.gz,CLINVAR,...
+        .map { plugin -> "--${plugin.type} ${plugin.options}" }
+        // Join all options in samplesheet order into one string, empty if there are none
+        .collect()
+        .map { options -> options.join(' ') }
+        .ifEmpty('')
 }

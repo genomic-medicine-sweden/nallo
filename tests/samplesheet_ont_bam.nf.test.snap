@@ -1,52 +1,52 @@
 {
     "samplesheet_ont_bam | bam entry_point | ONT singleton": {
         "content": [
-            154,
+            156,
             {
                 "BCFTOOLS_CONCAT": {
-                    "bcftools": 1.21
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_CONCAT_PHASING": {
-                    "bcftools": 1.21
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_MERGE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM_MULTISAMPLE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM_SINGLESAMPLE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_QUERY": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_REHEADER": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_ROH": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_SORT": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_SORT_SVS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_VIEW_CHROMOGRAPH": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_VIEW_PHASING": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_VIEW_SVS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_VIEW_UNCOMPRESS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BEDTOOLS_MERGE": {
                     "bedtools": "2.31.1"
@@ -102,23 +102,26 @@
                 "GATK4_DENOISEREADCOUNTS": {
                     "gatk4": "4.7.0.0"
                 },
-                "GAWK": {
+                "GAWK_DMR_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
                     "gawk": "5.3.1"
                 },
+                "GAWK_PILEUP_REGIONS": {
+                    "gawk": "5.3.1"
+                },
                 "GENMOD_ANNOTATE": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_COMPOUND": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_MODELS": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GENMOD_SCORE": {
-                    "genmod": "3.12.0"
+                    "genmod": "3.13.0"
                 },
                 "GLNEXUS": {
                     "glnexus": "1.4.1"
@@ -134,6 +137,9 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MODKIT_BEDMETHYLTOBIGWIG": {
+                    "modkit": "0.6.4"
+                },
+                "MODKIT_DMR": {
                     "modkit": "0.6.4"
                 },
                 "MODKIT_PILEUP": {
@@ -213,7 +219,7 @@
                     "tiddit": "3.9.7"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -231,7 +237,7 @@
                     "whatshap": 2.8
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.13.1"
+                    "genomic-medicine-sweden/nallo": "v0.14.0"
                 }
             },
             [
@@ -308,6 +314,10 @@
                 "methylation/pileup/hg002/hg002_modkit_pileup_hp1_indexed.bed.gz.tbi",
                 "methylation/pileup/hg002/hg002_modkit_pileup_hp2_indexed.bed.gz",
                 "methylation/pileup/hg002/hg002_modkit_pileup_hp2_indexed.bed.gz.tbi",
+                "methylation/profile",
+                "methylation/profile/sample",
+                "methylation/profile/sample/hg002",
+                "methylation/profile/sample/hg002/hg002_modkit_dmr_hp1_vs_hp2.bed",
                 "multiqc",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/bcftools-stats-subtypes.txt",
@@ -597,12 +607,12 @@
                 "hg002_chromograph_coverage_chrM.png:md5,0700e02e44d094b214d74680f8529d59",
                 "hg002_chromograph_coverage_chrX.png:md5,e8ceecdb88c3277c0aa64a0548982fbf",
                 "hg002_chromograph_coverage_chrY.png:md5,954482b960865332f37d386da5c9fb75",
-                "hg002_modkit_pileup_combined_indexed.bed.gz:md5,3551a340bd069247837f7155a69cb288",
-                "hg002_modkit_pileup_combined_indexed.bed.gz.tbi:md5,346b0cbc697a1ab3d4d0a49d1451bcc9",
-                "hg002_modkit_pileup_hp1_indexed.bed.gz:md5,46d3aea523012c61a8b8722fda9bef9a",
-                "hg002_modkit_pileup_hp1_indexed.bed.gz.tbi:md5,80fa9ceefc67d42a02656c4e48fd5e59",
-                "hg002_modkit_pileup_hp2_indexed.bed.gz:md5,abbbce52c065b6d669ca1f3f423a5df8",
-                "hg002_modkit_pileup_hp2_indexed.bed.gz.tbi:md5,2e2cc58321361bc908b931e21292bf3c",
+                "hg002_modkit_pileup_combined_indexed.bed.gz:md5,63a9c8e9e7fdc07d3aed592713c7e705",
+                "hg002_modkit_pileup_combined_indexed.bed.gz.tbi:md5,306bdeb3820d1021dc2215e133543dbe",
+                "hg002_modkit_pileup_hp1_indexed.bed.gz:md5,1b902c96eacdfa3dc5fe1fd6f4957097",
+                "hg002_modkit_pileup_hp1_indexed.bed.gz.tbi:md5,7ed542725100b322dd222d31236b6c2d",
+                "hg002_modkit_pileup_hp2_indexed.bed.gz:md5,c1a860da23e579a9917ccb3422d46ca2",
+                "hg002_modkit_pileup_hp2_indexed.bed.gz.tbi:md5,25de36266ed1f7cf7b6de243ee8d4d7d",
                 "bcftools-stats-subtypes.txt:md5,cb4927dc391f73b2549a09335b2149ed",
                 "bcftools_stats_indel-lengths.txt:md5,e562a37bbad152faff092b4481c42747",
                 "fastqc-status-check-heatmap.txt:md5,1d927bc4f778ba9da73c0ae634119c3c",
@@ -650,9 +660,9 @@
                 "hg002_whatshap_stats.gtf.gz.tbi:md5,cdb4d0b6ece69c137fd9f363f7ff2445",
                 "hg002_whatshap_stats.tsv:md5,a9046c801e42467fff7b1104b72979aa",
                 "hg002_sambamba_depth.bed:md5,5d2024d4d04772150443ee1c79343574",
-                "hg002_modkit_pileup_combined.bw:md5,1817df8b35eefb010e1754ba60af2f06",
-                "hg002_modkit_pileup_hp1.bw:md5,280cedd7177a11db733bdde19bfda209",
-                "hg002_modkit_pileup_hp2.bw:md5,542165a29261c538afabe06e3034c66f"
+                "hg002_modkit_pileup_combined.bw:md5,59615522a237a771675c949924f5a5ce",
+                "hg002_modkit_pileup_hp1.bw:md5,f402d6f25d897f52617615a3b58f1bcc",
+                "hg002_modkit_pileup_hp2.bw:md5,427fd600c1e6db1d1e6c909950940391"
             ],
             [
                 [
@@ -705,7 +715,7 @@
 
             ]
         ],
-        "timestamp": "2026-11-17T14:54:05.187794326",
+        "timestamp": "2026-12-19T06:33:44.625350344",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

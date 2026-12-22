@@ -4,19 +4,19 @@
             57,
             {
                 "BCFTOOLS_CONCAT": {
-                    "bcftools": 1.21
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM_MULTISAMPLE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM_SINGLESAMPLE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_SORT": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BEDTOOLS_MERGE": {
                     "bedtools": "2.31.1"
@@ -100,7 +100,7 @@
                     "vcfexpress": "0.3.4"
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.13.1"
+                    "genomic-medicine-sweden/nallo": "v0.14.0"
                 }
             },
             [
@@ -153,22 +153,22 @@
             44,
             {
                 "BCFTOOLS_CONCAT": {
-                    "bcftools": 1.21
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM_MULTISAMPLE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM_SINGLESAMPLE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_PLUGINFIXPLOIDY": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_SORT": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BEDTOOLS_INTERSECT": {
                     "bedtools": "2.31.1"
@@ -250,13 +250,13 @@
                     "splitubam": "0.1.1"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.13.1"
+                    "genomic-medicine-sweden/nallo": "v0.14.0"
                 }
             },
             [
@@ -295,7 +295,7 @@
                 "snvs/sample/HG002_Revio/HG002_Revio_sentieon_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-17T15:04:03.017174134",
+        "timestamp": "2026-12-19T06:54:21.289155793",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -306,25 +306,25 @@
             70,
             {
                 "ANNOTATE_INDELS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_CONCAT": {
-                    "bcftools": 1.21
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM_MULTISAMPLE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM_SINGLESAMPLE": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_SORT": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_VIEW": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BEDTOOLS_MERGE": {
                     "bedtools": "2.31.1"
@@ -396,7 +396,7 @@
                     "somalier": "0.2.18"
                 },
                 "RENAME_CHRNAMES": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "SAMPLESHEET_PED": {
                     "create_pedigree_file": 1.0
@@ -421,13 +421,13 @@
                     "xz": "5.8.3"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.13.1"
+                    "genomic-medicine-sweden/nallo": "v0.14.0"
                 }
             },
             [
@@ -469,7 +469,7 @@
                 "snvs/sample/HG002_Revio/HG002_Revio_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-17T15:03:07.779580262",
+        "timestamp": "2026-12-19T06:52:11.073268855",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

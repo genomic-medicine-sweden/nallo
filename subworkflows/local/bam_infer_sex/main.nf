@@ -24,7 +24,7 @@ workflow BAM_INFER_SEX {
         .filter { meta, _extract, _ped -> meta.sex == 0 }
 
     // 1. Run somalier relate on one sample at a time to infer sex
-    RELATE_INFER(ch_relate_infer_in, [])
+    RELATE_INFER(ch_relate_infer_in, [], [[:], []])
 
     ch_somalier_tsv = RELATE_INFER.out.samples_tsv
         .map { _meta, tsv -> tsv }
@@ -61,7 +61,7 @@ workflow BAM_INFER_SEX {
         .groupTuple()
         .join(ch_ped, failOnMismatch: true, failOnDuplicate: true)
 
-    RELATE_RELATE(ch_relate_relate_in, [])
+    RELATE_RELATE(ch_relate_relate_in, [], [[:], []])
 
     emit:
     bam              = ch_updated_sex.map { meta, bam, _bai -> [meta, bam] } // channel: [ val(meta), path(bam) ]

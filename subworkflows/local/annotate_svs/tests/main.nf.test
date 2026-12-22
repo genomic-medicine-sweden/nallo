@@ -71,6 +71,7 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
+                input[6] = channel.value("")
                 """
             }
         }
@@ -91,7 +92,7 @@ nextflow_workflow {
 
         when {
             params {
-                extra_vep_options_sv = '--appris --biotype --buffer_size 100 --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats'
+                extra_vep_options_sv = '--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats'
             }
             workflow {
                 """
@@ -109,6 +110,7 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
+                input[6] = channel.value("")
                 """
             }
         }
@@ -125,13 +127,14 @@ nextflow_workflow {
 
     }
 
-    test("severus, fasta, svdb, vep_cache, '116', vep_plugin_files -stub with extra_vep_options_sv") {
+    test("severus, fasta, svdb, vep_cache, '116', vep_plugin_files -stub with vep_buffer_size_sv") {
 
         options "-stub"
 
         when {
             params {
-                extra_vep_options_sv = '--buffer_size 50'
+                vep_buffer_size_sv = 50
+                extra_vep_options_sv = ''
             }
             workflow {
                 """
@@ -149,6 +152,7 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
+                input[6] = channel.value("")
                 """
             }
         }
@@ -183,6 +187,85 @@ nextflow_workflow {
                 input[5] = channel.of([
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
+                input[6] = channel.value("")
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+
+    }
+
+    test("severus, fasta, svdb, vep_cache, '116', pLI plugin only") {
+
+        when {
+            params {
+                extra_vep_options_sv = ''
+            }
+            workflow {
+                """
+                input[0] = SEVERUS.out.all_vcf
+                input[1] = GUNZIP.out.gunzip
+                input[2] = channel.of([
+                    'https://github.com/genomic-medicine-sweden/test-datasets/raw/b9ff54b59cdd39df5b6e278a30b08d94075a644c/reference/colorsdb.test_data.vcf.gz',
+                    'AF',
+                    'AC',
+                    'colorsdb_af',
+                    'colorsdb_ac'
+                ])
+                input[3] = UNTAR.out.untar
+                input[4] = channel.value(params.vep_cache_version as String)
+                input[5] = channel.of([
+                    file(params.pipelines_testdata_base_path + 'reference/vep_plugins/pLI_values.txt', checkIfExists: true)
+                ])
+                input[6] = channel.value('--plugin pLI,pLI_values.txt')
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert path(workflow.out.vcf.get(0).get(1)).linesGzip.find { line -> line.startsWith('##INFO=<ID=CSQ') }.contains('pLI') },
+                { assert snapshot(
+                    path(workflow.out.vcf.get(0).get(1)).vcf.variantsMD5,
+                    file(workflow.out.tbi.get(0).get(1)).name
+                ).match() }
+            )
+        }
+
+    }
+
+    test("severus, fasta, svdb, vep_cache, '116', pLI plugin only -stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                extra_vep_options_sv = ''
+            }
+            workflow {
+                """
+                input[0] = SEVERUS.out.all_vcf
+                input[1] = GUNZIP.out.gunzip
+                input[2] = channel.of([
+                    'https://github.com/genomic-medicine-sweden/test-datasets/raw/b9ff54b59cdd39df5b6e278a30b08d94075a644c/reference/colorsdb.test_data.vcf.gz',
+                    'AF',
+                    'AC',
+                    'colorsdb_af',
+                    'colorsdb_ac'
+                ])
+                input[3] = UNTAR.out.untar
+                input[4] = channel.value(params.vep_cache_version as String)
+                input[5] = channel.of([
+                    file(params.pipelines_testdata_base_path + 'reference/vep_plugins/pLI_values.txt', checkIfExists: true)
+                ])
+                input[6] = channel.value('--plugin pLI,pLI_values.txt')
                 """
             }
         }

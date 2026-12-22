@@ -4,16 +4,16 @@
             79,
             {
                 "BCFTOOLS_QUERY": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_REHEADER": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_SORT_SVS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_VIEW_SVS": {
-                    "bcftools": 1.22
+                    "bcftools": 1.25
                 },
                 "CRAMINO": {
                     "cramino": "2.0.0"
@@ -119,7 +119,7 @@
                     "tagbam": "0.1.0"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -128,7 +128,7 @@
                     "vep_prep_sv": "1.0.0"
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.13.1"
+                    "genomic-medicine-sweden/nallo": "v0.14.0"
                 }
             },
             [
@@ -206,7 +206,7 @@
                 "visualization_tracks/test/test_gc_bias_corrected_depth_sawfish.bw"
             ]
         ],
-        "timestamp": "2026-11-17T15:12:13.643303383",
+        "timestamp": "2026-12-19T06:49:37.579881835",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

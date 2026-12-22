@@ -255,11 +255,11 @@
                     "description": "A BED file with regions of interest.",
                     "exists": true
                 },
-                "methbat_regions": {
+                "methylation_regions": {
                     "type": "string",
                     "pattern": "^\\S+\\.tsv$",
                     "format": "file-path",
-                    "description": "A tsv file with only regions of interest (example here: https://github.com/PacificBiosciences/MethBat/blob/main/data/cpgIslandExt.sorted.hg38.tsv) or with both regions and background cohort values (example here: https://github.com/PacificBiosciences/MethBat/blob/main/data/meth_profile_model.tsv), made with methbat build",
+                    "description": "A tsv file with regions of interest for methylation profiling with methbat and haplotype comparison with modkit dmr: either regions only (example here: https://github.com/PacificBiosciences/MethBat/blob/main/data/cpgIslandExt.sorted.hg38.tsv) or regions with background cohort values (example here: https://github.com/PacificBiosciences/MethBat/blob/main/data/meth_profile_model.tsv), made with methbat build",
                     "exists": true
                 },
                 "cramino_regions": {
@@ -623,12 +623,12 @@
                     "type": "string",
                     "fa_icon": "far fa-check-circle",
                     "description": "Base URL or local path to location of pipeline test dataset files",
-                    "default": "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/8cf6216b9cbf96f6bcfc918610182708e3796ad9/",
+                    "default": "https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/",
                     "hidden": true
                 },
                 "trace_report_suffix": {
                     "type": "string",
-                    "fa_icon": "far calendar",
+                    "fa_icon": "far fa-calendar",
                     "description": "Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.",
                     "hidden": true
                 },
@@ -895,6 +895,12 @@
                     "default": 116,
                     "description": "VEP cache version"
                 },
+                "vep_cache_merged": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Use a merged (Ensembl and RefSeq) VEP cache by adding `--merged` to VEP",
+                    "help_text": "Expects `--vep_cache` to be a merged cache (e.g. `homo_sapiens_merged_vep_116_GRCh38.tar.gz`). Set to `false` when using a non-merged Ensembl cache. Applies to SNV, mitochondrial SNV and SV annotation."
+                },
                 "vep_mitochondrial_genome_distance": {
                     "type": "integer",
                     "default": 0,
@@ -905,12 +911,24 @@
                     "default": 5000,
                     "description": "The distance parameter used in VEP for nuclear SNVs"
                 },
-                "vep_plugin_files": {
+                "vep_buffer_size_snv": {
+                    "type": "integer",
+                    "default": 20000,
+                    "minimum": 1,
+                    "description": "The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SNVs"
+                },
+                "vep_buffer_size_sv": {
+                    "type": "integer",
+                    "default": 100,
+                    "minimum": 1,
+                    "description": "The number of variants VEP reads into memory at once (`--buffer_size`) when annotating SVs"
+                },
+                "vep_files": {
                     "type": "string",
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.(csv|tsv|json|ya?ml)$",
-                    "description": "Path to a CSV/TSV/JSON/YAML file with vep_files as header, and then paths to vep plugin files. Paths to pLI_values.txt and LoFtool_scores.txt are required for SNV annotation; only pLI_values.txt is required for SV annotation.",
-                    "schema": "assets/vep_plugin_files_schema.json"
+                    "description": "Path to a CSV/TSV/JSON/YAML file with the columns file, type, options, snv, snv_mito and sv. file is a path to a VEP plugin or custom annotation file. type (plugin or custom) and options are added to the VEP command as `--<type> <options>`, e.g. `--plugin pLI,pLI_values.txt`, when annotating the variant types set to true in snv, snv_mito and sv. The pLI plugin with path to pLI_values.txt is required for SNV and SV annotation.",
+                    "schema": "assets/schema_vep_files.json"
                 },
                 "force_sawfish_joint_call_single_samples": {
                     "type": "boolean",
@@ -985,18 +1003,18 @@
                 },
                 "extra_vep_options_snv": {
                     "type": "string",
-                    "default": "--buffer_size 20000 --appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --humdiv --no_progress --numbers --polyphen p --protein --regulatory --sift p --symbol --tsl --uniprot --no_stats",
-                    "description": "Options appended to the VEP core command for nuclear SNV annotation. The default enables standard enrichment annotations. To add plugins such as CADD or SpliceAI, supply the default flags plus your additions. Plugin files must be included in `vep_plugin_files`."
+                    "default": "--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --humdiv --no_progress --numbers --polyphen p --protein --regulatory --sift p --symbol --tsl --uniprot --no_stats",
+                    "description": "Options appended to the VEP core command for nuclear SNV annotation. The default enables standard enrichment annotations. To add plugins such as CADD or SpliceAI, supply the default flags plus your additions. Plugin files must be included in `vep_files`."
                 },
                 "extra_vep_options_snv_mito": {
                     "type": "string",
-                    "default": "--appris --biotype --buffer_size 20000 --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats",
-                    "description": "Options appended to the VEP core command for mitochondrial SNV annotation. Nuclear-specific flags (--sift, --polyphen, --humdiv) are excluded. To add MT-specific plugins such as gnomADMt, supply the default flags plus your additions. Plugin files must be included in `vep_plugin_files`."
+                    "default": "--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats",
+                    "description": "Options appended to the VEP core command for mitochondrial SNV annotation. Nuclear-specific flags (--sift, --polyphen, --humdiv) are excluded. To add MT-specific plugins such as gnomADMt, supply the default flags plus your additions. Plugin files must be included in `vep_files`."
                 },
                 "extra_vep_options_sv": {
                     "type": "string",
-                    "default": "--appris --biotype --buffer_size 100 --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats",
-                    "description": "Options appended to the VEP core command for SV annotation. The default enables standard enrichment annotations. To add plugins, supply the default flags plus your additions. Plugin files must be included in `vep_plugin_files`."
+                    "default": "--appris --biotype --canonical --ccds --domains --exclude_predicted --force_overwrite --hgvs --no_progress --numbers --protein --regulatory --symbol --tsl --uniprot --no_stats",
+                    "description": "Options appended to the VEP core command for SV annotation. The default enables standard enrichment annotations. To add plugins, supply the default flags plus your additions. Plugin files must be included in `vep_files`."
                 },
                 "extra_yak_options": {
                     "type": "string",
@@ -1232,6 +1250,11 @@
                     "default": "bam",
                     "description": "Output format for TRGT spanning repeats. Supported arguments are BAM or CRAM.",
                     "enum": ["bam", "cram"]
+                },
+                "splitubam_compression_level": {
+                    "type": "integer",
+                    "default": 6,
+                    "description": "Compression level for splitubam output."
                 }
             },
             "required": ["preset"]

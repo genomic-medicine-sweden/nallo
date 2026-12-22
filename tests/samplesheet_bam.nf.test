@@ -9,7 +9,7 @@ nextflow_pipeline {
 
         when {
             params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/8cf6216b9cbf96f6bcfc918610182708e3796ad9/'
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/'
                 input                        = "$projectDir/assets/samplesheet_bam.csv"
                 outdir                       = "$outputDir"
                 paraphrase_output_format     = 'json'
@@ -55,6 +55,57 @@ nextflow_pipeline {
                     all_vcf_files.collect{ file -> [ file.getName(), path(file.toString()).vcf.summary ] },
                     // Stable vcf files
                     stable_vcf_files.collect{ file -> [ file.getName(), path(file.toString()).vcf.variantsMD5 ] }
+                ).match() }
+            )
+        }
+    }
+
+    test("samplesheet_bam | multiple aligned_bam per sample") {
+        tag "samplesheet_bam"
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/'
+                input                        = "$projectDir/assets/samplesheet_bam_multiple.csv"
+                outdir                       = "$outputDir"
+                skip_annotate_paralogs       = true
+                skip_call_paralogs           = true
+                skip_chromograph             = true
+                skip_genome_assembly         = true
+                skip_kivvi                   = true
+                skip_methylation_annotation  = true
+                skip_methylation_calling     = true
+                skip_mitochondrial_calling   = true
+                skip_peddy                   = true
+                skip_phasing                 = true
+                skip_portello                = true
+                skip_prepare_gens_input      = true
+                skip_rank_variants           = true
+                skip_repeat_annotation       = true
+                skip_repeat_calling          = true
+                skip_snv_annotation          = true
+                skip_snv_calling             = true
+                skip_sv_annotation           = true
+                skip_sv_calling              = true
+            }
+        }
+
+        then {
+            // stable_name: All files + folders in ${params.outdir}/ with a stable name
+            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            // bam_files: Stable bam files
+            def bam_files   = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore_unstable_alignments', include: ['**/*.bam'])
+            // software versions
+            def versions    = removeNextflowVersion("$outputDir/pipeline_info/nallo_software_mqc_versions.yml")
+            assertAll(
+                { assert workflow.success },
+                // Both BAMs of the sample are merged
+                { assert versions.containsKey('SAMTOOLS_MERGE') },
+                { assert snapshot(
+                    workflow.trace.succeeded().size(),
+                    versions,
+                    stable_name,
+                    bam_files.collect{ file -> [ file.getName(), bam(file.toString(), stringency: 'silent').getReadsMD5() ] }
                 ).match() }
             )
         }
