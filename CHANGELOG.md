@@ -55,8 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1400](https://github.com/genomic-medicine-sweden/nallo/pull/1400) - Updated nf-core `sentieon` modules
 - [#1411](https://github.com/genomic-medicine-sweden/nallo/pull/1411) - Updated nf-core `trgt` modules
 - [#1403](https://github.com/genomic-medicine-sweden/nallo/pull/1403) - Updated nf-core `somalier` modules
-
-### Removed
+- [#1418](https://github.com/genomic-medicine-sweden/nallo/pull/1418) - Updated Setup Apptainer in `.github/workflows/download_pipeline.yml` to use version with libfuse3-4
 
 ### Fixed
 
