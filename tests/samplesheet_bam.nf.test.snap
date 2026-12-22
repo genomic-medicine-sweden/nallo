@@ -1215,7 +1215,7 @@
                 ]
             ],
             [
-                
+
             ],
             [
                 [
@@ -1296,7 +1296,7 @@
                 ]
             ],
             [
-                
+
             ]
         ],
         "timestamp": "2026-12-19T06:36:36.815404405",
@@ -1344,7 +1344,7 @@
                     "somalier": "0.2.18"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "genomic-medicine-sweden/nallo": "v0.14.0dev"
