@@ -13,7 +13,7 @@
                     "bcftools": 1.25
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "FASTQC": {
                     "fastqc": "0.13.0"
@@ -146,7 +146,7 @@
                 "qc/sambamba_depth/HG002_Revio/HG002_Revio_sambamba_depth.bed"
             ]
         ],
-        "timestamp": "2026-12-19T06:45:52.599291306",
+        "timestamp": "2026-12-22T22:15:33.384854029",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -207,7 +207,7 @@
                     "tabix": 1.21
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "CSVTK_CONCAT": {
                     "csvtk": "0.39.0"
@@ -507,7 +507,7 @@
                 "visualization_tracks/HG004/HG004_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-19T06:49:20.237614567",
+        "timestamp": "2026-12-22T22:18:34.834159548",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

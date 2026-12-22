@@ -37,7 +37,7 @@
                     "bedtools": "2.31.1"
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "DEEPVARIANT_RUNDEEPVARIANT": {
                     "deepvariant": "1.10.0"
@@ -298,10 +298,10 @@
                 "snvs/sample/HG002_ONT_C/HG002_ONT_C_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-12-01T13:38:11.014205808",
+        "timestamp": "2026-12-22T22:12:08.919544767",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.4"
         }
     }
 }

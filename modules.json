@@ -107,7 +107,7 @@
                     },
                     "cramino": {
                         "branch": "master",
-                        "git_sha": "66514d1a6ff0beeb258bdadca3eee8e3317911f8",
+                        "git_sha": "2a6440b1792e3979fa6014ed584396454c419440",
                         "installed_by": ["modules"]
                     },
                     "csvtk/concat": {

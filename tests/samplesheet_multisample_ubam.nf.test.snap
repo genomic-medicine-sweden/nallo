@@ -69,7 +69,7 @@
                     "tabix": 1.21
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
@@ -1165,12 +1165,12 @@
                 "whatshap-stats-table.txt:md5,14acf9cce13f1732ee00e93438bbe989",
                 "FAM_paraphase_annotated.tsv:md5,55e0a7e1a9be39d55fd113af3ddfe46d",
                 "FAM.ped:md5,c1be629e4d55fe3bd2b661c340ddedc1",
-                "HG002_cramino_aligned_phased.arrow:md5,36add6e487eb78d31e88f5f42b48153e",
-                "HG003_cramino_aligned_phased.arrow:md5,0083bad64a9786536045b58b9a1ed165",
-                "HG004_cramino_aligned_phased.arrow:md5,529f1dfe83f32439b2ac1da9aaf28000",
-                "HG002_cramino_aligned.arrow:md5,36add6e487eb78d31e88f5f42b48153e",
-                "HG003_cramino_aligned.arrow:md5,0083bad64a9786536045b58b9a1ed165",
-                "HG004_cramino_aligned.arrow:md5,529f1dfe83f32439b2ac1da9aaf28000",
+                "HG002_cramino_aligned_phased.arrow:md5,beaa95eef0967c461edae956d8f0cdb6",
+                "HG003_cramino_aligned_phased.arrow:md5,d2d480257bc85204976c3f149fd55ee6",
+                "HG004_cramino_aligned_phased.arrow:md5,267518fe365161993ed51452df67e3dd",
+                "HG002_cramino_aligned.arrow:md5,beaa95eef0967c461edae956d8f0cdb6",
+                "HG003_cramino_aligned.arrow:md5,d2d480257bc85204976c3f149fd55ee6",
+                "HG004_cramino_aligned.arrow:md5,267518fe365161993ed51452df67e3dd",
                 "HG002.mosdepth.global.dist.txt:md5,b3d73015a8c1029fc009fd68578aff4d",
                 "HG002.mosdepth.region.dist.txt:md5,bb9ba5ad10118f44f78ad234590b452e",
                 "HG002.mosdepth.summary.txt:md5,d988a7d07fbef3504fcb8289975ba8ff",
@@ -1365,7 +1365,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-19T06:39:23.24948861",
+        "timestamp": "2026-12-22T22:10:26.364354919",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -1444,7 +1444,7 @@
                     "tabix": 1.21
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
@@ -2567,12 +2567,12 @@
                 "somalier_stats.txt:md5,a6119aecaa54536d9b358b7feba7841a",
                 "whatshap-stats-table.txt:md5,da6c310e26048ead607e46710d7fa234",
                 "FAM.ped:md5,c1be629e4d55fe3bd2b661c340ddedc1",
-                "HG002_cramino_aligned_phased.arrow:md5,4adf1518ba8dfa5e5122c91463810f03",
-                "HG003_cramino_aligned_phased.arrow:md5,54f1b80a9f7865ba36c8f5f6fba94a9c",
-                "HG004_cramino_aligned_phased.arrow:md5,78165ce7a2653083668d6587f00654ae",
-                "HG002_cramino_aligned.arrow:md5,4adf1518ba8dfa5e5122c91463810f03",
-                "HG003_cramino_aligned.arrow:md5,54f1b80a9f7865ba36c8f5f6fba94a9c",
-                "HG004_cramino_aligned.arrow:md5,78165ce7a2653083668d6587f00654ae",
+                "HG002_cramino_aligned_phased.arrow:md5,a8fcfd8b8d6fc05b6553dafd82183c0a",
+                "HG003_cramino_aligned_phased.arrow:md5,412c71ba99af78f3d7683bbe4726e323",
+                "HG004_cramino_aligned_phased.arrow:md5,738c0c0a42b6818e55d9fa52c5710211",
+                "HG002_cramino_aligned.arrow:md5,a8fcfd8b8d6fc05b6553dafd82183c0a",
+                "HG003_cramino_aligned.arrow:md5,412c71ba99af78f3d7683bbe4726e323",
+                "HG004_cramino_aligned.arrow:md5,738c0c0a42b6818e55d9fa52c5710211",
                 "HG002.mosdepth.global.dist.txt:md5,acfe1bca70776c85a63327a21091ce7d",
                 "HG002.mosdepth.region.dist.txt:md5,46298fe3bf0173f83fa458af78cd55d6",
                 "HG002.mosdepth.summary.txt:md5,5c4fc507576e44230e07b104be7e8e54",
@@ -2773,7 +2773,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-19T06:49:04.522730864",
+        "timestamp": "2026-12-22T22:20:28.367191529",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

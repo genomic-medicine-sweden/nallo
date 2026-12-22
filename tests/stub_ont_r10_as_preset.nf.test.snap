@@ -49,7 +49,7 @@
                     "bedtools": "2.31.1"
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
@@ -470,7 +470,7 @@
                 "visualization_tracks/HG002_ONT_C/HG002_ONT_C_hificnv.maf.bw"
             ]
         ],
-        "timestamp": "2026-12-19T06:44:32.592816965",
+        "timestamp": "2026-12-22T22:11:32.271186534",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

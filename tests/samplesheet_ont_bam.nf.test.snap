@@ -55,7 +55,7 @@
                     "bedtools": "2.31.1"
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
@@ -639,8 +639,8 @@
                 "somalier_stats.txt:md5,47209a793391569b7e05f0abb515d2b8",
                 "whatshap-stats-table.txt:md5,45f8f1cb608a31b3827101783c621d2e",
                 "hg002.ped:md5,76bd1b80d6843a6a15bfd324a9a0598c",
-                "hg002_cramino_aligned_phased.arrow:md5,ab5b65a90781a41974ab29622657ad68",
-                "hg002_cramino_aligned.arrow:md5,ab5b65a90781a41974ab29622657ad68",
+                "hg002_cramino_aligned_phased.arrow:md5,6d79b8bdfe4db87304177b915b8be394",
+                "hg002_cramino_aligned.arrow:md5,6d79b8bdfe4db87304177b915b8be394",
                 "hg002.mosdepth.global.dist.txt:md5,9543b21553dad77d4217eb6580b13c2c",
                 "hg002.mosdepth.region.dist.txt:md5,e25a124f8284e22d82c010ba1122eca0",
                 "hg002.mosdepth.summary.txt:md5,5cef946c1a46a496dfcbf2503d6b6a49",
@@ -715,7 +715,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-19T06:33:44.625350344",
+        "timestamp": "2026-12-22T22:06:59.098809438",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

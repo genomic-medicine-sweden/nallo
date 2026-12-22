@@ -72,7 +72,7 @@
                     "tabix": 1.21
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
@@ -1114,12 +1114,12 @@
                 "somalier_stats.txt:md5,2087a0114648e698a828f29eac18f5e4",
                 "whatshap-stats-table.txt:md5,1ca5af732f10591c7ab20687185a1018",
                 "FAM.ped:md5,c1be629e4d55fe3bd2b661c340ddedc1",
-                "HG002_cramino_aligned_phased.arrow:md5,4a7bb8400aab52dacada11e880a49f8f",
-                "HG003_cramino_aligned_phased.arrow:md5,e1f9acb0a19c97dcd57075c003f3ab7c",
-                "HG004_cramino_aligned_phased.arrow:md5,8808bbefcd818430e98b8fc973ca0554",
-                "HG002_cramino_aligned.arrow:md5,4a7bb8400aab52dacada11e880a49f8f",
-                "HG003_cramino_aligned.arrow:md5,e1f9acb0a19c97dcd57075c003f3ab7c",
-                "HG004_cramino_aligned.arrow:md5,8808bbefcd818430e98b8fc973ca0554",
+                "HG002_cramino_aligned_phased.arrow:md5,a1cc61e62a27c94d864a2cdfe999119d",
+                "HG003_cramino_aligned_phased.arrow:md5,166aa9aa446a7124438e579e5336eada",
+                "HG004_cramino_aligned_phased.arrow:md5,f2b49a0b38619333035b6203716b2566",
+                "HG002_cramino_aligned.arrow:md5,a1cc61e62a27c94d864a2cdfe999119d",
+                "HG003_cramino_aligned.arrow:md5,166aa9aa446a7124438e579e5336eada",
+                "HG004_cramino_aligned.arrow:md5,f2b49a0b38619333035b6203716b2566",
                 "HG002.mosdepth.global.dist.txt:md5,e550f23c23fb25565de66e50d8cedf84",
                 "HG002.mosdepth.region.dist.txt:md5,37e272c54826150c8456c7859f3aae4f",
                 "HG002.mosdepth.summary.txt:md5,14abaad13cc529c1e93675d6b7f71acf",
@@ -1215,7 +1215,7 @@
                 ]
             ],
             [
-
+                
             ],
             [
                 [
@@ -1296,10 +1296,10 @@
                 ]
             ],
             [
-
+                
             ]
         ],
-        "timestamp": "2026-12-19T06:36:36.815404405",
+        "timestamp": "2026-12-22T22:06:13.673749141",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -1310,7 +1310,7 @@
             13,
             {
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "FASTQC": {
                     "fastqc": "0.13.0"
@@ -1485,10 +1485,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-20T18:57:44.999298925",
+        "timestamp": "2026-12-22T22:07:02.781377004",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.4"
         }
     }
 }
