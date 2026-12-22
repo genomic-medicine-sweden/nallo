@@ -84,6 +84,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | csvtk/mutate2 | 0.37.0      | 0.39.0      |
 | csvtk/sort    | 0.37.0      | 0.39.0      |
 
+## 0.13.1 - [2026-12-22]
+
+### Changed
+
+- [#1414](https://github.com/genomic-medicine-sweden/nallo/pull/1414) - `--phased` is no longer passed to GENMOD models automatically when phasing is enabled. It is now controlled by the new `--genmod_models_phased` parameter (default `false`)
+
+### Parameters
+
+| Old parameter | New parameter            |
+| ------------- | ------------------------ |
+|               | `--genmod_models_phased` |
+
 ## 0.13.0 - [2026-11-24]
 
 ### Added

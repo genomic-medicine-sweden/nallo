@@ -490,6 +490,8 @@ This subworkflow ranks SNVs, and relies on the alignment, SNV calling and SNV an
 
     LoFtool is not annotated by default. GENMOD fails if `genmod_score_config_snvs` references a CSQ field that is missing from the VCF, so either remove sections that use `csq_key = LoFtool` from the rank model, or add the LoFtool plugin and `LoFtool_scores.txt` to `vep_files`.
 
+By default, genmod models does not use phasing information when evaluating compound heterozygotes. Set `--genmod_models_phased` to pass `--phased` to genmod models; this requires phased variants (i.e. phasing not skipped).
+
 Turned off with `--skip_rank_variants`.
 
 !!!warning
