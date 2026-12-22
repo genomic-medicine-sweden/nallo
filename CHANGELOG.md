@@ -3,6 +3,18 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.13.1 - [unreleased]
+
+### Changed
+
+- [#1414](https://github.com/genomic-medicine-sweden/nallo/pull/1414) - `--phased` is no longer passed to GENMOD models automatically when phasing is enabled. It is now controlled by the new `--genmod_models_phased` parameter (default `false`)
+
+### Parameters
+
+| Old parameter | New parameter            |
+| ------------- | ------------------------ |
+|               | `--genmod_models_phased` |
+
 ## 0.13.0 - [2026-11-24]
 
 ### Added
