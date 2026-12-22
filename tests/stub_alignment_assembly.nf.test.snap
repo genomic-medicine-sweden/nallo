@@ -43,7 +43,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.14.0dev"
+                    "genomic-medicine-sweden/nallo": "v0.14.0"
                 }
             },
             [
@@ -141,7 +141,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.14.0dev"
+                    "genomic-medicine-sweden/nallo": "v0.14.0"
                 }
             },
             [
@@ -211,7 +211,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.14.0dev"
+                    "genomic-medicine-sweden/nallo": "v0.14.0"
                 }
             },
             [
