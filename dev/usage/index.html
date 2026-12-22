@@ -2318,6 +2318,7 @@ The phaser can be chosen using the <code>--phaser</code> argument. See the follo
 <p class="admonition-title">Note</p>
 <p>LoFtool is not annotated by default. GENMOD fails if <code>genmod_score_config_snvs</code> references a CSQ field that is missing from the VCF, so either remove sections that use <code>csq_key = LoFtool</code> from the rank model, or add the LoFtool plugin and <code>LoFtool_scores.txt</code> to <code>vep_files</code>.</p>
 </div>
+<p>By default, genmod models does not use phasing information when evaluating compound heterozygotes. Set <code>--genmod_models_phased</code> to pass <code>--phased</code> to genmod models; this requires phased variants (i.e. phasing not skipped).</p>
 <p>Turned off with <code>--skip_rank_variants</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>

@@ -2056,6 +2056,14 @@
 <td></td>
 </tr>
 <tr>
+<td><code>genmod_models_phased</code></td>
+<td>Pass <code>--phased</code> to genmod models, so that compound heterozygotes are evaluated using phasing information. Requires phased variants.</td>
+<td><code>boolean</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
 <td><code>plot_chromograph_autozygosity</code></td>
 <td>Whether to plot chromograph autozygosity plots in the chromograph subworkflow. This requires SNVs to be annotated with allele frequencies, and is therefore false by default unless <code>--bcftools_roh_af_tag</code> and <code>--rhocallviz_af_tag</code> have been set, in which case it is assumed that the user has annotated the SNVs with the correct tag.</td>
 <td><code>boolean</code></td>
