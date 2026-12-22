@@ -55,6 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1400](https://github.com/genomic-medicine-sweden/nallo/pull/1400) - Updated nf-core `sentieon` modules
 - [#1411](https://github.com/genomic-medicine-sweden/nallo/pull/1411) - Updated nf-core `trgt` modules
 - [#1403](https://github.com/genomic-medicine-sweden/nallo/pull/1403) - Updated nf-core `somalier` modules
+- [#1419](https://github.com/genomic-medicine-sweden/nallo/pull/1419) - Updated nf-core `cramino` modules to 2.1.0
 
 ### Removed
 
