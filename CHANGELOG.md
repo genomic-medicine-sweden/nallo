@@ -74,16 +74,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 |                      | `--vep_cache_merged`            |
 | `--vep_plugin_files` | `--vep_files`                   |
 
-### Module updates
-
-| Tool          | Old version | New version |
-| ------------- | ----------- | ----------- |
-| modkit/dmr    |             | 0.6.4       |
-| csvtk/concat  | 0.37.0      | 0.39.0      |
-| csvtk/join    | 0.37.0      | 0.39.0      |
-| csvtk/mutate2 | 0.37.0      | 0.39.0      |
-| csvtk/sort    | 0.37.0      | 0.39.0      |
-
 ## 0.13.1 - [2026-12-22]
 
 ### Changed
