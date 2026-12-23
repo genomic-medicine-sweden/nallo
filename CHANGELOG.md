@@ -56,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1411](https://github.com/genomic-medicine-sweden/nallo/pull/1411) - Updated nf-core `trgt` modules
 - [#1403](https://github.com/genomic-medicine-sweden/nallo/pull/1403) - Updated nf-core `somalier` modules
 - [#1418](https://github.com/genomic-medicine-sweden/nallo/pull/1418) - Updated Setup Apptainer in `.github/workflows/download_pipeline.yml` to use version with libfuse3-4
+- [#1421](https://github.com/genomic-medicine-sweden/nallo/pull/1421) - `--vep_files` now takes a YAML/JSON file with one entry per VEP annotation instead of one row per file. Each entry has `plugin` or `custom` (added to VEP as `--plugin`/`--custom`), `files` with all files it uses including indices, and `variant_types` (`snv`, `snv_mito`, `sv`). This replaces the `file`, `type`, `options`, `snv`, `snv_mito` and `sv` columns, and CSV/TSV is no longer supported
 
 ### Fixed
 

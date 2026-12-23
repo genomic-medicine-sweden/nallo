@@ -1,0 +1,15 @@
+- plugin: LoFtool,LoFtool_scores.txt
+  files:
+    - https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/reference/vep_plugins/LoFtool_scores.txt
+  variant_types: [snv, snv_mito]
+- plugin: pLI,pLI_values.txt
+  files:
+    - https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/reference/vep_plugins/pLI_values.txt
+  variant_types: [snv, snv_mito, sv]
+- plugin: SpliceAI,snv=spliceai_21_scores_raw_snv_-v1.3-.vcf.gz,indel=spliceai_21_scores_raw_snv_-v1.3-.vcf.gz
+  files:
+    - https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/reference/vep_plugins/spliceai_21_scores_raw_snv_-v1.3-.vcf.gz
+    - https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/reference/vep_plugins/spliceai_21_scores_raw_snv_-v1.3-.vcf.gz.tbi
+    - https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/reference/vep_plugins/spliceai_21_scores_raw_indel_-v1.3-.vcf.gz
+    - https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/reference/vep_plugins/spliceai_21_scores_raw_indel_-v1.3-.vcf.gz.tbi
+  variant_types: [snv]
