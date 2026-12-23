@@ -7,43 +7,45 @@
     "items": {
         "type": "object",
         "properties": {
-            "file": {
-                "format": "file-path",
+            "plugin": {
                 "type": "string",
-                "pattern": "^\\S+",
-                "exists": true,
-                "errorMessage": "Vep plugin file must be a path and exist."
+                "pattern": "^\\S+$",
+                "errorMessage": "plugin must be a string without whitespace, e.g. 'pLI,pLI_values.txt'.",
+                "description": "Added to VEP as --plugin <plugin>, e.g. 'pLI,pLI_values.txt'"
             },
-            "type": {
+            "custom": {
                 "type": "string",
-                "enum": ["plugin", "custom"],
-                "errorMessage": "type must be either plugin or custom.",
-                "description": "Whether options is added to VEP with --plugin or --custom"
+                "pattern": "^\\S+$",
+                "errorMessage": "custom must be a string without whitespace, e.g. 'clinvar.vcf.gz,CLINVAR,vcf,exact,0,CLNSIG'.",
+                "description": "Added to VEP as --custom <custom>, e.g. 'clinvar.vcf.gz,CLINVAR,vcf,exact,0,CLNSIG'"
             },
-            "options": {
-                "type": "string",
-                "description": "What follows --plugin or --custom, e.g. 'pLI,pLI_values.txt' or 'clinvar.vcf.gz,CLINVAR,vcf,exact,0,CLNSIG'"
+            "files": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "^\\S+$",
+                    "exists": true,
+                    "errorMessage": "Each file must be a path and exist."
+                },
+                "description": "All files used by the plugin or custom annotation, including indices. They are staged in the VEP working directory and should be referred to by file name only."
             },
-            "snv": {
-                "type": "boolean",
-                "default": false,
-                "description": "Add the option when annotating nuclear SNVs"
-            },
-            "snv_mito": {
-                "type": "boolean",
-                "default": false,
-                "description": "Add the option when annotating mitochondrial SNVs"
-            },
-            "sv": {
-                "type": "boolean",
-                "default": false,
-                "description": "Add the option when annotating SVs"
+            "variant_types": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                    "type": "string",
+                    "enum": ["snv", "snv_mito", "sv"],
+                    "errorMessage": "variant_types must be one or more of snv, snv_mito and sv."
+                },
+                "description": "The variant types to add the plugin or custom annotation for: nuclear SNVs (snv), mitochondrial SNVs (snv_mito) and SVs (sv)"
             }
         },
-        "required": ["file"],
-        "dependentRequired": {
-            "type": ["options"],
-            "options": ["type"]
-        }
+        "required": ["files", "variant_types"],
+        "oneOf": [{ "required": ["plugin"] }, { "required": ["custom"] }],
+        "additionalProperties": false
     }
 }

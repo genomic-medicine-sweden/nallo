@@ -139,7 +139,7 @@ workflow NALLO {
     ch_variant_consequences_svs
     ch_vcfexpress_prelude
     ch_vep_cache_unprocessed
-    ch_vep_files                                // channel: [mandatory] [ path(file), val(type), val(options), val(snv), val(snv_mito), val(sv) ]
+    ch_vep_files                                // channel: [mandatory] [ val(plugin), val(custom), [ path(files) ], [ val(variant_types) ] ]
     val_alignment_processes
     val_assembly_aligner
     val_bigwig_modcodes
@@ -1593,34 +1593,27 @@ def buildRankVariantsInputChannel(ch_vcf, ch_ped, variant_type, ch_score_config,
 }
 
 /**
- * Get all files from the --vep_files samplesheet, to be staged for VEP.
+ * Get all files from --vep_files, to be staged for VEP.
  *
- * @param ch_vep_files Channel of [ path(file), val(type), val(options), val(snv), val(snv_mito), val(sv) ]
+ * @param ch_vep_files Channel of [ val(plugin), val(custom), [ path(files) ], [ val(variant_types) ] ]
  * @return             Channel of [ path(files) ]
  */
 def getVepFiles(ch_vep_files) {
     return ch_vep_files
-        // Skip the empty default value used when no samplesheet is given
-        .filter { row -> row }
-        // Name the samplesheet columns
-        .map { file, type, options, snv, snv_mito, sv ->
-            [
-                file: file,
-                type: type,
-                options: options,
-                annotate: [snv: snv == true, snv_mito: snv_mito == true, sv: sv == true],
-            ]
-        }
+        // Skip the empty default value used when no file is given
+        .filter { entry -> entry }
         // All files are staged for every VEP run, also those only used as indices
-        .map { plugin -> plugin.file }
+        .flatMap { _plugin, _custom, files, _variant_types -> files }
+        // A file may be used by more than one annotation, stage it once
+        .unique()
         // Gather all files into one list for the VEP process
         .collect()
 }
 
 /**
- * Build the VEP --plugin and --custom options from the --vep_files samplesheet that should be added when annotating a variant type.
+ * Build the VEP --plugin and --custom options from --vep_files that should be added when annotating a variant type.
  *
- * @param ch_vep_files Channel of [ path(file), val(type), val(options), val(snv), val(snv_mito), val(sv) ]
+ * @param ch_vep_files Channel of [ val(plugin), val(custom), [ path(files) ], [ val(variant_types) ] ]
  * @param variant_type Variant type to build options for: snv, snv_mito or sv
  * @return             Channel of val(options)
  */
@@ -1631,22 +1624,18 @@ def getVepOptions(ch_vep_files, variant_type) {
     }
 
     return ch_vep_files
-        // Skip the empty default value used when no samplesheet is given
-        .filter { row -> row }
-        // Name the samplesheet columns
-        .map { _file, type, options, snv, snv_mito, sv ->
-            [
-                type: type,
-                options: options,
-                annotate: [snv: snv == true, snv_mito: snv_mito == true, sv: sv == true],
-            ]
+        // Skip the empty default value used when no file is given
+        .filter { entry -> entry }
+        // Name the fields of each entry
+        .map { plugin, custom, files, annotated_variant_types ->
+            [plugin: plugin, custom: custom, files: files, variant_types: annotated_variant_types]
         }
-        // Keep rows with options that should be added to this variant type
-        .filter { plugin -> plugin.type && plugin.options && plugin.annotate[variant_type] }
+        // Keep annotations that should be added to this variant type
+        .filter { annotation -> annotation.variant_types.contains(variant_type) }
         // Build the VEP option, e.g. --plugin pLI,pLI_values.txt or --custom clinvar.vcf.gz,CLINVAR,...
-        .map { plugin -> "--${plugin.type} ${plugin.options}" }
-        // Join all options in samplesheet order into one string, empty if there are none
-        .collect()
+        .map { annotation -> annotation.plugin ? "--plugin ${annotation.plugin}" : "--custom ${annotation.custom}" }
+        // Join all options in file order into one string. toList (unlike collect)
+        // emits [] on an empty channel, so this gives '' when there are no options
+        .toList()
         .map { options -> options.join(' ') }
-        .ifEmpty('')
 }
