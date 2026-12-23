@@ -72,7 +72,7 @@
                     "tabix": 1.21
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
@@ -790,8 +790,8 @@
                 "whatshap-stats-table.txt:md5,c37f978ef46561ab4b195ebf10005b70",
                 "FAM_paraphase_annotated.tsv:md5,51130cfa7b38893d311fcd01666de7bc",
                 "FAM.ped:md5,bd5cec27ba7337a85cf98e787131e2b5",
-                "HG002_Revio_cramino_aligned_phased.arrow:md5,4a7bb8400aab52dacada11e880a49f8f",
-                "HG002_Revio_cramino_aligned.arrow:md5,4a7bb8400aab52dacada11e880a49f8f",
+                "HG002_Revio_cramino_aligned_phased.arrow:md5,a1cc61e62a27c94d864a2cdfe999119d",
+                "HG002_Revio_cramino_aligned.arrow:md5,a1cc61e62a27c94d864a2cdfe999119d",
                 "HG002_Revio.mosdepth.global.dist.txt:md5,e550f23c23fb25565de66e50d8cedf84",
                 "HG002_Revio.mosdepth.region.dist.txt:md5,37e272c54826150c8456c7859f3aae4f",
                 "HG002_Revio.mosdepth.summary.txt:md5,14abaad13cc529c1e93675d6b7f71acf",
@@ -896,7 +896,7 @@
 
             ]
         ],
-        "timestamp": "2026-12-19T06:32:34.067523717",
+        "timestamp": "2026-12-22T22:01:20.844760407",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"

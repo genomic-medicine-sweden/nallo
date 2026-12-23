@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [#1419](https://github.com/genomic-medicine-sweden/nallo/pull/1419) - Updated nf-core `cramino` modules to 2.1.0
+
 ### Removed
 
 ### Fixed

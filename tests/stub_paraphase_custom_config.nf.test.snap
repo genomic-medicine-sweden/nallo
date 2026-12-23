@@ -13,7 +13,7 @@
                     "bcftools": 1.25
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "FASTQC": {
                     "fastqc": "0.13.0"
@@ -288,7 +288,7 @@
                 "qc/somalier/relate/test/test.samples.tsv"
             ]
         ],
-        "timestamp": "2026-12-19T06:42:33.068792352",
+        "timestamp": "2026-12-22T22:11:03.733002305",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
