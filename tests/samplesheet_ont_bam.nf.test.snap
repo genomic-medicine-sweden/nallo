@@ -237,7 +237,7 @@
                     "whatshap": 2.8
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.14.0dev"
+                    "genomic-medicine-sweden/nallo": "v0.15.0dev"
                 }
             },
             [
@@ -671,7 +671,7 @@
                 ]
             ],
             [
-                
+
             ],
             [
                 [
@@ -712,7 +712,7 @@
                 ]
             ],
             [
-                
+
             ]
         ],
         "timestamp": "2026-12-19T06:33:44.625350344",

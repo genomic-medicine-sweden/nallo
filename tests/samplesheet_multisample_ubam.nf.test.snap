@@ -319,7 +319,7 @@
                     "whatshap": 2.8
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.14.0dev"
+                    "genomic-medicine-sweden/nallo": "v0.15.0dev"
                 },
                 "YAK_COUNT": {
                     "yak": "0.1-r69-dirty"
@@ -1269,7 +1269,7 @@
                 ]
             ],
             [
-                
+
             ],
             [
                 [
@@ -1362,7 +1362,7 @@
                 ]
             ],
             [
-                
+
             ]
         ],
         "timestamp": "2026-12-19T06:39:23.24948861",
@@ -1710,7 +1710,7 @@
                     "whatshap": 2.8
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.14.0dev"
+                    "genomic-medicine-sweden/nallo": "v0.15.0dev"
                 },
                 "YAK_COUNT": {
                     "yak": "0.1-r69-dirty"
@@ -2689,7 +2689,7 @@
                 ]
             ],
             [
-                
+
             ],
             [
                 [
@@ -2770,7 +2770,7 @@
                 ]
             ],
             [
-                
+
             ]
         ],
         "timestamp": "2026-12-19T06:49:04.522730864",
