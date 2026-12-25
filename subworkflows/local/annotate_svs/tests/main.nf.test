@@ -72,6 +72,9 @@ nextflow_workflow {
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
                 input[6] = channel.value("")
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
                 """
             }
         }
@@ -111,6 +114,9 @@ nextflow_workflow {
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
                 input[6] = channel.value("")
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
                 """
             }
         }
@@ -153,6 +159,9 @@ nextflow_workflow {
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
                 input[6] = channel.value("")
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
                 """
             }
         }
@@ -188,6 +197,9 @@ nextflow_workflow {
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
                 ])
                 input[6] = channel.value("")
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
                 """
             }
         }
@@ -195,6 +207,8 @@ nextflow_workflow {
         then {
             assertAll(
                 { assert workflow.success },
+                { assert !workflow.trace.succeeded().any { task -> task.name.contains('ANNOTSV_ANNOTSV') } },
+                { assert !workflow.trace.succeeded().any { task -> task.name.contains('BCFTOOLS_IMPORT_ANNOTSV_FIELDS') } },
                 { assert snapshot(workflow.out).match() }
             )
         }
@@ -224,6 +238,9 @@ nextflow_workflow {
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugins/pLI_values.txt', checkIfExists: true)
                 ])
                 input[6] = channel.value('--plugin pLI,pLI_values.txt')
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
                 """
             }
         }
@@ -266,6 +283,9 @@ nextflow_workflow {
                     file(params.pipelines_testdata_base_path + 'reference/vep_plugins/pLI_values.txt', checkIfExists: true)
                 ])
                 input[6] = channel.value('--plugin pLI,pLI_values.txt')
+                input[7] = false
+                input[8] = channel.value([[:], []])
+                input[9] = []
                 """
             }
         }
@@ -274,6 +294,49 @@ nextflow_workflow {
             assertAll(
                 { assert workflow.success },
                 { assert snapshot(workflow.out).match() }
+            )
+        }
+
+    }
+
+    test("Stub AnnotSV emits a new VCF and index when INFO fields are selected") {
+
+        tag "annotate_svs"
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = SEVERUS.out.all_vcf
+                input[1] = GUNZIP.out.gunzip
+                input[2] = channel.of([
+                    'https://github.com/genomic-medicine-sweden/test-datasets/raw/b9ff54b59cdd39df5b6e278a30b08d94075a644c/reference/colorsdb.test_data.vcf.gz',
+                    'AF',
+                    'AC',
+                    'colorsdb_af',
+                    'colorsdb_ac'
+                ])
+                input[3] = UNTAR.out.untar
+                input[4] = channel.value(params.vep_cache_version as String)
+                input[5] = channel.of([
+                    file(params.pipelines_testdata_base_path + 'reference/vep_plugin_files.csv', checkIfExists: true)
+                ])
+                input[6] = channel.value("")
+                input[7] = true
+                input[8] = channel.value([[id: 'test_annotations'], file(projectDir)])
+                input[9] = ['ACMG_class', 'AnnotSV_ranking_score']
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.vcf.size() == 1 },
+                { assert workflow.out.tbi.size() == 1 },
+                { assert !workflow.out.vcf[0][0].containsKey('vep_options') },
+                { assert file(workflow.out.vcf[0][1]).name == 'test_vep_annotsv.vcf.gz' },
+                { assert file(workflow.out.tbi[0][1]).name == 'test_vep_annotsv.vcf.gz.tbi' },
             )
         }
 

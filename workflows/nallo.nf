@@ -91,6 +91,7 @@ RUN MAIN WORKFLOW
 
 workflow NALLO {
     take:
+    ch_annotsv_annotations
     ch_cadd_header
     ch_cadd_prescored_indels
     ch_cadd_resources
@@ -141,6 +142,8 @@ workflow NALLO {
     ch_vep_cache_unprocessed
     ch_vep_files                                // channel: [mandatory] [ path(file), val(type), val(options), val(snv), val(snv_mito), val(sv) ]
     val_alignment_processes
+    val_annotate_annotsv
+    val_annotsv_info_fields
     val_assembly_aligner
     val_bigwig_modcodes
     val_convert_unphased_aligned_reads_to_cram
@@ -1123,6 +1126,9 @@ workflow NALLO {
     // Annotate SVs
     //
     if (!val_skip_sv_annotation) {
+        def val_annotsv_info_fields_list = val_annotsv_info_fields
+            ? val_annotsv_info_fields.split(',').collect { field -> field.trim() }.unique()
+            : []
 
         ANNOTATE_SVS(
             ch_sv_vcf_for_annotation,
@@ -1132,6 +1138,9 @@ workflow NALLO {
             val_vep_cache_version,
             getVepFiles(ch_vep_files),
             getVepOptions(ch_vep_files, 'sv'),
+            val_annotate_annotsv,
+            ch_annotsv_annotations,
+            val_annotsv_info_fields_list,
         )
 
         ch_clin_research_svs_vcf = ANNOTATE_SVS.out.vcf.multiMap { meta, vcf ->
