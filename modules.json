@@ -159,7 +159,7 @@
                     },
                     "echtvar/anno": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "bba8cc47953e074799008da5d40da9991fc3a7b9",
                         "installed_by": ["modules"]
                     },
                     "ensemblvep/filtervep": {
