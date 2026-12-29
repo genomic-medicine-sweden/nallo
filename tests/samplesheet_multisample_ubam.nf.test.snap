@@ -1,7 +1,7 @@
 {
     "samplesheet_multisample_ubam | --sv_callers sniffles1,debreak --sv_callers_to_run sniffles,sniffles1,debreak --phaser whatshap": {
         "content": [
-            424,
+            415,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -73,18 +73,6 @@
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
-                },
-                "CSVTK_CONCAT": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_JOIN": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_MUTATE2": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_SORT": {
-                    "csvtk": "0.39.0"
                 },
                 "CUSTOM_ADDMOSTSEVERECONSEQUENCE": {
                     "addmostsevereconsequence": "1.2.0",
@@ -170,6 +158,12 @@
                 },
                 "KIVVI": {
                     "kivvi": "1.1.0"
+                },
+                "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REGIONS": {
+                    "methall": "0.1.0"
                 },
                 "METHBAT_PROFILE": {
                     "methbat": "0.17.0-7c5e249"
@@ -1269,7 +1263,7 @@
                 ]
             ],
             [
-
+                
             ],
             [
                 [
@@ -1362,18 +1356,18 @@
                 ]
             ],
             [
-
+                
             ]
         ],
-        "timestamp": "2026-12-22T22:10:26.364354919",
+        "timestamp": "2026-12-29T22:23:51.901499379",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.8"
         }
     },
     "samplesheet_multisample_ubam": {
         "content": [
-            436,
+            427,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -1448,18 +1442,6 @@
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
-                },
-                "CSVTK_CONCAT": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_JOIN": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_MUTATE2": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_SORT": {
-                    "csvtk": "0.39.0"
                 },
                 "CUSTOM_ADDMOSTSEVERECONSEQUENCE": {
                     "addmostsevereconsequence": "1.2.0",
@@ -1548,6 +1530,12 @@
                 },
                 "KIVVI": {
                     "kivvi": "1.1.0"
+                },
+                "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REGIONS": {
+                    "methall": "0.1.0"
                 },
                 "METHBAT_PROFILE": {
                     "methbat": "0.17.0-7c5e249"
@@ -2689,7 +2677,7 @@
                 ]
             ],
             [
-
+                
             ],
             [
                 [
@@ -2770,13 +2758,13 @@
                 ]
             ],
             [
-
+                
             ]
         ],
-        "timestamp": "2026-12-22T22:20:28.367191529",
+        "timestamp": "2026-12-29T22:07:58.250832387",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.8"
         }
     }
 }
