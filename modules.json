@@ -254,6 +254,11 @@
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
+                    "methall/annotate": {
+                        "branch": "master",
+                        "git_sha": "f12e8ef55d65091c0ab4dc201ba746a2f171bb07",
+                        "installed_by": ["modules"]
+                    },
                     "methall/regions": {
                         "branch": "master",
                         "git_sha": "9d6a7ee231afcb1d016e02a89a6419f8b088e348",

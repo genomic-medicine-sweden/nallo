@@ -1,4 +1,4 @@
-include { ANNOTATE_METHYLATION_REGIONS } from '../../../modules/local/annotate_methylation_regions/main'
+include { METHALL_ANNOTATE } from '../../../modules/nf-core/methall/annotate/main'
 
 workflow ANNOTATE_METHYLATION {
     take:
@@ -20,11 +20,11 @@ workflow ANNOTATE_METHYLATION {
             map: [meta_map, map]
         }
 
-    ANNOTATE_METHYLATION_REGIONS(
+    METHALL_ANNOTATE(
         ch_annotate_input.values,
         ch_annotate_input.map,
     )
 
     emit:
-    methylation_annotation = ANNOTATE_METHYLATION_REGIONS.out.tsv // channel: [ val(meta), path(tsv) ]
+    methylation_annotation = METHALL_ANNOTATE.out.tsv // channel: [ val(meta), path(tsv) ]
 }

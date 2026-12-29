@@ -76,7 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1403](https://github.com/genomic-medicine-sweden/nallo/pull/1403) - Updated nf-core `somalier` modules
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed methbat and modkit dmr to measure each region of `--methylation_regions` once (named `chrom:start-end`); the annotated tables have one row per `--methylation_map` row at the same coordinates, with all its columns
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed `--methylation_map` to be required for methylation annotation with any methylation caller
-- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Replaced the `gawk` and `csvtk` steps of `ANNOTATE_METHYLATION` with local module `ANNOTATE_METHYLATION_REGIONS`
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Replaced the `gawk` and `csvtk` steps of `ANNOTATE_METHYLATION` with nf-core module `methall/annotate`
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Renamed `--methbat_map` to `--methylation_map`, used by both methbat and modkit
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Updated commit hash for test dataset paths, with `reference/methbat_map.tsv` and `reference/methbat_regions.tsv` renamed to `methylation_map.tsv` and `methylation_regions.tsv`
 
@@ -103,14 +103,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Module updates
 
-| Tool            | Old version | New version |
-| --------------- | ----------- | ----------- |
-| modkit/dmr      |             | 0.6.4       |
-| csvtk/concat    | 0.37.0      |             |
-| csvtk/join      | 0.37.0      |             |
-| csvtk/mutate2   | 0.37.0      |             |
-| csvtk/sort      | 0.37.0      |             |
-| methall/regions |             | 0.1.0       |
+| Tool             | Old version | New version |
+| ---------------- | ----------- | ----------- |
+| modkit/dmr       |             | 0.6.4       |
+| csvtk/concat     | 0.37.0      |             |
+| csvtk/join       | 0.37.0      |             |
+| csvtk/mutate2    | 0.37.0      |             |
+| csvtk/sort       | 0.37.0      |             |
+| methall/regions  |             | 0.1.0       |
+| methall/annotate |             | 0.1.0       |
 
 ## 0.13.1 - [2026-12-22]
 
