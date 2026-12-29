@@ -1,6 +1,6 @@
-include { GAWK as GAWK_DMR_REGIONS    } from '../../../modules/nf-core/gawk/main'
 include { GAWK as GAWK_PILEUP_REGIONS } from '../../../modules/nf-core/gawk/main'
 include { HTSLIB_BGZIPTABIX           } from '../../../modules/nf-core/htslib/bgziptabix/main'
+include { METHALL_REGIONS             } from '../../../modules/nf-core/methall/regions/main'
 include { MODKIT_BEDMETHYLTOBIGWIG    } from '../../../modules/nf-core/modkit/bedmethyltobigwig/main'
 include { MODKIT_DMR                  } from '../../../modules/nf-core/modkit/dmr/main'
 include { MODKIT_PILEUP               } from '../../../modules/nf-core/modkit/pileup/main'
@@ -68,10 +68,9 @@ workflow CALL_METHYLATION_MODKIT {
     //
     if (!val_skip_dmr) {
         // One BED row per region, named chrom:start-end
-        GAWK_DMR_REGIONS(
-            ch_regions.map { meta, tsv -> [meta, tsv, 'bed'] },
-            [],
-            false,
+        METHALL_REGIONS(
+            ch_regions,
+            'bed',
         )
 
         // Pair each bedMethyl with its index by file name, then pair hp1 with hp2 per sample
@@ -94,7 +93,7 @@ workflow CALL_METHYLATION_MODKIT {
         MODKIT_DMR(
             ch_dmr_input.hp1,
             ch_dmr_input.hp2,
-            GAWK_DMR_REGIONS.out.output.collect(),
+            METHALL_REGIONS.out.bed.collect(),
             ch_fasta_fai,
         )
 

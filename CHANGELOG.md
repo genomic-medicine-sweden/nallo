@@ -103,13 +103,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Module updates
 
-| Tool          | Old version | New version |
-| ------------- | ----------- | ----------- |
-| modkit/dmr    |             | 0.6.4       |
-| csvtk/concat  | 0.37.0      |             |
-| csvtk/join    | 0.37.0      |             |
-| csvtk/mutate2 | 0.37.0      |             |
-| csvtk/sort    | 0.37.0      |             |
+| Tool            | Old version | New version |
+| --------------- | ----------- | ----------- |
+| modkit/dmr      |             | 0.6.4       |
+| csvtk/concat    | 0.37.0      |             |
+| csvtk/join      | 0.37.0      |             |
+| csvtk/mutate2   | 0.37.0      |             |
+| csvtk/sort      | 0.37.0      |             |
+| methall/regions |             | 0.1.0       |
 
 ## 0.13.1 - [2026-12-22]
 

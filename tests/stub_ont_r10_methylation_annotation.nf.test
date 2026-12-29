@@ -42,7 +42,7 @@ nextflow_pipeline {
                 { assert workflow.success },
                 { assert versions.containsKey('MODKIT_PILEUP') },       // modkit runs for ONT_R10
                 { assert !versions.containsKey('METHBAT_PROFILE') },    // methbat does not run for ONT_R10
-                { assert versions.containsKey('GAWK_DMR_REGIONS') },    // methylation_regions converted for modkit dmr
+                { assert versions.containsKey('METHALL_REGIONS') },     // methylation_regions converted for modkit dmr
                 { assert snapshot(
                     workflow.trace.succeeded().size(),
                     versions,

@@ -1,4 +1,4 @@
-include { GAWK as GAWK_METHBAT_REGIONS     } from '../../../modules/nf-core/gawk/main'
+include { METHALL_REGIONS                  } from '../../../modules/nf-core/methall/regions/main'
 include { METHBAT_PROFILE                  } from '../../../modules/nf-core/methbat/profile/main'
 include { PBCPGTOOLS_ALIGNEDBAMTOCPGSCORES } from '../../../modules/nf-core/pbcpgtools/alignedbamtocpgscores/main'
 
@@ -23,15 +23,14 @@ workflow CALL_METHYLATION_METHBAT {
         .groupTuple()
 
     // One row per region; labels are added in ANNOTATE_METHYLATION
-    GAWK_METHBAT_REGIONS(
-        ch_regions.map { meta, tsv -> [meta, tsv, 'tsv'] },
-        [],
-        false,
+    METHALL_REGIONS(
+        ch_regions,
+        'methbat',
     )
 
     METHBAT_PROFILE(
         ch_methbat_profile_in,
-        GAWK_METHBAT_REGIONS.out.output.collect(),
+        METHALL_REGIONS.out.tsv.collect(),
     )
 
     emit:

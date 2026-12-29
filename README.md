@@ -45,6 +45,7 @@
 
 - Phase and haplotag reads with [LongPhase](https://github.com/twolinin/longphase), [whatshap](https://github.com/whatshap/whatshap) or [HiPhase](https://github.com/PacificBiosciences/HiPhase)
 - Create methylation pileups with [modkit](https://github.com/nanoporetech/modkit) or [pbcpgtools](https://github.com/PacificBiosciences/pb-CpG-tools) (PacBio only)
+- Prepare methylation regions with [methall](https://gitlab.com/genomedx/annotation/methall)
 - Rare methylation analaysis with [methbat profile](https://github.com/PacificBiosciences/MethBat) (PacBio only)
 
 ##### Annotation
