@@ -1,0 +1,44 @@
+name: Update nf-core modules
+# Opens one PR per tool for outdated nf-core modules/subworkflows, with regenerated container
+# configs, nf-test snapshots and a CHANGELOG line. The work is done by the reusable workflow in
+# https://github.com/genomic-medicine-sweden/nf-module-updater (see its README for all inputs).
+
+on:
+  schedule:
+    - cron: "0 17 * * 2,5" # Tuesdays and Fridays 17:00 UTC
+  workflow_dispatch:
+    inputs:
+      only_tool:
+        description: "Only update this tool group (e.g. csvtk, or swf-<subworkflow>)"
+        type: string
+        default: ""
+      max_prs:
+        description: "Maximum number of tool PRs to open or refresh in this run"
+        type: number
+        default: 50
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    permissions:
+      contents: read
+      pull-requests: read
+    # Scheduled runs only in the main repository; forks can still run it manually
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'genomic-medicine-sweden/nallo'
+    # Pinned to a commit, not a tag, because the App key is passed to this code. Bump both deliberately.
+    uses: genomic-medicine-sweden/nf-module-updater/.github/workflows/update-modules.yml@c49563e094b043a0e29d9d3d685d04d721b35411 # v1.0.1
+    with:
+      updater-ref: c49563e094b043a0e29d9d3d685d04d721b35411 # same commit as in `uses:`
+      base: dev
+      max-prs: ${{ inputs.max_prs || 50 }}
+      only-tool: ${{ inputs.only_tool }}
+      nf-test-version: "0.9.5" # keep equal to NFT_VER in nf-test-matrix.yml
+      # Keep this identity: the bot only refreshes or closes PRs whose commits all use it
+      bot-name: nallo-module-updater
+      bot-email: nallo-module-updater@users.noreply.github.com
+    secrets:
+      app-id: ${{ secrets.NF_GUIDELINES_APP_ID }}
+      app-private-key: ${{ secrets.NF_GUIDELINES_APP_PRIVATE_KEY }}

@@ -1,0 +1,3 @@
+project,sample,file,family_id,paternal_id,maternal_id,sex,phenotype,aligned_bam,snv_vcf,sv_vcf
+test,HG002,0,FAM,0,0,1,2,https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/testdata/HG002_PacBio_Revio.bam,0,0
+test,HG002,0,FAM,0,0,1,2,https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/testdata/HG002_PacBio_Revio_copy.bam,0,0

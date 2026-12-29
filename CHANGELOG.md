@@ -3,6 +3,23 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.15.0dev - [XXXX-XX-XX]
+
+### Added
+
+### Changed
+
+- [#1419](https://github.com/genomic-medicine-sweden/nallo/pull/1419) - Updated nf-core `cramino` modules to 2.1.0
+
+### Removed
+
+### Fixed
+
+### Parameters
+
+| Old parameter | New parameter |
+| ------------- | ------------- |
+
 ## 0.14.0dev - [XXXX-XX-XX]
 
 ### Added
@@ -11,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Added haplotype comparison (HP1 vs HP2) over `--methylation_regions` with nf-core `modkit/dmr` for modkit methylation calling, run as part of methylation annotation
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Added `--vep_buffer_size_snv` (used for both nuclear and mitochondrial SNVs) and `--vep_buffer_size_sv` to set the VEP `--buffer_size`
 - [#1363](https://github.com/genomic-medicine-sweden/nallo/pull/1363) - Added `splitubam_compression_level` parameter.
+- [#1374](https://github.com/genomic-medicine-sweden/nallo/pull/1374) - Added `--vep_cache_merged` (default `true`) to add `--merged` to VEP for a merged Ensembl/RefSeq VEP cache; set it to `false` for a non-merged cache
+- [#1383](https://github.com/genomic-medicine-sweden/nallo/pull/1383) - Added a workflow, run on Tuesdays and Fridays, that uses [nf-module-updater](https://github.com/genomic-medicine-sweden/nf-module-updater) to open one PR per tool for outdated nf-core modules, with regenerated container configs, nf-test snapshots and a CHANGELOG line
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Added a per-family annotated table for modkit dmr results (`{family}_modkit_dmr_annotated.tsv`), in the same layout as the methbat table
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Added start-up checks of the `--methylation_regions` and `--methylation_map` file contents
 
@@ -25,6 +44,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1329](https://github.com/genomic-medicine-sweden/nallo/pull/1329) - Changed `--skip_methylation_annotation` to default to `false` whenever a methylation caller runs (previously only methbat); methylation annotation now requires phasing and `--methylation_regions`
 - [#1362](https://github.com/genomic-medicine-sweden/nallo/pull/1362) - Removed `--buffer_size` from the defaults of `--extra_vep_options_snv`, `--extra_vep_options_snv_mito` and `--extra_vep_options_sv`; it is now set with `--vep_buffer_size_snv` and `--vep_buffer_size_sv`
 - [#1369](https://github.com/genomic-medicine-sweden/nallo/pull/1084) - Updated nf-core modules for `csvtk` to v0.39.0
+- [#1371](https://github.com/genomic-medicine-sweden/nallo/pull/1371) - VEP plugins and custom annotations are now set with the `type`, `options`, `snv`, `snv_mito` and `sv` columns in `--vep_files` instead of being hardcoded. `--vep_plugin_files` is renamed to `--vep_files`, since it holds both plugin and custom annotation files, and its `vep_files` column is renamed to `file`. The LoFtool and pLI plugins must now be added to `--vep_files` explicitly
+- [#1374](https://github.com/genomic-medicine-sweden/nallo/pull/1374) - Pipeline by default expects a merged VEP cache, aligning with https://github.com/genomic-medicine-sweden/nallorefs
+- [#1378](https://github.com/genomic-medicine-sweden/nallo/pull/1378) - LoFtool is no longer required in `--vep_files`; only the pLI plugin is required. SNV rank models (`--genmod_score_config_snvs`) that reference `LoFtool` need the plugin added to `--vep_files`, otherwise GENMOD fails
+- [#1378](https://github.com/genomic-medicine-sweden/nallo/pull/1378) - Updated commit hash for test dataset paths to use an SNV rank model without LoFtool
+- [#1380](https://github.com/genomic-medicine-sweden/nallo/pull/1380) - Clarified in the usage docs that SNVs are ranked per parallel region, so compound heterozygous variants are only detected within a region, and how `--snv_call_regions` records are distributed across regions
+- [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Updated pipeline template to nf-core/tools 4.2.1
+- [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Bumped minimum Nextflow version to 26.10.4
+- [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Updated nf-schema plugin to 2.7.3
+- [#1388](https://github.com/genomic-medicine-sweden/nallo/pull/1388) - Excluded nf-core modules and subworkflows (everything outside `modules/local` and `subworkflows/local`) from the `nextflow-lint` pre-commit hook so it no longer reformats them
+- [#1396](https://github.com/genomic-medicine-sweden/nallo/pull/1396) - Updated nf-core `genmod` modules to 3.13.0
+- [#1397](https://github.com/genomic-medicine-sweden/nallo/pull/1397) - Updated nf-core `mitorsaw` modules to 0.2.14
+- [#1412](https://github.com/genomic-medicine-sweden/nallo/pull/1412) - Updated nf-core `untar` modules
+- [#1408](https://github.com/genomic-medicine-sweden/nallo/pull/1408) - Updated nf-core `swf-utils_nextflow_pipeline` modules
+- [#1409](https://github.com/genomic-medicine-sweden/nallo/pull/1409) - Updated nf-core `swf-utils_nfcore_pipeline` modules
+- [#1391](https://github.com/genomic-medicine-sweden/nallo/pull/1391) - Updated nf-core `cat` modules
+- [#1393](https://github.com/genomic-medicine-sweden/nallo/pull/1393) - Updated nf-core `custom` modules
+- [#1394](https://github.com/genomic-medicine-sweden/nallo/pull/1394) - Updated nf-core `debreak` modules
+- [#1395](https://github.com/genomic-medicine-sweden/nallo/pull/1395) - Updated nf-core `ensemblvep` modules
+- [#1398](https://github.com/genomic-medicine-sweden/nallo/pull/1398) - Updated nf-core `mm2plus` modules
+- [#1399](https://github.com/genomic-medicine-sweden/nallo/pull/1399) - Updated nf-core `paraphase` modules
+- [#1401](https://github.com/genomic-medicine-sweden/nallo/pull/1401) - Updated nf-core `samtools` modules
+- [#1402](https://github.com/genomic-medicine-sweden/nallo/pull/1402) - Updated nf-core `sniffles` modules
+- [#1405](https://github.com/genomic-medicine-sweden/nallo/pull/1405) - Updated nf-core `strdrop` modules
+- [#1404](https://github.com/genomic-medicine-sweden/nallo/pull/1404) - Updated nf-core `stranger` modules
+- [#1406](https://github.com/genomic-medicine-sweden/nallo/pull/1406) - Updated nf-core `strdust` modules
+- [#1407](https://github.com/genomic-medicine-sweden/nallo/pull/1407) - Updated nf-core `svdb` modules
+- [#1392](https://github.com/genomic-medicine-sweden/nallo/pull/1392) - Updated nf-core `bcftools` modules
+- [#1400](https://github.com/genomic-medicine-sweden/nallo/pull/1400) - Updated nf-core `sentieon` modules
+- [#1411](https://github.com/genomic-medicine-sweden/nallo/pull/1411) - Updated nf-core `trgt` modules
+- [#1403](https://github.com/genomic-medicine-sweden/nallo/pull/1403) - Updated nf-core `somalier` modules
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed methbat and modkit dmr to measure each region of `--methylation_regions` once (named `chrom:start-end`); the annotated tables have one row per `--methylation_map` row at the same coordinates, with all its columns
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed `--methylation_map` to be required for methylation annotation with any methylation caller
 - [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Replaced the `gawk` and `csvtk` steps of `ANNOTATE_METHYLATION` with local module `ANNOTATE_METHYLATION_REGIONS`
@@ -37,15 +86,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [#1390](https://github.com/genomic-medicine-sweden/nallo/pull/1390) - Fixed unstable modkit pileup snapshots in the ONT pipeline tests and the `CALL_METHYLATION_MODKIT` subworkflow tests by using a fixed `--filter-threshold`; the threshold modkit estimates from sampled reads depends on the thread count and thread timing, even with `--seed`
+- [#1413](https://github.com/genomic-medicine-sweden/nallo/pull/1413) - Fixed `bam` and `vcf` entry points failing for samples with several rows in `aligned_bam`; each row's BAM is now merged instead of only the first
+
 ### Parameters
 
-| Old parameter       | New parameter                   |
-| ------------------- | ------------------------------- |
-| `--methbat_regions` | `--methylation_regions`         |
-| `--methbat_map`     | `--methylation_map`             |
-|                     | `--vep_buffer_size_snv`         |
-|                     | `--vep_buffer_size_sv`          |
-|                     | `--splitubam_compression_level` |
+| Old parameter        | New parameter                   |
+| -------------------- | ------------------------------- |
+| `--methbat_regions`  | `--methylation_regions`         |
+| `--methbat_map`      | `--methylation_map`             |
+|                      | `--vep_buffer_size_snv`         |
+|                      | `--vep_buffer_size_sv`          |
+|                      | `--splitubam_compression_level` |
+|                      | `--vep_cache_merged`            |
+| `--vep_plugin_files` | `--vep_files`                   |
 
 ### Module updates
 
@@ -56,6 +110,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | csvtk/join    | 0.37.0      |             |
 | csvtk/mutate2 | 0.37.0      |             |
 | csvtk/sort    | 0.37.0      |             |
+
+## 0.13.1 - [2026-12-22]
+
+### Changed
+
+- [#1414](https://github.com/genomic-medicine-sweden/nallo/pull/1414) - `--phased` is no longer passed to GENMOD models automatically when phasing is enabled. It is now controlled by the new `--genmod_models_phased` parameter (default `false`)
+
+### Parameters
+
+| Old parameter | New parameter            |
+| ------------- | ------------------------ |
+|               | `--genmod_models_phased` |
 
 ## 0.13.0 - [2026-11-24]
 

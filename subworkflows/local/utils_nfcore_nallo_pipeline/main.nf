@@ -94,7 +94,7 @@ workflow PIPELINE_INITIALISATION {
     val_variant_consequences_snvs
     val_variant_consequences_svs
     val_vep_cache
-    val_vep_plugin_files
+    val_vep_files
     version                           // boolean: Display version and exit
 
     main:
@@ -142,6 +142,7 @@ workflow PIPELINE_INITIALISATION {
         before_text,
         after_text,
         command,
+        null,
     )
 
     //
@@ -220,9 +221,9 @@ workflow PIPELINE_INITIALISATION {
         assembly: ["fasta"],
         sambamba_depth: ["sambamba_regions"],
         snv_calling: ["fasta", "par_regions"],
-        snv_annotation: ["vep_cache", "vep_plugin_files", "variant_consequences_snvs"],
+        snv_annotation: ["vep_cache", "vep_files", "variant_consequences_snvs"],
         sv_calling: ["fasta"],
-        sv_annotation: ["svdb_sv_databases", "vep_cache", "vep_plugin_files", "variant_consequences_svs"],
+        sv_annotation: ["svdb_sv_databases", "vep_cache", "vep_files", "variant_consequences_svs"],
         rank_variants: ["genmod_reduced_penetrance", "genmod_score_config_snvs", "genmod_score_config_svs"],
         repeat_calling: ["str_bed"],
         repeat_annotation: ["stranger_repeat_catalog"],
@@ -273,7 +274,7 @@ workflow PIPELINE_INITIALISATION {
         genmod_score_config_svs: val_genmod_score_config_svs,
         variant_consequences_snvs: val_variant_consequences_snvs,
         variant_consequences_svs: val_variant_consequences_svs,
-        vep_plugin_files: val_vep_plugin_files,
+        vep_files: val_vep_files,
         gens_baf_positions: val_gens_baf_positions,
         gens_panel_of_normals_female: val_gens_panel_of_normals_female,
         gens_panel_of_normals_male: val_gens_panel_of_normals_male,
@@ -302,11 +303,14 @@ workflow PIPELINE_INITIALISATION {
             validateUniqueFilenamesPerSample(id_meta_reads)
             validateUniqueSampleIDs(id_meta_reads)
         }
-        .map { sample, metas, reads ->
-            [sample, metas[0] + [single_end: true], reads]
+        .flatMap { _sample, metas, reads ->
+            // aligned_bam differs between rows of a multi-BAM sample, so keep it per row
+            [metas, reads]
+                .transpose()
+                .collect { meta, read ->
+                    [metas[0] + meta.subMap('aligned_bam') + [single_end: true], read]
+                }
         }
-        .map { _sample, meta, reads -> tuple(meta, reads) }
-        .transpose()
         .map { meta, reads -> [meta.family_id, meta, reads] }
         .groupTuple()
         .map { _family, metas, reads ->
@@ -418,7 +422,7 @@ workflow PIPELINE_COMPLETION {
                 plaintext_email,
                 outdir,
                 monochrome_logs,
-                multiqc_reports.getVal(),
+                multiqc_reports.isBound() ? multiqc_reports.getVal() : [],
             )
         }
 
@@ -447,7 +451,13 @@ def validateInputParameters(statusMap, workflowMap, workflowDependencies, fileDe
 //
 def validateUniqueFilenamesPerSample(input) {
     // Filenames needs to be unique for each sample to avoid collisions when merging
-    def fileNames = input[2].collect { input_path -> new File(input_path.toString()).name }
+    // For bam/vcf entry, file is 0 and the input is aligned_bam
+    def fileNames = [input[1], input[2]]
+        .transpose()
+        .collect { meta, input_path ->
+            def path = meta.aligned_bam && meta.aligned_bam != "0" ? meta.aligned_bam : input_path
+            new File(path.toString()).name
+        }
     if (fileNames.size() != fileNames.unique().size()) {
         error("Error: Input filenames needs to be unique for each sample.")
     }

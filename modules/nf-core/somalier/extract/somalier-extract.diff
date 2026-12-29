@@ -1,14 +1,4 @@
 Changes in component 'nf-core/somalier/extract'
-Changes in 'somalier/extract/environment.yml':
---- modules/nf-core/somalier/extract/environment.yml
-+++ modules/nf-core/somalier/extract/environment.yml
-@@ -4,4 +4,4 @@
-   - conda-forge
-   - bioconda
- dependencies:
--  - bioconda::somalier=0.3.6
-+  - bioconda::somalier=0.2.18
-
 Changes in 'somalier/extract/main.nf':
 --- modules/nf-core/somalier/extract/main.nf
 +++ modules/nf-core/somalier/extract/main.nf
@@ -56,8 +46,18 @@ Changes in 'somalier/extract/meta.yml':
 -    linux/arm64:
 -      lock_file: modules/nf-core/somalier/extract/.conda-lock/linux_arm64-bd-76b5278bf32df42f_1.txt
 
-'modules/nf-core/somalier/extract/.conda-lock/linux_arm64-bd-76b5278bf32df42f_1.txt' is unchanged
+Changes in 'somalier/extract/environment.yml':
+--- modules/nf-core/somalier/extract/environment.yml
++++ modules/nf-core/somalier/extract/environment.yml
+@@ -4,4 +4,4 @@
+   - conda-forge
+   - bioconda
+ dependencies:
+-  - bioconda::somalier=0.3.6
++  - bioconda::somalier=0.2.18
+
 'modules/nf-core/somalier/extract/.conda-lock/linux_amd64-bd-127e0e29751f4940_1.txt' is unchanged
+'modules/nf-core/somalier/extract/.conda-lock/linux_arm64-bd-76b5278bf32df42f_1.txt' is unchanged
 'modules/nf-core/somalier/extract/tests/main.nf.test.snap' is unchanged
 'modules/nf-core/somalier/extract/tests/main.nf.test' is unchanged
 ************************************************************

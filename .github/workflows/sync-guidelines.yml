@@ -39,6 +39,9 @@ jobs:
       - name: Generate table of contents
         run: npx --yes doctoc --github docs/CONTRIBUTING.md
 
+      - name: Format with prettier
+        run: npx --yes prettier@3.8.3 --write docs/CONTRIBUTING.md
+
       - name: Generate GitHub App token
         id: app-token
         uses: actions/create-github-app-token@v1

@@ -13,7 +13,7 @@
                     "bcftools": 1.25
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
                 },
                 "FASTQC": {
                     "fastqc": "0.13.0"
@@ -79,10 +79,10 @@
                     "tagbam": "0.1.0"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.14.0dev"
+                    "genomic-medicine-sweden/nallo": "v0.15.0dev"
                 }
             },
             [
@@ -146,7 +146,7 @@
                 "qc/sambamba_depth/HG002_Revio/HG002_Revio_sambamba_depth.bed"
             ]
         ],
-        "timestamp": "2026-11-17T10:16:37.287647273",
+        "timestamp": "2026-12-22T22:15:33.384854029",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -154,11 +154,8 @@
     },
     "Test skip sex check - multisample": {
         "content": [
-            159,
+            168,
             {
-                "ANNOTATE_METHYLATION_REGIONS": {
-                    "annotate_methylation_regions": "1.0.0"
-                },
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
                 },
@@ -210,7 +207,19 @@
                     "tabix": 1.21
                 },
                 "CRAMINO": {
-                    "cramino": "2.0.0"
+                    "cramino": "2.1.0"
+                },
+                "CSVTK_CONCAT": {
+                    "csvtk": "0.39.0"
+                },
+                "CSVTK_JOIN": {
+                    "csvtk": "0.39.0"
+                },
+                "CSVTK_MUTATE2": {
+                    "csvtk": "0.39.0"
+                },
+                "CSVTK_SORT": {
+                    "csvtk": "0.39.0"
                 },
                 "DEEPVARIANT_RUNDEEPVARIANT": {
                     "deepvariant": "1.10.0"
@@ -226,10 +235,10 @@
                 "GATK4_DENOISEREADCOUNTS": {
                     "gatk4": "4.7.0.0"
                 },
-                "GAWK_EXTRACT_REGIONS": {
+                "GAWK": {
                     "gawk": "5.3.1"
                 },
-                "GAWK_METHBAT_REGIONS": {
+                "GAWK_EXTRACT_REGIONS": {
                     "gawk": "5.3.1"
                 },
                 "GAWK_STRIP_CONTIG_HEADER": {
@@ -261,7 +270,7 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MITORSAW_HAPLOTYPE": {
-                    "mitorsaw": "0.2.9-0dc8e58"
+                    "mitorsaw": "0.2.14-974eaac"
                 },
                 "MOSDEPTH": {
                     "gzip": 1.14,
@@ -313,7 +322,7 @@
                     "trgt": "5.1.0-ec66463"
                 },
                 "UNTAR_VEP_CACHE": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "VCFEXPRESS": {
                     "vcfexpress": "0.3.4"
@@ -322,7 +331,7 @@
                     "whatshap": 2.8
                 },
                 "Workflow": {
-                    "genomic-medicine-sweden/nallo": "v0.14.0dev"
+                    "genomic-medicine-sweden/nallo": "v0.15.0dev"
                 }
             },
             [
@@ -498,10 +507,10 @@
                 "visualization_tracks/HG004/HG004_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-02T20:37:02.595090097",
+        "timestamp": "2026-12-22T22:18:34.834159548",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.4"
         }
     }
 }
