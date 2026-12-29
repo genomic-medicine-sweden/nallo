@@ -1,7 +1,7 @@
 {
-    "revio preset with skip_methylation_annotation succeeds without methbat_map": {
+    "revio preset with skip_methylation_annotation succeeds without methylation_map": {
         "content": [
-            400,
+            401,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -168,6 +168,9 @@
                 "LONGPHASE_PHASE": {
                     "longphase": "2.1.1"
                 },
+                "METHALL_REGIONS": {
+                    "methall": "0.1.0"
+                },
                 "METHBAT_PROFILE": {
                     "methbat": "0.17.0-7c5e249"
                 },
@@ -315,10 +318,10 @@
                 }
             }
         ],
-        "timestamp": "2026-12-22T22:15:27.451022109",
+        "timestamp": "2026-12-29T21:41:40.882416191",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.8"
         }
     }
 }
