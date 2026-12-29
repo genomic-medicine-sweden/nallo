@@ -376,7 +376,7 @@
                         },
                         [
                             [
-
+                                
                             ]
                         ]
                     ]
@@ -404,7 +404,7 @@
                         },
                         [
                             [
-
+                                
                             ]
                         ]
                     ]
@@ -433,7 +433,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/reference/hg38.test.fa"
+                        "/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/reference/hg38.test.fa"
                     ]
                 ],
                 "2": [
@@ -460,7 +460,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/reference/hg38.test.fa"
+                        "/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/reference/hg38.test.fa"
                     ]
                 ],
                 "vep_resources": [
@@ -476,10 +476,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-08-13T14:43:10.741809819",
+        "timestamp": "2026-12-29T21:38:50.309220476",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.07.0"
+            "nextflow": "26.10.8"
         }
     },
     "don't unzip fasta, untar vep cache": {
@@ -498,7 +498,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/reference/hg38.test.fa"
+                        "/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/reference/hg38.test.fa"
                     ]
                 ],
                 "2": [
@@ -551,7 +551,7 @@
                         {
                             "id": "hg38"
                         },
-                        "/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/reference/hg38.test.fa"
+                        "/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/reference/hg38.test.fa"
                     ]
                 ],
                 "vep_resources": [
@@ -593,10 +593,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-09T13:49:21.349964311",
+        "timestamp": "2026-12-29T21:38:30.744271499",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.8"
         }
     }
 }

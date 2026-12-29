@@ -154,7 +154,7 @@
     },
     "Test skip sex check - multisample": {
         "content": [
-            168,
+            159,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -209,18 +209,6 @@
                 "CRAMINO": {
                     "cramino": "2.1.0"
                 },
-                "CSVTK_CONCAT": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_JOIN": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_MUTATE2": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_SORT": {
-                    "csvtk": "0.39.0"
-                },
                 "DEEPVARIANT_RUNDEEPVARIANT": {
                     "deepvariant": "1.10.0"
                 },
@@ -234,9 +222,6 @@
                 },
                 "GATK4_DENOISEREADCOUNTS": {
                     "gatk4": "4.7.0.0"
-                },
-                "GAWK": {
-                    "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
                     "gawk": "5.3.1"
@@ -259,6 +244,12 @@
                 },
                 "LONGPHASE_PHASE": {
                     "longphase": "2.1.1"
+                },
+                "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REGIONS": {
+                    "methall": "0.1.0"
                 },
                 "METHBAT_PROFILE": {
                     "methbat": "0.17.0-7c5e249"
@@ -507,10 +498,10 @@
                 "visualization_tracks/HG004/HG004_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-22T22:18:34.834159548",
+        "timestamp": "2026-12-29T22:16:01.023436668",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.8"
         }
     }
 }
