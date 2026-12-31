@@ -55,4 +55,26 @@ nextflow_pipeline {
         }
     }
 
+    test("revio preset with modkit fails with informative error") {
+        options "-stub"
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
+                input                        = "$projectDir/assets/samplesheet_multisample_ubam.csv"
+                outdir                       = "$outputDir"
+                preset                       = "revio"
+                methylation_callers          = "methbat,modkit"
+                skip_kivvi                   = true
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert (workflow.stdout + workflow.stderr).any { line -> line.contains("modkit in --methylation_callers is not supported with --preset revio. Use --methylation_callers methbat") } }
+            )
+        }
+    }
+
 }

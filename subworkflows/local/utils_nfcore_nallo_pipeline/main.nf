@@ -348,6 +348,13 @@ workflow PIPELINE_INITIALISATION {
 
     def methylation_callers = val_methylation_callers.tokenize(',').collect { caller -> caller.trim().toLowerCase() }
 
+    // Check that the methylation callers match the data type: methbat for PacBio, modkit for ONT
+    def preset_methylation_caller = val_preset in ['ONT_R10', 'ONT_R10_AS'] ? 'modkit' : 'methbat'
+    def unsupported_methylation_callers = methylation_callers - preset_methylation_caller
+    if (!val_skip_methylation_calling && unsupported_methylation_callers) {
+        error("Error: ${unsupported_methylation_callers.join(', ')} in --methylation_callers is not supported with --preset ${val_preset}. Use --methylation_callers ${preset_methylation_caller}, or --skip_methylation_calling to disable methylation calling.")
+    }
+
     // Check that methylation_regions is provided when methbat is active
     if (!val_skip_methylation_calling && methylation_callers.contains('methbat') && !val_methylation_regions) {
         error("Error: --methylation_regions file must be provided when methbat is in --methylation_callers. Remove methbat from --methylation_callers or use --skip_methylation_calling to disable methylation calling.")
