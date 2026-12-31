@@ -1,3 +1,4 @@
+include { BEDTOOLS_NUC                } from '../../../modules/nf-core/bedtools/nuc/main'
 include { GAWK as GAWK_PILEUP_REGIONS } from '../../../modules/nf-core/gawk/main'
 include { HTSLIB_BGZIPTABIX           } from '../../../modules/nf-core/htslib/bgziptabix/main'
 include { METHALL_REGIONS             } from '../../../modules/nf-core/methall/regions/main'
@@ -61,6 +62,7 @@ workflow CALL_METHYLATION_MODKIT {
         modcodes,
     )
 
+    ch_cpg_counts = channel.empty()
     ch_dmr = channel.empty()
 
     //
@@ -72,6 +74,13 @@ workflow CALL_METHYLATION_MODKIT {
             ch_regions,
             'bed',
         )
+
+        // CpGs per region, to turn the modkit dmr call totals into coverage
+        BEDTOOLS_NUC(
+            ch_fasta.combine(METHALL_REGIONS.out.bed).map { meta, fasta, _meta_regions, bed -> [meta, fasta, bed] }
+        )
+
+        ch_cpg_counts = BEDTOOLS_NUC.out.bed
 
         // Pair each bedMethyl with its index by file name, then pair hp1 with hp2 per sample
         ch_bedmethyl_tbi = HTSLIB_BGZIPTABIX.out.output
@@ -101,10 +110,11 @@ workflow CALL_METHYLATION_MODKIT {
     }
 
     emit:
-    bed    = HTSLIB_BGZIPTABIX.out.output    // channel: [ val(meta), path(bed) ]
-    tbi    = HTSLIB_BGZIPTABIX.out.index     // channel: [ val(meta), path(tbi) ]
-    bigwig = MODKIT_BEDMETHYLTOBIGWIG.out.bw // channel: [ val(meta), path(bw) ]
-    dmr    = ch_dmr                          // channel: [ val(meta), path(bed) ]
+    bed        = HTSLIB_BGZIPTABIX.out.output    // channel: [ val(meta), path(bed) ]
+    tbi        = HTSLIB_BGZIPTABIX.out.index     // channel: [ val(meta), path(tbi) ]
+    bigwig     = MODKIT_BEDMETHYLTOBIGWIG.out.bw // channel: [ val(meta), path(bw) ]
+    cpg_counts = ch_cpg_counts                   // channel: [ val(meta), path(bed) ]
+    dmr        = ch_dmr                          // channel: [ val(meta), path(bed) ]
 }
 
 def gzNotEmptyBySize(file_path) {

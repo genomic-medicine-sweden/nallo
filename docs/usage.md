@@ -357,6 +357,20 @@ methbat and modkit measure each region of `--methylation_regions` once, also whe
 
 Both files are checked at start-up: `--methylation_regions` needs `chrom`, `start` and `end` columns; `--methylation_map` needs `chrom`, `start`, `end` as its first three columns and `hgnc_id`.
 
+The caller has to match the data type: methbat for the `revio` and `pacbio` presets, modkit for `ONT_R10` and `ONT_R10_AS`. Other combinations stop at start-up.
+
+Methylation annotation also reports allele-specific methylation (ASM), the difference between haplotype 1 and haplotype 2, per sample and family. Chromosome X and Y regions outside `--par_regions` are not tested in males. The thresholds can be changed with:
+
+| Parameter                        | Description                                                                                                                                                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `methylation_asm_min_delta`      | Minimum absolute methylation difference between the haplotypes to call a region ASM. Defaults to 0.3 with the ONT presets and 0.5 otherwise. methbat profile uses the same threshold for its own ASM labels |
+| `methylation_asm_min_cov`        | Minimum coverage on each haplotype (default 5): the median per CpG with methbat, the mean per CpG with modkit                                                                                               |
+| `methbat_background_min_zscore`  | Minimum absolute z-score against the background cohort to flag a region (default 3.0, methbat only)                                                                                                         |
+| `methbat_background_min_delta`   | Minimum absolute difference from the background cohort mean to flag a region (default 0.2, methbat only)                                                                                                    |
+| `methbat_background_min_samples` | Minimum number of background cohort samples to flag a region (default 10, methbat only)                                                                                                                     |
+
+These thresholds are passed to methbat profile, so `--min-asm-abs-delta-mean`, `--min-abs-zscore`, `--min-abs-delta` and `--min-datasets` should not be repeated in `--extra_methbat_profile_options`.
+
 If modkit is used, the following optional parameter can be provided:
 
 | Parameter         | Description                                                                                                                                                                                                                                 |
