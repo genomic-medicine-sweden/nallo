@@ -12,6 +12,7 @@ workflow ANNOTATE_METHYLATION {
     ch_map              // channel: [mandatory] [ val(meta), path(tsv) ]
     ch_par_regions      // channel: [mandatory] [ val(meta), path(bed) ]
     ch_ped              // channel: [mandatory] [ val(meta), path(ped) ] one per family, meta.id is the family id
+    ch_phased_snvs      // channel: [mandatory] [ val(meta), path(vcf) ] one per family, meta.id is the family id
 
     main:
     // One table per family and caller
@@ -32,16 +33,18 @@ workflow ANNOTATE_METHYLATION {
         ch_annotate_input.map,
     )
 
-    // One allele-specific methylation table per sample
+    // One allele-specific methylation table per sample, with phase blocks from the phased SNVs of the family
     ch_asm_input = ch_methbat_profiles
         .map { meta, profile -> [meta, profile, []] }
         .mix(
             ch_modkit_dmr.combine(ch_cpg_counts).map { meta, dmr, _meta_counts, counts -> [meta, dmr, counts] }
         )
+        .map { meta, values, counts -> [meta.family_id, meta, values, counts] }
+        .combine(ch_phased_snvs.map { meta, vcf -> [meta.id, vcf] }, by: 0)
         .combine(ch_map)
         .combine(ch_par_regions)
-        .multiMap { meta, values, counts, meta_map, map, meta_par, par ->
-            values: [meta, meta.id, meta.sex, values, []]
+        .multiMap { _family_id, meta, values, counts, vcf, meta_map, map, meta_par, par ->
+            values: [meta, meta.id, meta.sex, values, vcf]
             map: [meta_map, map]
             cpg_counts: [meta, counts]
             par_regions: [meta_par, par]

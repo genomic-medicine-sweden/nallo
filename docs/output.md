@@ -72,6 +72,8 @@ This document describes the pipeline output files and the tools used to generate
 
 `asm_class` is `ASM` when the haplotypes differ by at least `--methylation_asm_min_delta`, `low_cov` when a haplotype value is missing or below `--methylation_asm_min_cov`, `haploid` for chromosome X and Y regions outside the PAR in males, and `.` otherwise. `background_class` is methbat's comparison with the background cohort and is `.` with modkit.
 
+`block` in the sample table tells whether the phased SNVs of the sample cover the region: `one_block`, `partial` (one phase block covers part of it), `crosses` (more than one phase block) or `unphased`. `ps` is the phase set (`PS`) of the block for `one_block` and `partial`, and `.` otherwise.
+
 `family_pattern` is `all_members`, `affected_only`, `unaffected_only`, `mixed`, `incomplete` (a sample with `low_cov`) or `.` (no ASM, or fewer than two samples to compare). `affected_only` requires that the difference in every unaffected member is below half of the threshold.
 
 modkit leaves out regions without calls on one of the haplotypes. These have no row in the sample table and are `low_cov` in the family report, which includes chromosome X and Y regions outside the PAR in males.

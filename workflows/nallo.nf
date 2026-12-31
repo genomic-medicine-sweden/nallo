@@ -1303,6 +1303,7 @@ workflow NALLO {
             ch_methylation_map,
             ch_par,
             SOMALIER_PED_FAMILY.out.ped,
+            PHASING.out.phased_family_snvs,
         )
     }
 
