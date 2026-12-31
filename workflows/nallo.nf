@@ -1162,6 +1162,49 @@ workflow NALLO {
         )
     }
 
+    //
+    // Create methylation pileups with modkit or pbcpgtools, create methylation profile with methbat for pacbio
+    //
+    ch_methylation_cpg_counts = channel.empty()
+    ch_methylation_dmr = channel.empty()
+    ch_methylation_profiles = channel.empty()
+
+    if (!val_skip_modkit) {
+        CALL_METHYLATION_MODKIT(
+            (!val_skip_phasing ? PHASING.out.haplotagged_bam_bai : ch_bam_bai),
+            ch_fasta,
+            ch_fai,
+            ch_modkit_call_regions,
+            ch_methylation_regions,
+            val_bigwig_modcodes,
+            val_skip_methylation_annotation,
+        )
+
+        ch_methylation_cpg_counts = CALL_METHYLATION_MODKIT.out.cpg_counts
+        ch_methylation_dmr = CALL_METHYLATION_MODKIT.out.dmr
+    }
+
+    if (!val_skip_methbat) {
+        CALL_METHYLATION_METHBAT(
+            (!val_skip_phasing ? PHASING.out.haplotagged_bam_bai : ch_bam_bai),
+            ch_methylation_regions,
+        )
+
+        ch_methylation_profiles = CALL_METHYLATION_METHBAT.out.region_profile
+    }
+
+    if (!val_skip_methylation_annotation) {
+        ANNOTATE_METHYLATION(
+            ch_methylation_profiles,
+            ch_methylation_dmr,
+            ch_methylation_cpg_counts,
+            ch_methylation_map,
+            ch_par,
+            SOMALIER_PED_FAMILY.out.ped,
+            PHASING.out.phased_family_snvs,
+        )
+    }
+
     /*
      * Ranks family VCFs per variant call region for SNVs,
      * and per family for SVs, based on provided ranking config.
@@ -1262,49 +1305,6 @@ workflow NALLO {
             : val_skip_rank_variants
                 ? ANN_CSQ_PLI_SVS.out.tbi
                 : ch_ranked_variants.sv.map { meta, _vcf, tbi -> [meta, tbi] }
-    }
-
-    //
-    // Create methylation pileups with modkit or pbcpgtools, create methylation profile with methbat for pacbio
-    //
-    ch_methylation_cpg_counts = channel.empty()
-    ch_methylation_dmr = channel.empty()
-    ch_methylation_profiles = channel.empty()
-
-    if (!val_skip_modkit) {
-        CALL_METHYLATION_MODKIT(
-            (!val_skip_phasing ? PHASING.out.haplotagged_bam_bai : ch_bam_bai),
-            ch_fasta,
-            ch_fai,
-            ch_modkit_call_regions,
-            ch_methylation_regions,
-            val_bigwig_modcodes,
-            val_skip_methylation_annotation,
-        )
-
-        ch_methylation_cpg_counts = CALL_METHYLATION_MODKIT.out.cpg_counts
-        ch_methylation_dmr = CALL_METHYLATION_MODKIT.out.dmr
-    }
-
-    if (!val_skip_methbat) {
-        CALL_METHYLATION_METHBAT(
-            (!val_skip_phasing ? PHASING.out.haplotagged_bam_bai : ch_bam_bai),
-            ch_methylation_regions,
-        )
-
-        ch_methylation_profiles = CALL_METHYLATION_METHBAT.out.region_profile
-    }
-
-    if (!val_skip_methylation_annotation) {
-        ANNOTATE_METHYLATION(
-            ch_methylation_profiles,
-            ch_methylation_dmr,
-            ch_methylation_cpg_counts,
-            ch_methylation_map,
-            ch_par,
-            SOMALIER_PED_FAMILY.out.ped,
-            PHASING.out.phased_family_snvs,
-        )
     }
 
     //
