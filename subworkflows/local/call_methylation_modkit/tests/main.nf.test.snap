@@ -74,6 +74,9 @@
                 "3": [
                     
                 ],
+                "4": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -120,6 +123,9 @@
                         "HG002_modkit_pileup_hp2.bw:md5,284239e0566ecb3bb86e5d6cf03d87b8"
                     ]
                 ],
+                "cpg_counts": [
+                    
+                ],
                 "dmr": [
                     
                 ],
@@ -148,10 +154,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-17T19:07:11.327272943",
+        "timestamp": "2026-12-31T11:57:46.825258711",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     },
     "1 sample - bed unphased - stub": {
@@ -181,6 +187,9 @@
                 "3": [
                     
                 ],
+                "4": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -191,6 +200,9 @@
                     ]
                 ],
                 "bigwig": [
+                    
+                ],
+                "cpg_counts": [
                     
                 ],
                 "dmr": [
@@ -207,10 +219,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-01T13:28:25.673263681",
+        "timestamp": "2026-12-31T11:59:03.221856813",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.8"
         }
     },
     "1 sample - [] unphased - stub": {
@@ -240,6 +252,9 @@
                 "3": [
                     
                 ],
+                "4": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -250,6 +265,9 @@
                     ]
                 ],
                 "bigwig": [
+                    
+                ],
+                "cpg_counts": [
                     
                 ],
                 "dmr": [
@@ -266,10 +284,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-01T13:28:15.073870057",
+        "timestamp": "2026-12-31T11:58:52.671190293",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.8"
         }
     },
     "1 sample - [] phased - stub": {
@@ -299,6 +317,9 @@
                 "3": [
                     
                 ],
+                "4": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -309,6 +330,9 @@
                     ]
                 ],
                 "bigwig": [
+                    
+                ],
+                "cpg_counts": [
                     
                 ],
                 "dmr": [
@@ -325,10 +349,43 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-01T13:27:53.962072087",
+        "timestamp": "2026-12-31T11:58:31.271140434",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.8"
+        }
+    },
+    "1 sample - [] phased - labelled regions": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "HG002",
+                        "family_id": "FAM"
+                    },
+                    "HG002_modkit_dmr_hp1_vs_hp2.bed",
+                    [
+                        "chr16\t172876\t173710\tchr16:172876-173710"
+                    ]
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "hg38"
+                    },
+                    "hg38_dmr_regions_cpg_counts.bed",
+                    [
+                        "chr16\t172876\t173710\tchr16:172876-173710\t64",
+                        "chr20\t2652400\t2653100\tchr20:2652400-2653100\t87"
+                    ]
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-31T12:12:58.485227915",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     },
     "1 sample - [] phased - methylation_regions": {
@@ -344,12 +401,24 @@
                         "chr16\t172876\t173710\tchr16:172876-173710"
                     ]
                 ]
+            ],
+            [
+                [
+                    {
+                        "id": "hg38"
+                    },
+                    "hg38_dmr_regions_cpg_counts.bed",
+                    [
+                        "chr16\t172876\t173710\tchr16:172876-173710\t64",
+                        "chr20\t2652400\t2653100\tchr20:2652400-2653100\t87"
+                    ]
+                ]
             ]
         ],
-        "timestamp": "2026-12-01T13:28:41.56523649",
+        "timestamp": "2026-12-31T12:12:33.24703326",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.8"
         }
     },
     "1 sample - [] phased - methylation_regions - stub": {
@@ -377,6 +446,14 @@
                     
                 ],
                 "3": [
+                    [
+                        {
+                            "id": "hg38"
+                        },
+                        "hg38_dmr_regions_cpg_counts.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
                     
                 ],
                 "bed": [
@@ -390,6 +467,14 @@
                 ],
                 "bigwig": [
                     
+                ],
+                "cpg_counts": [
+                    [
+                        {
+                            "id": "hg38"
+                        },
+                        "hg38_dmr_regions_cpg_counts.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
                 ],
                 "dmr": [
                     
@@ -405,10 +490,85 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-01T13:28:51.833804866",
+        "timestamp": "2026-12-31T11:59:28.921480186",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.8"
+        }
+    },
+    "1 sample - [] phased - labelled regions - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "HG002",
+                            "family_id": "FAM"
+                        },
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "HG002",
+                            "family_id": "FAM"
+                        },
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "hg38"
+                        },
+                        "hg38_dmr_regions_cpg_counts.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
+                    
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "HG002",
+                            "family_id": "FAM"
+                        },
+                        "HG002_modkit_pileup_indexed.bed.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "bigwig": [
+                    
+                ],
+                "cpg_counts": [
+                    [
+                        {
+                            "id": "hg38"
+                        },
+                        "hg38_dmr_regions_cpg_counts.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "dmr": [
+                    
+                ],
+                "tbi": [
+                    [
+                        {
+                            "id": "HG002",
+                            "family_id": "FAM"
+                        },
+                        "HG002_modkit_pileup_indexed.bed.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-31T11:59:53.564138894",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     },
     "1 sample - [] unphased": {
@@ -444,6 +604,9 @@
                 "3": [
                     
                 ],
+                "4": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -462,6 +625,9 @@
                         "HG002_modkit_pileup.bw:md5,03f7eb15c18d3322a8ee678d4a5aae49"
                     ]
                 ],
+                "cpg_counts": [
+                    
+                ],
                 "dmr": [
                     
                 ],
@@ -476,10 +642,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-17T19:07:24.2599046",
+        "timestamp": "2026-12-31T11:57:58.245576901",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     },
     "1 sample - bed phased": {
@@ -543,6 +709,9 @@
                 "3": [
                     
                 ],
+                "4": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -575,6 +744,9 @@
                         "HG002_modkit_pileup_combined.bw:md5,c8059c54e21961e7ddeba91958f1ec61"
                     ]
                 ],
+                "cpg_counts": [
+                    
+                ],
                 "dmr": [
                     
                 ],
@@ -603,10 +775,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-17T19:07:39.809148752",
+        "timestamp": "2026-12-31T11:58:09.992436011",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     },
     "1 sample - bed phased - stub": {
@@ -636,6 +808,9 @@
                 "3": [
                     
                 ],
+                "4": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -646,6 +821,9 @@
                     ]
                 ],
                 "bigwig": [
+                    
+                ],
+                "cpg_counts": [
                     
                 ],
                 "dmr": [
@@ -662,10 +840,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-01T13:28:04.499232769",
+        "timestamp": "2026-12-31T11:58:42.00927318",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.8"
         }
     },
     "1 sample - bed unphased": {
@@ -701,6 +879,9 @@
                 "3": [
                     
                 ],
+                "4": [
+                    
+                ],
                 "bed": [
                     [
                         {
@@ -719,6 +900,9 @@
                         "HG002_modkit_pileup.bw:md5,c8059c54e21961e7ddeba91958f1ec61"
                     ]
                 ],
+                "cpg_counts": [
+                    
+                ],
                 "dmr": [
                     
                 ],
@@ -733,10 +917,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-17T19:07:53.793486354",
+        "timestamp": "2026-12-31T11:58:21.041449774",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     }
 }

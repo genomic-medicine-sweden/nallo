@@ -1,0 +1,80 @@
+nextflow_pipeline {
+
+    name "Test pipeline GENOMICMEDICINESWEDEN_NALLO — Stub test for methylation_map validation"
+    script "../main.nf"
+    tag "PIPELINE"
+    tag "stub_methylation_map_validation"
+    config "./nextflow.config"
+
+    test("revio preset with skip_methylation_annotation succeeds without methylation_map") {
+        options "-stub"
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
+                input                        = "$projectDir/assets/samplesheet_multisample_ubam.csv"
+                outdir                       = "$outputDir"
+                preset                       = "revio"
+                methylation_map              = null
+                skip_methylation_annotation  = true
+                skip_kivvi                   = true
+            }
+        }
+
+        then {
+            def versions = removeNextflowVersion("$outputDir/pipeline_info/nallo_software_mqc_versions.yml")
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(
+                    workflow.trace.succeeded().size(),
+                    versions
+                ).match() }
+            )
+        }
+    }
+
+    test("revio preset without methylation_map fails with informative error") {
+        options "-stub"
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
+                input                        = "$projectDir/assets/samplesheet_multisample_ubam.csv"
+                outdir                       = "$outputDir"
+                preset                       = "revio"
+                methylation_map              = null
+                skip_kivvi                   = true
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert (workflow.stdout + workflow.stderr).any { it.contains("--methylation_map must be provided when running without --skip_methylation_annotation") } }
+            )
+        }
+    }
+
+    test("revio preset with modkit fails with informative error") {
+        options "-stub"
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
+                input                        = "$projectDir/assets/samplesheet_multisample_ubam.csv"
+                outdir                       = "$outputDir"
+                preset                       = "revio"
+                methylation_callers          = "methbat,modkit"
+                skip_kivvi                   = true
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert (workflow.stdout + workflow.stderr).any { line -> line.contains("modkit in --methylation_callers is not supported with --preset revio. Use --methylation_callers methbat") } }
+            )
+        }
+    }
+
+}

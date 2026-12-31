@@ -1,7 +1,7 @@
 {
     "ONT_R10 preset with default methylation annotation settings": {
         "content": [
-            128,
+            129,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -33,6 +33,9 @@
                 "BEDTOOLS_MERGE": {
                     "bedtools": "2.31.1"
                 },
+                "BEDTOOLS_NUC": {
+                    "bedtools": "2.31.1"
+                },
                 "BEDTOOLS_SORT": {
                     "bedtools": "2.31.1"
                 },
@@ -50,9 +53,6 @@
                 },
                 "FASTQC": {
                     "fastqc": "0.13.0"
-                },
-                "GAWK_DMR_REGIONS": {
-                    "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
                     "gawk": "5.3.1"
@@ -75,6 +75,9 @@
                 },
                 "LONGPHASE_PHASE": {
                     "longphase": "2.1.1"
+                },
+                "METHALL_REGIONS": {
+                    "methall": "0.1.0"
                 },
                 "MINIMAP2_ALIGN": {
                     "minimap2": "2.30-r1287"
@@ -134,10 +137,10 @@
                 }
             }
         ],
-        "timestamp": "2026-12-22T22:11:41.738202196",
+        "timestamp": "2026-12-31T12:37:32.514533495",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.8"
         }
     }
 }

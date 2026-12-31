@@ -1,110 +1,459 @@
 {
-    "1 sample": {
+    "methbat - 2 families": {
         "content": [
-            {
-                "0": [
+            [
+                [
                     [
-                        {
-                            "id": "FAM"
-                        },
-                        "FAM_methbat_profile_annotated.tsv:md5,2c99c6eea578beb85531ce45e462e27b"
+                        "FAM1",
+                        "FAM1_methbat_profile_annotated.tsv",
+                        20,
+                        "b8f3c84adb7b24a70835b4723b5f4565"
+                    ],
+                    [
+                        "FAM2",
+                        "FAM2_methbat_profile_annotated.tsv",
+                        39,
+                        "6060d37ed981a1aef5562dc33d778857"
                     ]
                 ],
-                "methylation_annotation": [
+                [
                     [
-                        {
-                            "id": "FAM"
-                        },
-                        "FAM_methbat_profile_annotated.tsv:md5,2c99c6eea578beb85531ce45e462e27b"
+                        "HG002",
+                        "HG002_methylation_asm.tsv",
+                        20,
+                        "7fa85dedbc505451749d33249bb6e2aa"
+                    ],
+                    [
+                        "HG003",
+                        "HG003_methylation_asm.tsv",
+                        20,
+                        "94873ebc51704d19ff434c49a680914f"
+                    ],
+                    [
+                        "HG004",
+                        "HG004_methylation_asm.tsv",
+                        20,
+                        "0ec2d443886885611f07964596963cae"
+                    ]
+                ],
+                [
+                    [
+                        "FAM1",
+                        "FAM1_methylation_regions.tsv",
+                        20,
+                        "0ba96d8d60ec8decb80f6712102b2e43"
+                    ],
+                    [
+                        "FAM2",
+                        "FAM2_methylation_regions.tsv",
+                        20,
+                        "a805e14fbbb4fb43c3f759c9ba5c70a7"
+                    ]
+                ],
+                [
+                    [
+                        "FAM1",
+                        "FAM1_methylation_regions.bed.gz",
+                        19,
+                        "e68a3d2de84e7f370546e75c41bb7bc3"
+                    ],
+                    [
+                        "FAM2",
+                        "FAM2_methylation_regions.bed.gz",
+                        19,
+                        "e68a3d2de84e7f370546e75c41bb7bc3"
                     ]
                 ]
-            }
+            ],
+            [
+                "FAM1_methylation_regions.bed.gz.tbi",
+                "FAM2_methylation_regions.bed.gz.tbi"
+            ],
+            [
+                [
+                    "FAM1",
+                    "chrom start end hgnc_symbol hgnc_id region_type HG002_hp1 HG002_hp2 HG002_delta HG002_cov HG002_asm_class HG002_background_class HG002_block family_pattern",
+                    {
+                        ".": 19
+                    }
+                ],
+                [
+                    "FAM2",
+                    "chrom start end hgnc_symbol hgnc_id region_type HG003_hp1 HG003_hp2 HG003_delta HG003_cov HG003_asm_class HG003_background_class HG003_block HG004_hp1 HG004_hp2 HG004_delta HG004_cov HG004_asm_class HG004_background_class HG004_block family_pattern",
+                    {
+                        ".": 15,
+                        "all_members": 3,
+                        "mixed": 1
+                    }
+                ]
+            ]
         ],
-        "timestamp": "2026-08-19T15:04:53.168072233",
+        "timestamp": "2026-12-31T11:56:58.529411002",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.07.0"
+            "nextflow": "26.10.8"
         }
     },
-    "2 samples": {
+    "methbat - trio - stub": {
         "content": [
-            {
-                "0": [
+            [
+                [
                     [
-                        {
-                            "id": "FAM"
-                        },
-                        "FAM_methbat_profile_annotated.tsv:md5,1192f62102da58e3814030b260fadc52"
+                        "FAM",
+                        "FAM_methbat_profile_annotated.tsv",
+                        0,
+                        "d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
-                "methylation_annotation": [
+                [
                     [
-                        {
-                            "id": "FAM"
-                        },
-                        "FAM_methbat_profile_annotated.tsv:md5,1192f62102da58e3814030b260fadc52"
+                        "HG002",
+                        "HG002_methylation_asm.tsv",
+                        0,
+                        "d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        "HG003",
+                        "HG003_methylation_asm.tsv",
+                        0,
+                        "d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        "HG004",
+                        "HG004_methylation_asm.tsv",
+                        0,
+                        "d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.tsv",
+                        0,
+                        "d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.bed.gz",
+                        1,
+                        "68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ]
-            }
+            ]
         ],
-        "timestamp": "2026-08-19T15:04:59.707659347",
+        "timestamp": "2026-12-31T11:57:23.177857175",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.07.0"
+            "nextflow": "26.10.8"
         }
     },
-    "2 samples - stub": {
+    "methbat - trio": {
         "content": [
-            {
-                "0": [
+            [
+                [
                     [
-                        {
-                            "id": "FAM"
-                        },
-                        "FAM_methbat_profile_annotated.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "FAM",
+                        "FAM_methbat_profile_annotated.tsv",
+                        58,
+                        "dab59c85818f109e2c9c553b67a78b1f"
                     ]
                 ],
-                "methylation_annotation": [
+                [
                     [
-                        {
-                            "id": "FAM"
-                        },
-                        "FAM_methbat_profile_annotated.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002",
+                        "HG002_methylation_asm.tsv",
+                        20,
+                        "7fa85dedbc505451749d33249bb6e2aa"
+                    ],
+                    [
+                        "HG003",
+                        "HG003_methylation_asm.tsv",
+                        20,
+                        "94873ebc51704d19ff434c49a680914f"
+                    ],
+                    [
+                        "HG004",
+                        "HG004_methylation_asm.tsv",
+                        20,
+                        "0ec2d443886885611f07964596963cae"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.tsv",
+                        20,
+                        "1b0f0ac8acd7990e0b47e39c4efe0039"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.bed.gz",
+                        19,
+                        "e68a3d2de84e7f370546e75c41bb7bc3"
                     ]
                 ]
-            }
+            ],
+            [
+                "FAM_methylation_regions.bed.gz.tbi"
+            ],
+            [
+                [
+                    "FAM",
+                    "chrom start end hgnc_symbol hgnc_id region_type HG002_hp1 HG002_hp2 HG002_delta HG002_cov HG002_asm_class HG002_background_class HG002_block HG003_hp1 HG003_hp2 HG003_delta HG003_cov HG003_asm_class HG003_background_class HG003_block HG004_hp1 HG004_hp2 HG004_delta HG004_cov HG004_asm_class HG004_background_class HG004_block family_pattern",
+                    {
+                        ".": 13,
+                        "affected_only": 2,
+                        "all_members": 3,
+                        "mixed": 1
+                    }
+                ]
+            ]
         ],
-        "timestamp": "2026-07-17T10:47:33.316420334",
+        "timestamp": "2026-12-31T11:56:49.924949248",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.06.0"
+            "nextflow": "26.10.8"
         }
     },
-    "1 sample - stub": {
+    "modkit - trio - stub": {
         "content": [
-            {
-                "0": [
+            [
+                [
                     [
-                        {
-                            "id": "FAM"
-                        },
-                        "FAM_methbat_profile_annotated.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "FAM",
+                        "FAM_modkit_dmr_annotated.tsv",
+                        0,
+                        "d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
-                "methylation_annotation": [
+                [
                     [
-                        {
-                            "id": "FAM"
-                        },
-                        "FAM_methbat_profile_annotated.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "HG002",
+                        "HG002_methylation_asm.tsv",
+                        0,
+                        "d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        "HG003",
+                        "HG003_methylation_asm.tsv",
+                        0,
+                        "d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        "HG004",
+                        "HG004_methylation_asm.tsv",
+                        0,
+                        "d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.tsv",
+                        0,
+                        "d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.bed.gz",
+                        1,
+                        "68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ]
-            }
+            ]
         ],
-        "timestamp": "2026-07-17T10:47:27.319931908",
+        "timestamp": "2026-12-31T11:57:30.766972988",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.06.0"
+            "nextflow": "26.10.8"
+        }
+    },
+    "modkit - 1 sample": {
+        "content": [
+            [
+                [
+                    [
+                        "FAM",
+                        "FAM_modkit_dmr_annotated.tsv",
+                        13,
+                        "5c6efc5919b3755100569c91352b6890"
+                    ]
+                ],
+                [
+                    [
+                        "HG002",
+                        "HG002_methylation_asm.tsv",
+                        13,
+                        "dd11953034f463cc009511adad53e71e"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.tsv",
+                        13,
+                        "5b60033ca395f82f1a2645fdfd6561d5"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.bed.gz",
+                        12,
+                        "7277b3834de1f5ca63683198b4592015"
+                    ]
+                ]
+            ],
+            [
+                "FAM_methylation_regions.bed.gz.tbi"
+            ],
+            [
+                [
+                    "FAM",
+                    "chrom start end hgnc_symbol hgnc_id region_type HG002_hp1 HG002_hp2 HG002_delta HG002_cov HG002_asm_class HG002_background_class HG002_block family_pattern",
+                    {
+                        ".": 12
+                    }
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-31T11:57:06.703084499",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    },
+    "methbat - 1 sample": {
+        "content": [
+            [
+                [
+                    [
+                        "FAM",
+                        "FAM_methbat_profile_annotated.tsv",
+                        20,
+                        "b8f3c84adb7b24a70835b4723b5f4565"
+                    ]
+                ],
+                [
+                    [
+                        "HG002",
+                        "HG002_methylation_asm.tsv",
+                        20,
+                        "7fa85dedbc505451749d33249bb6e2aa"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.tsv",
+                        20,
+                        "0ba96d8d60ec8decb80f6712102b2e43"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.bed.gz",
+                        19,
+                        "e68a3d2de84e7f370546e75c41bb7bc3"
+                    ]
+                ]
+            ],
+            [
+                "FAM_methylation_regions.bed.gz.tbi"
+            ],
+            [
+                [
+                    "FAM",
+                    "chrom start end hgnc_symbol hgnc_id region_type HG002_hp1 HG002_hp2 HG002_delta HG002_cov HG002_asm_class HG002_background_class HG002_block family_pattern",
+                    {
+                        ".": 19
+                    }
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-31T11:56:41.334544563",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    },
+    "modkit - trio": {
+        "content": [
+            [
+                [
+                    [
+                        "FAM",
+                        "FAM_modkit_dmr_annotated.tsv",
+                        45,
+                        "c27f1ae0de42ac8ca967330d0ca9f21e"
+                    ]
+                ],
+                [
+                    [
+                        "HG002",
+                        "HG002_methylation_asm.tsv",
+                        13,
+                        "dd11953034f463cc009511adad53e71e"
+                    ],
+                    [
+                        "HG003",
+                        "HG003_methylation_asm.tsv",
+                        15,
+                        "087d03d62b3bd5cabbf4f0e94fdb7070"
+                    ],
+                    [
+                        "HG004",
+                        "HG004_methylation_asm.tsv",
+                        19,
+                        "1ff22a14c505bf6b396a644d3c7b9be3"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.tsv",
+                        19,
+                        "43a0d94fe78146bc75a18cb2c5c093d9"
+                    ]
+                ],
+                [
+                    [
+                        "FAM",
+                        "FAM_methylation_regions.bed.gz",
+                        18,
+                        "7a5e7958afdf53ed1de365ba6d759653"
+                    ]
+                ]
+            ],
+            [
+                "FAM_methylation_regions.bed.gz.tbi"
+            ],
+            [
+                [
+                    "FAM",
+                    "chrom start end hgnc_symbol hgnc_id region_type HG002_hp1 HG002_hp2 HG002_delta HG002_cov HG002_asm_class HG002_background_class HG002_block HG003_hp1 HG003_hp2 HG003_delta HG003_cov HG003_asm_class HG003_background_class HG003_block HG004_hp1 HG004_hp2 HG004_delta HG004_cov HG004_asm_class HG004_background_class HG004_block family_pattern",
+                    {
+                        ".": 8,
+                        "affected_only": 1,
+                        "all_members": 3,
+                        "incomplete": 2,
+                        "mixed": 3,
+                        "unaffected_only": 1
+                    }
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-31T11:57:15.386424849",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     }
 }

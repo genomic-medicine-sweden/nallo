@@ -50,13 +50,31 @@ This document describes the pipeline output files and the tools used to generate
 
 ### Methylation profile
 
-[Methbat](https://github.com/PacificBiosciences/MethBat) is used to create methylation profiles for PacBio data, where each region in a given input file is categorized based on methylation state. If the background file contains information from a cohort, the methylation profile will also contain a comparison label which compares each region to the background cohort methylation values.
+[Methbat](https://github.com/PacificBiosciences/MethBat) is used to create methylation profiles for PacBio data, where each region in a given input file is categorized based on methylation state. If the background file contains information from a cohort, the methylation profile will also contain a comparison label which compares each region to the background cohort methylation values. For ONT data, modkit dmr compares haplotype 1 with haplotype 2 in the same regions. With methylation annotation, both are summarised per family in the same table layout.
 
-| Path                                                                  | Description                                                                                                                                                        |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `methylation/profile/{sample}/{sample}_methbat_profile.tsv`           | TSV file with methylation profile of input regions                                                                                                                 |
-| `methylation/profile/{family}/{family}_methbat_profile_annotated.tsv` | TSV file with methylation profile of input regions concatenated per family and sorted on sample_id, chromosome and start position                                  |
-| `methylation/profile/{sample}/{sample}_modkit_dmr_hp1_vs_hp2.bed`     | BED file from modkit dmr comparing methylation on haplotype 1 and haplotype 2 in each region of `--methylation_regions` (modkit only, with methylation annotation) |
+| Path                                                                         | Description                                                                                                                                                                                                            |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `methylation/profile/sample/{sample}/{sample}_methbat_profile.tsv`           | TSV file with methylation profile of input regions, one row per region named `chrom:start-end`                                                                                                                         |
+| `methylation/profile/sample/{sample}/{sample}_modkit_dmr_hp1_vs_hp2.bed`     | BED file from modkit dmr comparing methylation on haplotype 1 and haplotype 2, one row per region named `chrom:start-end` (modkit only, with methylation annotation)                                                   |
+| `methylation/profile/family/{family}/{family}_methbat_profile_annotated.tsv` | TSV file with methylation profile per region and `sample_id`, with the columns of each `--methylation_map` row at the same coordinates, concatenated per family and sorted on sample_id, chromosome and start position |
+| `methylation/profile/family/{family}/{family}_modkit_dmr_annotated.tsv`      | The same for modkit dmr: haplotype comparison per region and `sample_id`, with the `--methylation_map` columns (modkit only, with methylation annotation)                                                              |
+
+### Allele-specific methylation
+
+[methall](https://gitlab.com/genomedx/annotation/methall) compares haplotype 1 with haplotype 2 in each region of `--methylation_regions` and writes one table per sample and one report per family, with the same columns for methbat and modkit. The files are made when methylation annotation runs.
+
+| Path                                                                      | Description                                                                                                          |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `methylation/asm/sample/{sample}/{sample}_methylation_asm.tsv`            | Methylation and coverage per haplotype, their difference and `asm_class` for each region and `--methylation_map` row |
+| `methylation/asm/family/{family}/{family}_methylation_regions.tsv`        | One row per region and `--methylation_map` row, with the values of each sample as columns and a `family_pattern`     |
+| `methylation/asm/family/{family}/{family}_methylation_regions.bed.gz`     | The regions of the family report, named by gene and region type                                                      |
+| `methylation/asm/family/{family}/{family}_methylation_regions.bed.gz.tbi` | Index of the BED file                                                                                                |
+
+`asm_class` is `ASM` when the haplotypes differ by at least `--methylation_asm_min_delta`, `low_cov` when a haplotype value is missing or below `--methylation_asm_min_cov`, `haploid` for chromosome X and Y regions outside the PAR in males, and `.` otherwise. `background_class` is methbat's comparison with the background cohort and is `.` with modkit.
+
+`family_pattern` is `all_members`, `affected_only`, `unaffected_only`, `mixed`, `incomplete` (a sample with `low_cov`) or `.` (no ASM, or fewer than two samples to compare). `affected_only` requires that the difference in every unaffected member is below half of the threshold.
+
+modkit leaves out regions without calls on one of the haplotypes. These have no row in the sample table and are `low_cov` in the family report, which includes chromosome X and Y regions outside the PAR in males.
 
 ## MultiQC
 

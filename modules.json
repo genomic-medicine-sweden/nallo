@@ -75,6 +75,11 @@
                         "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
                         "installed_by": ["modules"]
                     },
+                    "bedtools/nuc": {
+                        "branch": "master",
+                        "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
+                        "installed_by": ["modules"]
+                    },
                     "bedtools/sort": {
                         "branch": "master",
                         "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
@@ -108,26 +113,6 @@
                     "cramino": {
                         "branch": "master",
                         "git_sha": "2a6440b1792e3979fa6014ed584396454c419440",
-                        "installed_by": ["modules"]
-                    },
-                    "csvtk/concat": {
-                        "branch": "master",
-                        "git_sha": "fe899fd3bc7bd079c76a1e2433b67f8ed89e4a5d",
-                        "installed_by": ["modules"]
-                    },
-                    "csvtk/join": {
-                        "branch": "master",
-                        "git_sha": "fe899fd3bc7bd079c76a1e2433b67f8ed89e4a5d",
-                        "installed_by": ["modules"]
-                    },
-                    "csvtk/mutate2": {
-                        "branch": "master",
-                        "git_sha": "fe899fd3bc7bd079c76a1e2433b67f8ed89e4a5d",
-                        "installed_by": ["modules"]
-                    },
-                    "csvtk/sort": {
-                        "branch": "master",
-                        "git_sha": "fe899fd3bc7bd079c76a1e2433b67f8ed89e4a5d",
                         "installed_by": ["modules"]
                     },
                     "custom/addmostsevereconsequence": {
@@ -272,6 +257,26 @@
                     "longphase/phase": {
                         "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
+                    "methall/annotate": {
+                        "branch": "master",
+                        "git_sha": "f12e8ef55d65091c0ab4dc201ba746a2f171bb07",
+                        "installed_by": ["modules"]
+                    },
+                    "methall/asm": {
+                        "branch": "master",
+                        "git_sha": "1a1bbacd1cbd676a6bc7befd7f829b7f74fe1cfc",
+                        "installed_by": ["modules"]
+                    },
+                    "methall/regions": {
+                        "branch": "master",
+                        "git_sha": "9d6a7ee231afcb1d016e02a89a6419f8b088e348",
+                        "installed_by": ["modules"]
+                    },
+                    "methall/report": {
+                        "branch": "master",
+                        "git_sha": "be610ba2a199a8fe349de359e7b4f3fd430bede4",
                         "installed_by": ["modules"]
                     },
                     "methbat/profile": {

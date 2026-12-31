@@ -154,7 +154,7 @@
     },
     "Test skip sex check - multisample": {
         "content": [
-            168,
+            165,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -209,18 +209,6 @@
                 "CRAMINO": {
                     "cramino": "2.1.0"
                 },
-                "CSVTK_CONCAT": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_JOIN": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_MUTATE2": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_SORT": {
-                    "csvtk": "0.39.0"
-                },
                 "DEEPVARIANT_RUNDEEPVARIANT": {
                     "deepvariant": "1.10.0"
                 },
@@ -234,9 +222,6 @@
                 },
                 "GATK4_DENOISEREADCOUNTS": {
                     "gatk4": "4.7.0.0"
-                },
-                "GAWK": {
-                    "gawk": "5.3.1"
                 },
                 "GAWK_EXTRACT_REGIONS": {
                     "gawk": "5.3.1"
@@ -259,6 +244,18 @@
                 },
                 "LONGPHASE_PHASE": {
                     "longphase": "2.1.1"
+                },
+                "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_ASM": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REGIONS": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REPORT": {
+                    "methall": "0.1.0"
                 },
                 "METHBAT_PROFILE": {
                     "methbat": "0.17.0-7c5e249"
@@ -362,6 +359,19 @@
                 "gens/HG004/HG004.cov.bed.gz",
                 "gens/HG004/HG004.cov.bed.gz.tbi",
                 "methylation",
+                "methylation/asm",
+                "methylation/asm/family",
+                "methylation/asm/family/FAM",
+                "methylation/asm/family/FAM/FAM_methylation_regions.bed.gz",
+                "methylation/asm/family/FAM/FAM_methylation_regions.bed.gz.tbi",
+                "methylation/asm/family/FAM/FAM_methylation_regions.tsv",
+                "methylation/asm/sample",
+                "methylation/asm/sample/HG002",
+                "methylation/asm/sample/HG002/HG002_methylation_asm.tsv",
+                "methylation/asm/sample/HG003",
+                "methylation/asm/sample/HG003/HG003_methylation_asm.tsv",
+                "methylation/asm/sample/HG004",
+                "methylation/asm/sample/HG004/HG004_methylation_asm.tsv",
                 "methylation/pileup",
                 "methylation/pileup/HG002",
                 "methylation/pileup/HG002/HG002_pbcpgtools.combined.bed.gz",
@@ -507,10 +517,10 @@
                 "visualization_tracks/HG004/HG004_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-22T22:18:34.834159548",
+        "timestamp": "2026-12-31T12:41:18.239665336",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.8"
         }
     }
 }

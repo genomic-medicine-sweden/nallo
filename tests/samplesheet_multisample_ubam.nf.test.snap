@@ -1,7 +1,7 @@
 {
     "samplesheet_multisample_ubam | --sv_callers sniffles1,debreak --sv_callers_to_run sniffles,sniffles1,debreak --phaser whatshap": {
         "content": [
-            424,
+            421,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -73,18 +73,6 @@
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
-                },
-                "CSVTK_CONCAT": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_JOIN": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_MUTATE2": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_SORT": {
-                    "csvtk": "0.39.0"
                 },
                 "CUSTOM_ADDMOSTSEVERECONSEQUENCE": {
                     "addmostsevereconsequence": "1.2.0",
@@ -170,6 +158,18 @@
                 },
                 "KIVVI": {
                     "kivvi": "1.1.0"
+                },
+                "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_ASM": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REGIONS": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REPORT": {
+                    "methall": "0.1.0"
                 },
                 "METHBAT_PROFILE": {
                     "methbat": "0.17.0-7c5e249"
@@ -546,6 +546,19 @@
                 "kivvi/HG004/HG004.kivvi.d4z4.json",
                 "kivvi/HG004/HG004.kivvi.d4z4.vcf",
                 "methylation",
+                "methylation/asm",
+                "methylation/asm/family",
+                "methylation/asm/family/FAM",
+                "methylation/asm/family/FAM/FAM_methylation_regions.bed.gz",
+                "methylation/asm/family/FAM/FAM_methylation_regions.bed.gz.tbi",
+                "methylation/asm/family/FAM/FAM_methylation_regions.tsv",
+                "methylation/asm/sample",
+                "methylation/asm/sample/HG002",
+                "methylation/asm/sample/HG002/HG002_methylation_asm.tsv",
+                "methylation/asm/sample/HG003",
+                "methylation/asm/sample/HG003/HG003_methylation_asm.tsv",
+                "methylation/asm/sample/HG004",
+                "methylation/asm/sample/HG004/HG004_methylation_asm.tsv",
                 "methylation/pileup",
                 "methylation/pileup/HG002",
                 "methylation/pileup/HG002/HG002_pbcpgtools.combined.bed.gz",
@@ -1119,6 +1132,8 @@
                 "HG004.kivvi.d4z4.bam:md5,c08635926a6978e1a90d55086ccaaa70",
                 "HG004.kivvi.d4z4.bam.bai:md5,0d76977b2e36046cc176112776c5fa4e",
                 "HG004.kivvi.d4z4.vcf:md5,9b8d012ab633b96a8adbb728ed27ea00",
+                "FAM_methylation_regions.bed.gz:md5,a166199bc3675fb4c13dc86a21855db2",
+                "FAM_methylation_regions.bed.gz.tbi:md5,25afc95ee13db881a3c1b6ea8be0ee8d",
                 "HG002_pbcpgtools.combined.bed.gz:md5,2335e1849d645cb082ff993ec001ef31",
                 "HG002_pbcpgtools.combined.bed.gz.tbi:md5,be19f72778ce254ab11ef922617679d6",
                 "HG002_pbcpgtools.hap1.bed.gz:md5,5dd84d48cb1d13a6095c0d0b1677860c",
@@ -1269,7 +1284,7 @@
                 ]
             ],
             [
-
+                
             ],
             [
                 [
@@ -1362,18 +1377,18 @@
                 ]
             ],
             [
-
+                
             ]
         ],
-        "timestamp": "2026-12-22T22:10:26.364354919",
+        "timestamp": "2026-12-31T12:23:57.931908976",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.8"
         }
     },
     "samplesheet_multisample_ubam": {
         "content": [
-            436,
+            433,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -1448,18 +1463,6 @@
                 },
                 "CREATE_SAMPLES_FILE": {
                     "gawk": "5.3.1"
-                },
-                "CSVTK_CONCAT": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_JOIN": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_MUTATE2": {
-                    "csvtk": "0.39.0"
-                },
-                "CSVTK_SORT": {
-                    "csvtk": "0.39.0"
                 },
                 "CUSTOM_ADDMOSTSEVERECONSEQUENCE": {
                     "addmostsevereconsequence": "1.2.0",
@@ -1548,6 +1551,18 @@
                 },
                 "KIVVI": {
                     "kivvi": "1.1.0"
+                },
+                "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_ASM": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REGIONS": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REPORT": {
+                    "methall": "0.1.0"
                 },
                 "METHBAT_PROFILE": {
                     "methbat": "0.17.0-7c5e249"
@@ -1937,6 +1952,19 @@
                 "kivvi/HG004/HG004.kivvi.d4z4.json",
                 "kivvi/HG004/HG004.kivvi.d4z4.vcf",
                 "methylation",
+                "methylation/asm",
+                "methylation/asm/family",
+                "methylation/asm/family/FAM",
+                "methylation/asm/family/FAM/FAM_methylation_regions.bed.gz",
+                "methylation/asm/family/FAM/FAM_methylation_regions.bed.gz.tbi",
+                "methylation/asm/family/FAM/FAM_methylation_regions.tsv",
+                "methylation/asm/sample",
+                "methylation/asm/sample/HG002",
+                "methylation/asm/sample/HG002/HG002_methylation_asm.tsv",
+                "methylation/asm/sample/HG003",
+                "methylation/asm/sample/HG003/HG003_methylation_asm.tsv",
+                "methylation/asm/sample/HG004",
+                "methylation/asm/sample/HG004/HG004_methylation_asm.tsv",
                 "methylation/pileup",
                 "methylation/pileup/HG002",
                 "methylation/pileup/HG002/HG002_pbcpgtools.combined.bed.gz",
@@ -2522,6 +2550,8 @@
                 "HG004.kivvi.d4z4.bam:md5,c08635926a6978e1a90d55086ccaaa70",
                 "HG004.kivvi.d4z4.bam.bai:md5,0d76977b2e36046cc176112776c5fa4e",
                 "HG004.kivvi.d4z4.vcf:md5,9b8d012ab633b96a8adbb728ed27ea00",
+                "FAM_methylation_regions.bed.gz:md5,a166199bc3675fb4c13dc86a21855db2",
+                "FAM_methylation_regions.bed.gz.tbi:md5,25afc95ee13db881a3c1b6ea8be0ee8d",
                 "HG002_pbcpgtools.combined.bed.gz:md5,1d56d09f8243d221404e0d2577f2359d",
                 "HG002_pbcpgtools.combined.bed.gz.tbi:md5,744f0ce191924acd83e8ca5f33e04398",
                 "HG002_pbcpgtools.hap1.bed.gz:md5,a07c21266259508c5aac3d31cf31d03c",
@@ -2689,7 +2719,7 @@
                 ]
             ],
             [
-
+                
             ],
             [
                 [
@@ -2770,13 +2800,13 @@
                 ]
             ],
             [
-
+                
             ]
         ],
-        "timestamp": "2026-12-22T22:20:28.367191529",
+        "timestamp": "2026-12-31T12:26:21.620527087",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.8"
         }
     }
 }
