@@ -7,13 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- [#PRNUM](https://github.com/genomic-medicine-sweden/nallo/pull/PRNUM) - Added a per-sample allele-specific methylation table (`{sample}_methylation_asm.tsv`) and a family region report (`{family}_methylation_regions.tsv` and `.bed.gz`) with nf-core `methall/asm` and `methall/report`, for methbat and modkit
-- [#PRNUM](https://github.com/genomic-medicine-sweden/nallo/pull/PRNUM) - Added `--methylation_asm_min_delta`, `--methylation_asm_min_cov`, `--methbat_background_min_zscore`, `--methbat_background_min_delta` and `--methbat_background_min_samples`
+- [#1424](https://github.com/genomic-medicine-sweden/nallo/pull/1424) - Added a per-sample allele-specific methylation table (`{sample}_methylation_asm.tsv`) and a family region report (`{family}_methylation_regions.tsv` and `.bed.gz`) with nf-core `methall/asm` and `methall/report`, for methbat and modkit
+- [#1424](https://github.com/genomic-medicine-sweden/nallo/pull/1424) - Added `--methylation_asm_min_delta`, `--methylation_asm_min_cov`, `--methbat_background_min_zscore`, `--methbat_background_min_delta` and `--methbat_background_min_samples`
 
 ### Changed
 
 - [#1419](https://github.com/genomic-medicine-sweden/nallo/pull/1419) - Updated nf-core `cramino` modules to 2.1.0
-- [#PRNUM](https://github.com/genomic-medicine-sweden/nallo/pull/PRNUM) - Changed `--methylation_callers` to fail at start-up when the caller does not match `--preset` (methbat for PacBio, modkit for ONT)
+- [#1424](https://github.com/genomic-medicine-sweden/nallo/pull/1424) - Changed `--methylation_callers` to fail at start-up when the caller does not match `--preset` (methbat for PacBio, modkit for ONT)
 
 ### Removed
 
