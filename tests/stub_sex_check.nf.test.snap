@@ -154,7 +154,7 @@
     },
     "Test skip sex check - multisample": {
         "content": [
-            159,
+            165,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -248,7 +248,13 @@
                 "METHALL_ANNOTATE": {
                     "methall": "0.1.0"
                 },
+                "METHALL_ASM": {
+                    "methall": "0.1.0"
+                },
                 "METHALL_REGIONS": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REPORT": {
                     "methall": "0.1.0"
                 },
                 "METHBAT_PROFILE": {
@@ -353,6 +359,19 @@
                 "gens/HG004/HG004.cov.bed.gz",
                 "gens/HG004/HG004.cov.bed.gz.tbi",
                 "methylation",
+                "methylation/asm",
+                "methylation/asm/family",
+                "methylation/asm/family/FAM",
+                "methylation/asm/family/FAM/FAM_methylation_regions.bed.gz",
+                "methylation/asm/family/FAM/FAM_methylation_regions.bed.gz.tbi",
+                "methylation/asm/family/FAM/FAM_methylation_regions.tsv",
+                "methylation/asm/sample",
+                "methylation/asm/sample/HG002",
+                "methylation/asm/sample/HG002/HG002_methylation_asm.tsv",
+                "methylation/asm/sample/HG003",
+                "methylation/asm/sample/HG003/HG003_methylation_asm.tsv",
+                "methylation/asm/sample/HG004",
+                "methylation/asm/sample/HG004/HG004_methylation_asm.tsv",
                 "methylation/pileup",
                 "methylation/pileup/HG002",
                 "methylation/pileup/HG002/HG002_pbcpgtools.combined.bed.gz",
@@ -498,7 +517,7 @@
                 "visualization_tracks/HG004/HG004_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-29T22:16:01.023436668",
+        "timestamp": "2026-12-31T12:41:18.239665336",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

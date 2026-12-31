@@ -1,7 +1,7 @@
 {
     "samplesheet_bam | aligned_bam column": {
         "content": [
-            360,
+            366,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -162,7 +162,13 @@
                 "METHALL_ANNOTATE": {
                     "methall": "0.1.0"
                 },
+                "METHALL_ASM": {
+                    "methall": "0.1.0"
+                },
                 "METHALL_REGIONS": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REPORT": {
                     "methall": "0.1.0"
                 },
                 "METHBAT_PROFILE": {
@@ -493,6 +499,19 @@
                 "kivvi/HG004/HG004.kivvi.d4z4.json",
                 "kivvi/HG004/HG004.kivvi.d4z4.vcf",
                 "methylation",
+                "methylation/asm",
+                "methylation/asm/family",
+                "methylation/asm/family/FAM",
+                "methylation/asm/family/FAM/FAM_methylation_regions.bed.gz",
+                "methylation/asm/family/FAM/FAM_methylation_regions.bed.gz.tbi",
+                "methylation/asm/family/FAM/FAM_methylation_regions.tsv",
+                "methylation/asm/sample",
+                "methylation/asm/sample/HG002",
+                "methylation/asm/sample/HG002/HG002_methylation_asm.tsv",
+                "methylation/asm/sample/HG003",
+                "methylation/asm/sample/HG003/HG003_methylation_asm.tsv",
+                "methylation/asm/sample/HG004",
+                "methylation/asm/sample/HG004/HG004_methylation_asm.tsv",
                 "methylation/pileup",
                 "methylation/pileup/HG002",
                 "methylation/pileup/HG002/HG002_pbcpgtools.combined.bed.gz",
@@ -1063,6 +1082,8 @@
                 "HG004.kivvi.d4z4.bam:md5,6090e4d85a24e5cda725d9dce937072e",
                 "HG004.kivvi.d4z4.bam.bai:md5,0d76977b2e36046cc176112776c5fa4e",
                 "HG004.kivvi.d4z4.vcf:md5,653f1caaa8bf6d94b3f3155d163f3ab0",
+                "FAM_methylation_regions.bed.gz:md5,a166199bc3675fb4c13dc86a21855db2",
+                "FAM_methylation_regions.bed.gz.tbi:md5,25afc95ee13db881a3c1b6ea8be0ee8d",
                 "HG002_pbcpgtools.combined.bed.gz:md5,510566dfac748bb6ba8eae0d8b8416a8",
                 "HG002_pbcpgtools.combined.bed.gz.tbi:md5,90ae4eebbc401d6c3630bc04b0965e87",
                 "HG002_pbcpgtools.hap1.bed.gz:md5,23c944121757e96e697e4af83059ebca",
@@ -1293,7 +1314,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-29T22:00:56.803440079",
+        "timestamp": "2026-12-31T12:18:47.929764624",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

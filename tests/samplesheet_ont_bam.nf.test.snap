@@ -1,7 +1,7 @@
 {
     "samplesheet_ont_bam | bam entry_point | ONT singleton": {
         "content": [
-            157,
+            162,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -49,6 +49,9 @@
                     "bcftools": 1.25
                 },
                 "BEDTOOLS_MERGE": {
+                    "bedtools": "2.31.1"
+                },
+                "BEDTOOLS_NUC": {
                     "bedtools": "2.31.1"
                 },
                 "BEDTOOLS_SORT": {
@@ -133,7 +136,13 @@
                 "METHALL_ANNOTATE": {
                     "methall": "0.1.0"
                 },
+                "METHALL_ASM": {
+                    "methall": "0.1.0"
+                },
                 "METHALL_REGIONS": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REPORT": {
                     "methall": "0.1.0"
                 },
                 "MINIMAP2_INDEX": {
@@ -309,6 +318,15 @@
                 "images/chromograph/sample/hg002/hg002_chromograph_coverage_chrX.png",
                 "images/chromograph/sample/hg002/hg002_chromograph_coverage_chrY.png",
                 "methylation",
+                "methylation/asm",
+                "methylation/asm/family",
+                "methylation/asm/family/hg002",
+                "methylation/asm/family/hg002/hg002_methylation_regions.bed.gz",
+                "methylation/asm/family/hg002/hg002_methylation_regions.bed.gz.tbi",
+                "methylation/asm/family/hg002/hg002_methylation_regions.tsv",
+                "methylation/asm/sample",
+                "methylation/asm/sample/hg002",
+                "methylation/asm/sample/hg002/hg002_methylation_asm.tsv",
                 "methylation/pileup",
                 "methylation/pileup/hg002",
                 "methylation/pileup/hg002/hg002_modkit_pileup_combined_indexed.bed.gz",
@@ -613,6 +631,8 @@
                 "hg002_chromograph_coverage_chrM.png:md5,0700e02e44d094b214d74680f8529d59",
                 "hg002_chromograph_coverage_chrX.png:md5,e8ceecdb88c3277c0aa64a0548982fbf",
                 "hg002_chromograph_coverage_chrY.png:md5,954482b960865332f37d386da5c9fb75",
+                "hg002_methylation_regions.bed.gz:md5,a166199bc3675fb4c13dc86a21855db2",
+                "hg002_methylation_regions.bed.gz.tbi:md5,25afc95ee13db881a3c1b6ea8be0ee8d",
                 "hg002_modkit_pileup_combined_indexed.bed.gz:md5,63a9c8e9e7fdc07d3aed592713c7e705",
                 "hg002_modkit_pileup_combined_indexed.bed.gz.tbi:md5,306bdeb3820d1021dc2215e133543dbe",
                 "hg002_modkit_pileup_hp1_indexed.bed.gz:md5,1b902c96eacdfa3dc5fe1fd6f4957097",
@@ -721,7 +741,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-29T22:09:34.307621713",
+        "timestamp": "2026-12-31T12:27:57.29550316",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

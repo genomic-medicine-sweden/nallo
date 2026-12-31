@@ -1,7 +1,7 @@
 {
     "ONT_R10 preset with default methylation annotation settings": {
         "content": [
-            128,
+            129,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -31,6 +31,9 @@
                     "bcftools": 1.25
                 },
                 "BEDTOOLS_MERGE": {
+                    "bedtools": "2.31.1"
+                },
+                "BEDTOOLS_NUC": {
                     "bedtools": "2.31.1"
                 },
                 "BEDTOOLS_SORT": {
@@ -134,7 +137,7 @@
                 }
             }
         ],
-        "timestamp": "2026-12-29T21:28:09.120165353",
+        "timestamp": "2026-12-31T12:37:32.514533495",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

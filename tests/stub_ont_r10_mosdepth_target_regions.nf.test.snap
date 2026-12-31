@@ -1,7 +1,7 @@
 {
     "ONT_R10 preset with target_regions uses mosdepth region distribution for MultiQC": {
         "content": [
-            118,
+            119,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -31,6 +31,9 @@
                     "bcftools": 1.25
                 },
                 "BEDTOOLS_MERGE": {
+                    "bedtools": "2.31.1"
+                },
+                "BEDTOOLS_NUC": {
                     "bedtools": "2.31.1"
                 },
                 "BEDTOOLS_SORT": {
@@ -298,7 +301,7 @@
                 "snvs/sample/HG002_ONT_C/HG002_ONT_C_deepvariant_snvs.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-12-29T21:43:41.477801382",
+        "timestamp": "2026-12-31T12:39:04.81156442",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

@@ -1,7 +1,7 @@
 {
     "Test family id same as sample id": {
         "content": [
-            192,
+            196,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -160,7 +160,13 @@
                 "METHALL_ANNOTATE": {
                     "methall": "0.1.0"
                 },
+                "METHALL_ASM": {
+                    "methall": "0.1.0"
+                },
                 "METHALL_REGIONS": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_REPORT": {
                     "methall": "0.1.0"
                 },
                 "METHBAT_PROFILE": {
@@ -385,6 +391,15 @@
                 "kivvi/HG002_Revio/HG002_Revio.kivvi.d4z4.svg",
                 "kivvi/HG002_Revio/HG002_Revio.kivvi.d4z4.vcf",
                 "methylation",
+                "methylation/asm",
+                "methylation/asm/family",
+                "methylation/asm/family/HG002_Revio",
+                "methylation/asm/family/HG002_Revio/HG002_Revio_methylation_regions.bed.gz",
+                "methylation/asm/family/HG002_Revio/HG002_Revio_methylation_regions.bed.gz.tbi",
+                "methylation/asm/family/HG002_Revio/HG002_Revio_methylation_regions.tsv",
+                "methylation/asm/sample",
+                "methylation/asm/sample/HG002_Revio",
+                "methylation/asm/sample/HG002_Revio/HG002_Revio_methylation_asm.tsv",
                 "methylation/pileup",
                 "methylation/pileup/HG002_Revio",
                 "methylation/pileup/HG002_Revio/HG002_Revio_pbcpgtools.combined.bed.gz",
@@ -524,7 +539,7 @@
                 "visualization_tracks/HG002_Revio/HG002_Revio_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-29T22:14:46.667139759",
+        "timestamp": "2026-12-31T12:40:03.220821193",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

@@ -1,7 +1,7 @@
 {
     "ONT_R10_AS preset with target_regions filters reads to regions before cramino QC and applies correct preset defaults": {
         "content": [
-            197,
+            198,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -43,6 +43,9 @@
                     "bcftools": 1.25
                 },
                 "BEDTOOLS_MERGE": {
+                    "bedtools": "2.31.1"
+                },
+                "BEDTOOLS_NUC": {
                     "bedtools": "2.31.1"
                 },
                 "BEDTOOLS_SORT": {
@@ -470,7 +473,7 @@
                 "visualization_tracks/HG002_ONT_C/HG002_ONT_C_hificnv.maf.bw"
             ]
         ],
-        "timestamp": "2026-12-29T21:42:49.332072856",
+        "timestamp": "2026-12-31T12:36:37.394897505",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
