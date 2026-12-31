@@ -318,9 +318,13 @@ nextflow_workflow {
             def dmr = workflow.out.dmr.collect { meta, bed ->
                 [ meta, file(bed).name, path(bed).readLines().findAll { line -> !line.startsWith('#') && !line.startsWith('chrom') }.collect { line -> line.tokenize('\t')[0..3].join('\t') } ]
             }
+            // Region and number of CpGs
+            def cpg_counts = workflow.out.cpg_counts.collect { meta, bed ->
+                [ meta, file(bed).name, path(bed).readLines().findAll { line -> !line.startsWith('#') }.collect { line -> line.tokenize('\t').with { cols -> (cols[0..3] + cols[-1]).join('\t') } } ]
+            }
             assertAll(
                 { assert workflow.success },
-                { assert snapshot(dmr).match() }
+                { assert snapshot(dmr, cpg_counts).match() }
             )
         }
     }
@@ -381,9 +385,13 @@ nextflow_workflow {
             def dmr = workflow.out.dmr.collect { meta, bed ->
                 [ meta, file(bed).name, path(bed).readLines().findAll { line -> !line.startsWith('#') && !line.startsWith('chrom') }.collect { line -> line.tokenize('\t')[0..3].join('\t') } ]
             }
+            // Region and number of CpGs
+            def cpg_counts = workflow.out.cpg_counts.collect { meta, bed ->
+                [ meta, file(bed).name, path(bed).readLines().findAll { line -> !line.startsWith('#') }.collect { line -> line.tokenize('\t').with { cols -> (cols[0..3] + cols[-1]).join('\t') } } ]
+            }
             assertAll(
                 { assert workflow.success },
-                { assert snapshot(dmr).match() }
+                { assert snapshot(dmr, cpg_counts).match() }
             )
         }
     }
