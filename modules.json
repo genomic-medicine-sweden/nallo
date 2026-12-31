@@ -75,6 +75,11 @@
                         "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
                         "installed_by": ["modules"]
                     },
+                    "bedtools/nuc": {
+                        "branch": "master",
+                        "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
+                        "installed_by": ["modules"]
+                    },
                     "bedtools/sort": {
                         "branch": "master",
                         "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
@@ -259,9 +264,19 @@
                         "git_sha": "f12e8ef55d65091c0ab4dc201ba746a2f171bb07",
                         "installed_by": ["modules"]
                     },
+                    "methall/asm": {
+                        "branch": "master",
+                        "git_sha": "1a1bbacd1cbd676a6bc7befd7f829b7f74fe1cfc",
+                        "installed_by": ["modules"]
+                    },
                     "methall/regions": {
                         "branch": "master",
                         "git_sha": "9d6a7ee231afcb1d016e02a89a6419f8b088e348",
+                        "installed_by": ["modules"]
+                    },
+                    "methall/report": {
+                        "branch": "master",
+                        "git_sha": "be610ba2a199a8fe349de359e7b4f3fd430bede4",
                         "installed_by": ["modules"]
                     },
                     "methbat/profile": {
