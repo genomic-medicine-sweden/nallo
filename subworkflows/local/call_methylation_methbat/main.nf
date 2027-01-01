@@ -1,10 +1,11 @@
-include { PBCPGTOOLS_ALIGNEDBAMTOCPGSCORES } from '../../../modules/nf-core/pbcpgtools/alignedbamtocpgscores/main'
+include { METHALL_REGIONS                  } from '../../../modules/nf-core/methall/regions/main'
 include { METHBAT_PROFILE                  } from '../../../modules/nf-core/methbat/profile/main'
+include { PBCPGTOOLS_ALIGNEDBAMTOCPGSCORES } from '../../../modules/nf-core/pbcpgtools/alignedbamtocpgscores/main'
 
 workflow CALL_METHYLATION_METHBAT {
     take:
-    ch_bam_bai // channel: [ val(meta), bam, bai ]
-    ch_regions // channel: [ val(meta), tsv ]
+    ch_bam_bai // channel: [mandatory] [ val(meta), path(bam), path(bai) ]
+    ch_regions // channel: [mandatory] [ val(meta), path(tsv) ]
 
     main:
     PBCPGTOOLS_ALIGNEDBAMTOCPGSCORES(
@@ -21,9 +22,15 @@ workflow CALL_METHYLATION_METHBAT {
         )
         .groupTuple()
 
+    // One row per region; labels are added in ANNOTATE_METHYLATION
+    METHALL_REGIONS(
+        ch_regions,
+        'methbat',
+    )
+
     METHBAT_PROFILE(
         ch_methbat_profile_in,
-        ch_regions,
+        METHALL_REGIONS.out.tsv.collect(),
     )
 
     emit:

@@ -13,6 +13,7 @@ include { ANNOTATE_PARALOGS                                      } from '../subw
 include { ANNOTATE_REPEAT_EXPANSIONS                             } from '../subworkflows/local/annotate_repeat_expansions'
 include { ANNOTATE_SNVS                                          } from '../subworkflows/local/annotate_snvs'
 include { ANNOTATE_SVS                                           } from '../subworkflows/local/annotate_svs'
+include { ANNOTATE_VARIANTS_METHYLATION                          } from '../subworkflows/local/annotate_variants_methylation'
 include { CONVERT_INPUT_FILES as CONVERT_INPUT_FASTQS            } from '../subworkflows/local/convert_input_files'
 include { CONVERT_INPUT_FILES as CONVERT_INPUT_BAMS              } from '../subworkflows/local/convert_input_files'
 include { CHROMOGRAPH                                            } from '../subworkflows/local/chromograph'
@@ -112,7 +113,7 @@ workflow NALLO {
     ch_hgnc_ids
     ch_samplesheet
     ch_cramino_regions
-    ch_methbat_map
+    ch_methylation_map
     ch_methylation_regions
     ch_modkit_call_regions
     ch_mosdepth_regions
@@ -973,6 +974,9 @@ workflow NALLO {
         ch_sv_index_for_annotation = val_skip_sv_calling ? channel.empty() : ch_merge_svs_family_tbi
     }
 
+    ch_snvs_per_family_annotated_vcf_tbi = channel.empty()
+    ch_svs_per_family_annotated_vcf_tbi = channel.empty()
+
     // Annotate SNVs
     if (!val_skip_snv_annotation) {
 
@@ -1160,6 +1164,71 @@ workflow NALLO {
             ch_ann_csq_svs_in,
             ch_variant_consequences_svs,
         )
+
+        ch_svs_per_family_annotated_vcf_tbi = ANN_CSQ_PLI_SVS.out.vcf
+            .join(ANN_CSQ_PLI_SVS.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+            .map { meta, vcf, tbi -> [meta + [family_id: meta.id], vcf, tbi] }
+    }
+
+    //
+    // Create methylation pileups with modkit or pbcpgtools, create methylation profile with methbat for pacbio
+    //
+    ch_methylation_cpg_counts = channel.empty()
+    ch_methylation_dmr = channel.empty()
+    ch_methylation_profiles = channel.empty()
+
+    if (!val_skip_modkit) {
+        CALL_METHYLATION_MODKIT(
+            (!val_skip_phasing ? PHASING.out.haplotagged_bam_bai : ch_bam_bai),
+            ch_fasta,
+            ch_fai,
+            ch_modkit_call_regions,
+            ch_methylation_regions,
+            val_bigwig_modcodes,
+            val_skip_methylation_annotation,
+        )
+
+        ch_methylation_cpg_counts = CALL_METHYLATION_MODKIT.out.cpg_counts
+        ch_methylation_dmr = CALL_METHYLATION_MODKIT.out.dmr
+    }
+
+    if (!val_skip_methbat) {
+        CALL_METHYLATION_METHBAT(
+            (!val_skip_phasing ? PHASING.out.haplotagged_bam_bai : ch_bam_bai),
+            ch_methylation_regions,
+        )
+
+        ch_methylation_profiles = CALL_METHYLATION_METHBAT.out.region_profile
+    }
+
+    if (!val_skip_methylation_annotation) {
+        ANNOTATE_METHYLATION(
+            ch_methylation_profiles,
+            ch_methylation_dmr,
+            ch_methylation_cpg_counts,
+            ch_methylation_map,
+            ch_par,
+            SOMALIER_PED_FAMILY.out.ped,
+            PHASING.out.phased_family_snvs,
+        )
+
+        // Add allele-specific methylation to the annotated SNVs and SVs, before ranking
+        ANNOTATE_VARIANTS_METHYLATION(
+            ch_snvs_per_family_annotated_vcf_tbi.map { meta, vcf, _tbi -> [meta + [variant_type: 'snv'], vcf] }.mix(ch_svs_per_family_annotated_vcf_tbi.map { meta, vcf, _tbi -> [meta + [variant_type: 'sv'], vcf] }),
+            ANNOTATE_METHYLATION.out.sample_asm,
+            ANNOTATE_METHYLATION.out.family_regions_tsv,
+            SOMALIER_PED_FAMILY.out.ped,
+        )
+
+        ch_variants_methylation = ANNOTATE_VARIANTS_METHYLATION.out.vcf
+            .join(ANNOTATE_VARIANTS_METHYLATION.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+            .branch { meta, _vcf, _tbi ->
+                snvs: meta.variant_type == 'snv'
+                svs: meta.variant_type == 'sv'
+            }
+
+        ch_snvs_per_family_annotated_vcf_tbi = ch_variants_methylation.snvs
+        ch_svs_per_family_annotated_vcf_tbi = ch_variants_methylation.svs
     }
 
     /*
@@ -1169,11 +1238,15 @@ workflow NALLO {
      */
     if (!val_skip_rank_variants) {
 
-        ch_snvs_vcf_nuclear = ANN_CSQ_PLI_SNV.out.vcf.filter { meta, _vcf -> meta.genome != 'mitochondrial' }
-        ch_snvs_vcf_mito = ANN_CSQ_PLI_SNV.out.vcf.filter { meta, _vcf -> meta.genome == 'mitochondrial' }
+        ch_snvs_vcf = ch_snvs_per_family_annotated_vcf_tbi.branch { meta, vcf, _tbi ->
+            mitochondrial: meta.genome == 'mitochondrial'
+            return [meta, vcf]
+            nuclear: true
+            return [meta, vcf]
+        }
 
         ch_snvs_to_rank = buildRankVariantsInputChannel(
-            ch_snvs_vcf_nuclear,
+            ch_snvs_vcf.nuclear,
             SOMALIER_PED_FAMILY.out.ped,
             'snv',
             ch_genmod_score_config_snvs,
@@ -1183,7 +1256,7 @@ workflow NALLO {
         if (!val_skip_mitochondrial_calling) {
             ch_snvs_to_rank = ch_snvs_to_rank.mix(
                 buildRankVariantsInputChannel(
-                    ch_snvs_vcf_mito,
+                    ch_snvs_vcf.mitochondrial,
                     SOMALIER_PED_FAMILY.out.ped,
                     'snv',
                     ch_genmod_score_config_snvs_mito,
@@ -1193,7 +1266,7 @@ workflow NALLO {
         }
 
         ch_svs_to_rank = buildRankVariantsInputChannel(
-            ANN_CSQ_PLI_SVS.out.vcf.map { meta, vcf -> [meta + [family_id: meta.id], vcf] },
+            ch_svs_per_family_annotated_vcf_tbi.map { meta, vcf, _tbi -> [meta, vcf] },
             SOMALIER_PED_FAMILY.out.ped,
             'sv',
             ch_genmod_score_config_svs,
@@ -1254,45 +1327,14 @@ workflow NALLO {
         ch_collect_svs = val_skip_sv_annotation
             ? ch_sv_vcf_for_annotation
             : val_skip_rank_variants
-                ? ANN_CSQ_PLI_SVS.out.vcf
+                ? ch_svs_per_family_annotated_vcf_tbi.map { meta, vcf, _tbi -> [meta, vcf] }
                 : ch_ranked_variants.sv.map { meta, vcf, _tbi -> [meta, vcf] }
 
         ch_collect_tbi = val_skip_sv_annotation
             ? ch_sv_index_for_annotation
             : val_skip_rank_variants
-                ? ANN_CSQ_PLI_SVS.out.tbi
+                ? ch_svs_per_family_annotated_vcf_tbi.map { meta, _vcf, tbi -> [meta, tbi] }
                 : ch_ranked_variants.sv.map { meta, _vcf, tbi -> [meta, tbi] }
-    }
-
-    //
-    // Create methylation pileups with modkit or pbcpgtools, create methylation profile with methbat for pacbio
-    //
-    if (!val_skip_modkit) {
-        CALL_METHYLATION_MODKIT(
-            (!val_skip_phasing ? PHASING.out.haplotagged_bam_bai : ch_bam_bai),
-            ch_fasta,
-            ch_fai,
-            ch_modkit_call_regions,
-            ch_methylation_regions,
-            val_bigwig_modcodes,
-            val_skip_methylation_annotation,
-        )
-    }
-
-    if (!val_skip_methbat) {
-        CALL_METHYLATION_METHBAT(
-            (!val_skip_phasing ? PHASING.out.haplotagged_bam_bai : ch_bam_bai),
-            ch_methylation_regions,
-        )
-
-        ch_methylation_profiles = CALL_METHYLATION_METHBAT.out.region_profile
-    }
-
-    if (!val_skip_methylation_annotation && !val_skip_methbat) {
-        ANNOTATE_METHYLATION(
-            ch_methylation_profiles,
-            ch_methbat_map,
-        )
     }
 
     //
@@ -1450,7 +1492,10 @@ workflow NALLO {
     kivvi_bai                           = val_skip_kivvi ? channel.empty() : KIVVI.out.bai                                                                                                 // channel: [ val(meta), path(bai) ]
     kivvi_crai                          = val_skip_kivvi || !val_cram_output ? channel.empty() : SAMTOOLS_CONVERT_KIVVI.out.crai                                                           // channel: [ val(meta), path(crai) ]
     kivvi_cram                          = val_skip_kivvi || !val_cram_output ? channel.empty() : SAMTOOLS_CONVERT_KIVVI.out.cram                                                           // channel: [ val(meta), path(cram) ]
-    methylation_family_annotated        = val_skip_methylation_annotation || val_skip_methbat ? channel.empty() : ANNOTATE_METHYLATION.out.methylation_annotation                          // channel: [ val(meta), path(methylated_regions_by_family) ]
+    methylation_family_annotated        = val_skip_methylation_annotation ? channel.empty() : ANNOTATE_METHYLATION.out.methylation_annotation                                              // channel: [ val(meta), path(methylated_regions_by_family) ]
+    methylation_family_regions_bed      = val_skip_methylation_annotation ? channel.empty() : ANNOTATE_METHYLATION.out.family_regions_bed                                                  // channel: [ val(meta), path(bed.gz) ]
+    methylation_family_regions_index    = val_skip_methylation_annotation ? channel.empty() : ANNOTATE_METHYLATION.out.family_regions_index                                                // channel: [ val(meta), path(tbi) ]
+    methylation_family_regions_tsv      = val_skip_methylation_annotation ? channel.empty() : ANNOTATE_METHYLATION.out.family_regions_tsv                                                  // channel: [ val(meta), path(tsv) ]
     methylation_methbat_combined_bed    = val_skip_methbat ? channel.empty() : CALL_METHYLATION_METHBAT.out.pbcpg_combined_bed                                                             // channel: [ val(meta), path(bed.gz) ]
     methylation_methbat_combined_bigwig = val_skip_methbat ? channel.empty() : CALL_METHYLATION_METHBAT.out.pbcpg_combined_bigwig                                                          // channel: [ val(meta), path(combined.bw) ]
     methylation_methbat_combined_index  = val_skip_methbat ? channel.empty() : CALL_METHYLATION_METHBAT.out.pbcpg_combined_index                                                           // channel: [ val(meta), path(bed.gz.tbi) ]
@@ -1465,6 +1510,7 @@ workflow NALLO {
     methylation_modkit_dmr              = val_skip_modkit ? channel.empty() : CALL_METHYLATION_MODKIT.out.dmr                                                                              // channel: [ val(meta), path(bed) ]
     methylation_modkit_bigwig           = val_skip_modkit ? channel.empty() : CALL_METHYLATION_MODKIT.out.bigwig                                                                           // channel: [ val(meta), path(bw) ]
     methylation_modkit_tbi              = val_skip_modkit ? channel.empty() : CALL_METHYLATION_MODKIT.out.tbi                                                                              // channel: [ val(meta), path(bed.gz.tbi) ]
+    methylation_sample_asm              = val_skip_methylation_annotation ? channel.empty() : ANNOTATE_METHYLATION.out.sample_asm                                                          // channel: [ val(meta), path(tsv) ]
     mosdepth_global_dist                = val_skip_qc ? channel.empty() : QC_ALIGNED_READS.out.mosdepth_global_dist                                                                        // channel: [ val(meta), path(txt) ]
     mosdepth_per_base_d4                = val_skip_qc ? channel.empty() : QC_ALIGNED_READS.out.mosdepth_per_base_d4                                                                        // channel: [ val(meta), path(d4) ]
     mosdepth_regions_bed                = val_skip_qc ? channel.empty() : QC_ALIGNED_READS.out.mosdepth_regions_bed                                                                        // channel: [ val(meta), path(bed.gz)     ]

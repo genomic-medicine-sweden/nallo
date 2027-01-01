@@ -5,126 +5,401 @@ nextflow_workflow {
     config "./nextflow.config"
     workflow "ANNOTATE_METHYLATION"
 
-    test("1 sample") {
+    test("methbat - 1 sample") {
+
         when {
-            workflow {
-                """
-                input[0] = channel.of( [
-                    [ id:'test', family_id:'FAM'],
-                    file(params.pipelines_testdata_base_path + 'testdata/charmedswan_methbat_profile.tsv', checkIfExists: true)
-                ]
-                )
-                input[1] = channel.of(
-                    [
-                        [ id:'test2'],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
-                    ]
-                )
-                """
+            params {
+                methylation_asm_min_delta = 0.5
             }
-        }
-
-         then {
-            assert workflow.success
-            assertAll(
-                { assert snapshot(workflow.out).match() }
-            )
-        }
-    }
-
-    test("2 samples") {
-        when {
             workflow {
                 """
                 input[0] = channel.of(
-                    [
-                        [ id:'test', family_id:'FAM' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/charmedswan_methbat_profile.tsv', checkIfExists: true)
-                    ],
-                    [
-                        [ id:'test2', family_id:'FAM' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/charmedswan_methbat_profile.tsv', checkIfExists: true)
-                    ]
+                    [ [ id:'HG002', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG002_methbat_profile.tsv', checkIfExists: true) ]
                 )
-                input[1] = channel.of(
-                    [
-                        [ id:'test2'],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
-                    ]
+                input[1] = channel.empty()
+                input[2] = channel.empty()
+                input[3] = channel.of([ [ id:'methylation_map' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_map_small.tsv', checkIfExists: true) ])
+                input[4] = channel.of([ [ id:'par_regions' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/GRCh38_par.bed', checkIfExists: true) ])
+                input[5] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ]
                 )
-                """
-            }
-        }
-
-         then {
-            assert workflow.success
-            assertAll(
-                { assert snapshot(workflow.out).match() }
-            )
-        }
-    }
-
-    test("1 sample - stub") {
-
-        options "-stub"
-
-        when {
-            workflow {
-                """
-                input[0] =  channel.of([
-                    [ id:'test', family_id:'FAM'],
-                    file(params.pipelines_testdata_base_path + 'testdata/charmedswan_methbat_profile.tsv', checkIfExists: true)
-                ]
-                )
-                input[1] = channel.of(
-                    [
-                        [ id:'test2'],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
-                    ]
+                input[6] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ]
                 )
                 """
             }
         }
 
         then {
-            assert workflow.success
+            // File names, number of rows and content
+            def tables = [
+                workflow.out.methylation_annotation,
+                workflow.out.sample_asm,
+                workflow.out.family_regions_tsv,
+                workflow.out.family_regions_bed,
+            ].collect { output ->
+                output.collect { meta, table ->
+                    def lines = table.endsWith('.gz') ? path(table).linesGzip : path(table).readLines()
+                    [ meta.id, file(table).name, lines.size(), path(table).md5 ]
+                }.sort { table -> table[1] }
+            }
+            // Regions per family_pattern
+            def patterns = workflow.out.family_regions_tsv.collect { meta, tsv ->
+                def rows = path(tsv).readLines().collect { line -> line.split('\t', -1) as List }
+                def column = rows[0].indexOf('family_pattern')
+                [ meta.id, rows[0].join(' '), rows.drop(1).countBy { row -> row[column] }.sort() ]
+            }.sort { family -> family[0] }
+            // Regions per phase block class, and regions with a phase set
+            def blocks = workflow.out.sample_asm.collect { meta, tsv ->
+                def rows = path(tsv).readLines().collect { line -> line.split('\t', -1) as List }
+                def block = rows[0].indexOf('block')
+                def ps = rows[0].indexOf('ps')
+                [ meta.id, rows.drop(1).countBy { row -> row[block] }.sort(), rows.drop(1).count { row -> row[ps] != '.' } ]
+            }.sort { sample -> sample[0] }
+            def index = workflow.out.family_regions_index.collect { _meta, tbi -> file(tbi).name }.sort()
             assertAll(
-                { assert snapshot(workflow.out).match() }
+                { assert workflow.success },
+                { assert snapshot(tables, index, patterns, blocks).match() }
             )
         }
     }
 
-    test("2 samples - stub") {
-
-        options "-stub"
+    test("methbat - trio") {
 
         when {
+            params {
+                methylation_asm_min_delta = 0.5
+            }
             workflow {
                 """
                 input[0] = channel.of(
-                    [
-                        [ id:'test', family_id:'FAM' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/charmedswan_methbat_profile.tsv', checkIfExists: true)
-                    ],
-                    [
-                        [ id:'test2', family_id:'FAM' ],
-                    file(params.pipelines_testdata_base_path + 'testdata/charmedswan_methbat_profile.tsv', checkIfExists: true)
-                    ]
+                    [ [ id:'HG002', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG002_methbat_profile.tsv', checkIfExists: true) ],
+                    [ [ id:'HG003', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG003_methbat_profile.tsv', checkIfExists: true) ],
+                    [ [ id:'HG004', family_id:'FAM', sex:2 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG004_methbat_profile.tsv', checkIfExists: true) ]
                 )
-                input[1] = channel.of(
-                    [
-                        [ id:'test2'],
-                    file(params.pipelines_testdata_base_path + 'reference/methbat_map.tsv', checkIfExists: true)
-                    ]
+                input[1] = channel.empty()
+                input[2] = channel.empty()
+                input[3] = channel.of([ [ id:'methylation_map' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_map_small.tsv', checkIfExists: true) ])
+                input[4] = channel.of([ [ id:'par_regions' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/GRCh38_par.bed', checkIfExists: true) ])
+                input[5] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ]
+                )
+                input[6] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ]
                 )
                 """
             }
         }
 
-         then {
-            assert workflow.success
+        then {
+            // File names, number of rows and content
+            def tables = [
+                workflow.out.methylation_annotation,
+                workflow.out.sample_asm,
+                workflow.out.family_regions_tsv,
+                workflow.out.family_regions_bed,
+            ].collect { output ->
+                output.collect { meta, table ->
+                    def lines = table.endsWith('.gz') ? path(table).linesGzip : path(table).readLines()
+                    [ meta.id, file(table).name, lines.size(), path(table).md5 ]
+                }.sort { table -> table[1] }
+            }
+            // Regions per family_pattern
+            def patterns = workflow.out.family_regions_tsv.collect { meta, tsv ->
+                def rows = path(tsv).readLines().collect { line -> line.split('\t', -1) as List }
+                def column = rows[0].indexOf('family_pattern')
+                [ meta.id, rows[0].join(' '), rows.drop(1).countBy { row -> row[column] }.sort() ]
+            }.sort { family -> family[0] }
+            // Regions per phase block class, and regions with a phase set
+            def blocks = workflow.out.sample_asm.collect { meta, tsv ->
+                def rows = path(tsv).readLines().collect { line -> line.split('\t', -1) as List }
+                def block = rows[0].indexOf('block')
+                def ps = rows[0].indexOf('ps')
+                [ meta.id, rows.drop(1).countBy { row -> row[block] }.sort(), rows.drop(1).count { row -> row[ps] != '.' } ]
+            }.sort { sample -> sample[0] }
+            def index = workflow.out.family_regions_index.collect { _meta, tbi -> file(tbi).name }.sort()
             assertAll(
-                { assert snapshot(workflow.out).match() }
+                { assert workflow.success },
+                { assert snapshot(tables, index, patterns, blocks).match() }
+            )
+        }
+    }
+
+    test("methbat - 2 families") {
+
+        when {
+            params {
+                methylation_asm_min_delta = 0.5
+            }
+            workflow {
+                """
+                input[0] = channel.of(
+                    [ [ id:'HG002', family_id:'FAM1', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG002_methbat_profile.tsv', checkIfExists: true) ],
+                    [ [ id:'HG003', family_id:'FAM2', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG003_methbat_profile.tsv', checkIfExists: true) ],
+                    [ [ id:'HG004', family_id:'FAM2', sex:2 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG004_methbat_profile.tsv', checkIfExists: true) ]
+                )
+                input[1] = channel.empty()
+                input[2] = channel.empty()
+                input[3] = channel.of([ [ id:'methylation_map' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_map_small.tsv', checkIfExists: true) ])
+                input[4] = channel.of([ [ id:'par_regions' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/GRCh38_par.bed', checkIfExists: true) ])
+                input[5] = channel.of(
+                    [ [ id:'FAM1' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ],
+                    [ [ id:'FAM2' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ]
+                )
+                input[6] = channel.of(
+                    [ [ id:'FAM1' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ],
+                    [ [ id:'FAM2' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ]
+                )
+                """
+            }
+        }
+
+        then {
+            // File names, number of rows and content
+            def tables = [
+                workflow.out.methylation_annotation,
+                workflow.out.sample_asm,
+                workflow.out.family_regions_tsv,
+                workflow.out.family_regions_bed,
+            ].collect { output ->
+                output.collect { meta, table ->
+                    def lines = table.endsWith('.gz') ? path(table).linesGzip : path(table).readLines()
+                    [ meta.id, file(table).name, lines.size(), path(table).md5 ]
+                }.sort { table -> table[1] }
+            }
+            // Regions per family_pattern
+            def patterns = workflow.out.family_regions_tsv.collect { meta, tsv ->
+                def rows = path(tsv).readLines().collect { line -> line.split('\t', -1) as List }
+                def column = rows[0].indexOf('family_pattern')
+                [ meta.id, rows[0].join(' '), rows.drop(1).countBy { row -> row[column] }.sort() ]
+            }.sort { family -> family[0] }
+            // Regions per phase block class, and regions with a phase set
+            def blocks = workflow.out.sample_asm.collect { meta, tsv ->
+                def rows = path(tsv).readLines().collect { line -> line.split('\t', -1) as List }
+                def block = rows[0].indexOf('block')
+                def ps = rows[0].indexOf('ps')
+                [ meta.id, rows.drop(1).countBy { row -> row[block] }.sort(), rows.drop(1).count { row -> row[ps] != '.' } ]
+            }.sort { sample -> sample[0] }
+            def index = workflow.out.family_regions_index.collect { _meta, tbi -> file(tbi).name }.sort()
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(tables, index, patterns, blocks).match() }
+            )
+        }
+    }
+
+    test("modkit - 1 sample") {
+
+        when {
+            params {
+                methylation_asm_min_delta = 0.3
+            }
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = channel.of(
+                    [ [ id:'HG002', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/nanopore/bed/HG002_modkit_dmr_hp1_vs_hp2.bed', checkIfExists: true) ]
+                )
+                input[2] = channel.of([ [ id:'cpg_counts' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_regions_small_cpg_counts.tsv', checkIfExists: true) ])
+                input[3] = channel.of([ [ id:'methylation_map' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_map_small.tsv', checkIfExists: true) ])
+                input[4] = channel.of([ [ id:'par_regions' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/GRCh38_par.bed', checkIfExists: true) ])
+                input[5] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ]
+                )
+                input[6] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ]
+                )
+                """
+            }
+        }
+
+        then {
+            // File names, number of rows and content
+            def tables = [
+                workflow.out.methylation_annotation,
+                workflow.out.sample_asm,
+                workflow.out.family_regions_tsv,
+                workflow.out.family_regions_bed,
+            ].collect { output ->
+                output.collect { meta, table ->
+                    def lines = table.endsWith('.gz') ? path(table).linesGzip : path(table).readLines()
+                    [ meta.id, file(table).name, lines.size(), path(table).md5 ]
+                }.sort { table -> table[1] }
+            }
+            // Regions per family_pattern
+            def patterns = workflow.out.family_regions_tsv.collect { meta, tsv ->
+                def rows = path(tsv).readLines().collect { line -> line.split('\t', -1) as List }
+                def column = rows[0].indexOf('family_pattern')
+                [ meta.id, rows[0].join(' '), rows.drop(1).countBy { row -> row[column] }.sort() ]
+            }.sort { family -> family[0] }
+            // Regions per phase block class, and regions with a phase set
+            def blocks = workflow.out.sample_asm.collect { meta, tsv ->
+                def rows = path(tsv).readLines().collect { line -> line.split('\t', -1) as List }
+                def block = rows[0].indexOf('block')
+                def ps = rows[0].indexOf('ps')
+                [ meta.id, rows.drop(1).countBy { row -> row[block] }.sort(), rows.drop(1).count { row -> row[ps] != '.' } ]
+            }.sort { sample -> sample[0] }
+            def index = workflow.out.family_regions_index.collect { _meta, tbi -> file(tbi).name }.sort()
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(tables, index, patterns, blocks).match() }
+            )
+        }
+    }
+
+    test("modkit - trio") {
+
+        when {
+            params {
+                methylation_asm_min_delta = 0.3
+            }
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = channel.of(
+                    [ [ id:'HG002', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/nanopore/bed/HG002_modkit_dmr_hp1_vs_hp2.bed', checkIfExists: true) ],
+                    [ [ id:'HG003', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/nanopore/bed/HG003_modkit_dmr_hp1_vs_hp2.bed', checkIfExists: true) ],
+                    [ [ id:'HG004', family_id:'FAM', sex:2 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/nanopore/bed/HG004_modkit_dmr_hp1_vs_hp2.bed', checkIfExists: true) ]
+                )
+                input[2] = channel.of([ [ id:'cpg_counts' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_regions_small_cpg_counts.tsv', checkIfExists: true) ])
+                input[3] = channel.of([ [ id:'methylation_map' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_map_small.tsv', checkIfExists: true) ])
+                input[4] = channel.of([ [ id:'par_regions' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/GRCh38_par.bed', checkIfExists: true) ])
+                input[5] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ]
+                )
+                input[6] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ]
+                )
+                """
+            }
+        }
+
+        then {
+            // File names, number of rows and content
+            def tables = [
+                workflow.out.methylation_annotation,
+                workflow.out.sample_asm,
+                workflow.out.family_regions_tsv,
+                workflow.out.family_regions_bed,
+            ].collect { output ->
+                output.collect { meta, table ->
+                    def lines = table.endsWith('.gz') ? path(table).linesGzip : path(table).readLines()
+                    [ meta.id, file(table).name, lines.size(), path(table).md5 ]
+                }.sort { table -> table[1] }
+            }
+            // Regions per family_pattern
+            def patterns = workflow.out.family_regions_tsv.collect { meta, tsv ->
+                def rows = path(tsv).readLines().collect { line -> line.split('\t', -1) as List }
+                def column = rows[0].indexOf('family_pattern')
+                [ meta.id, rows[0].join(' '), rows.drop(1).countBy { row -> row[column] }.sort() ]
+            }.sort { family -> family[0] }
+            // Regions per phase block class, and regions with a phase set
+            def blocks = workflow.out.sample_asm.collect { meta, tsv ->
+                def rows = path(tsv).readLines().collect { line -> line.split('\t', -1) as List }
+                def block = rows[0].indexOf('block')
+                def ps = rows[0].indexOf('ps')
+                [ meta.id, rows.drop(1).countBy { row -> row[block] }.sort(), rows.drop(1).count { row -> row[ps] != '.' } ]
+            }.sort { sample -> sample[0] }
+            def index = workflow.out.family_regions_index.collect { _meta, tbi -> file(tbi).name }.sort()
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(tables, index, patterns, blocks).match() }
+            )
+        }
+    }
+
+    test("methbat - trio - stub") {
+        options '-stub'
+
+        when {
+            params {
+                methylation_asm_min_delta = 0.5
+            }
+            workflow {
+                """
+                input[0] = channel.of(
+                    [ [ id:'HG002', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG002_methbat_profile.tsv', checkIfExists: true) ],
+                    [ [ id:'HG003', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG003_methbat_profile.tsv', checkIfExists: true) ],
+                    [ [ id:'HG004', family_id:'FAM', sex:2 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG004_methbat_profile.tsv', checkIfExists: true) ]
+                )
+                input[1] = channel.empty()
+                input[2] = channel.empty()
+                input[3] = channel.of([ [ id:'methylation_map' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_map_small.tsv', checkIfExists: true) ])
+                input[4] = channel.of([ [ id:'par_regions' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/GRCh38_par.bed', checkIfExists: true) ])
+                input[5] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ]
+                )
+                input[6] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ]
+                )
+                """
+            }
+        }
+
+        then {
+            // File names, number of rows and content
+            def tables = [
+                workflow.out.methylation_annotation,
+                workflow.out.sample_asm,
+                workflow.out.family_regions_tsv,
+                workflow.out.family_regions_bed,
+            ].collect { output ->
+                output.collect { meta, table ->
+                    def lines = table.endsWith('.gz') ? path(table).linesGzip : path(table).readLines()
+                    [ meta.id, file(table).name, lines.size(), path(table).md5 ]
+                }.sort { table -> table[1] }
+            }
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(tables).match() }
+            )
+        }
+    }
+
+    test("modkit - trio - stub") {
+        options '-stub'
+
+        when {
+            params {
+                methylation_asm_min_delta = 0.3
+            }
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = channel.of(
+                    [ [ id:'HG002', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/nanopore/bed/HG002_modkit_dmr_hp1_vs_hp2.bed', checkIfExists: true) ],
+                    [ [ id:'HG003', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/nanopore/bed/HG003_modkit_dmr_hp1_vs_hp2.bed', checkIfExists: true) ],
+                    [ [ id:'HG004', family_id:'FAM', sex:2 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/nanopore/bed/HG004_modkit_dmr_hp1_vs_hp2.bed', checkIfExists: true) ]
+                )
+                input[2] = channel.of([ [ id:'cpg_counts' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_regions_small_cpg_counts.tsv', checkIfExists: true) ])
+                input[3] = channel.of([ [ id:'methylation_map' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_map_small.tsv', checkIfExists: true) ])
+                input[4] = channel.of([ [ id:'par_regions' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/GRCh38_par.bed', checkIfExists: true) ])
+                input[5] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ]
+                )
+                input[6] = channel.of(
+                    [ [ id:'FAM' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ]
+                )
+                """
+            }
+        }
+
+        then {
+            // File names, number of rows and content
+            def tables = [
+                workflow.out.methylation_annotation,
+                workflow.out.sample_asm,
+                workflow.out.family_regions_tsv,
+                workflow.out.family_regions_bed,
+            ].collect { output ->
+                output.collect { meta, table ->
+                    def lines = table.endsWith('.gz') ? path(table).linesGzip : path(table).readLines()
+                    [ meta.id, file(table).name, lines.size(), path(table).md5 ]
+                }.sort { table -> table[1] }
+            }
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(tables).match() }
             )
         }
     }

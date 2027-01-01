@@ -12,7 +12,7 @@ nextflow_pipeline {
 
         when {
             params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/2181f4085055f3d945abd07ac035853a332fc337/'
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
                 input                        = "$projectDir/assets/samplesheet_multisample_ont_ubam.csv"
                 outdir                       = "$outputDir"
                 preset                       = "ONT_R10"
@@ -40,13 +40,60 @@ nextflow_pipeline {
             def versions = removeNextflowVersion("$outputDir/pipeline_info/nallo_software_mqc_versions.yml")
             assertAll(
                 { assert workflow.success },
-                { assert versions.containsKey('MODKIT_PILEUP') },           // modkit runs for ONT_R10
-                { assert !versions.containsKey('METHBAT_PROFILE') },         // methbat does not run for ONT_R10
-                { assert !versions.containsKey('CSVTK_MUTATE2') },           // methylation annotation skipped when methbat did not run
-                { assert versions.containsKey('GAWK_DMR_REGIONS') },        // methylation_regions converted for modkit dmr
+                { assert versions.containsKey('MODKIT_PILEUP') },       // modkit runs for ONT_R10
+                { assert !versions.containsKey('METHBAT_PROFILE') },    // methbat does not run for ONT_R10
+                { assert versions.containsKey('METHALL_REGIONS') },     // methylation_regions converted for modkit dmr
                 { assert snapshot(
                     workflow.trace.succeeded().size(),
                     versions,
+                ).match() }
+            )
+        }
+    }
+
+    test("ONT_R10 preset keeps annotated variants of families without methylation values") {
+        options "-stub"
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
+                input                        = "$projectDir/assets/samplesheet_multisample_ont_ubam.csv"
+                outdir                       = "$outputDir"
+                preset                       = "ONT_R10"
+                phaser                       = "whatshap"
+                sv_callers                   = "sniffles,debreak"
+                sv_callers_to_run            = "sniffles,debreak"
+                // Null out params with exists:true that are not needed for this test
+                sv_call_regions              = null
+                gens_panel_of_normals_female = null
+                gens_panel_of_normals_male   = null
+                // Skip steps irrelevant to methylation annotation
+                skip_genome_assembly         = true
+                skip_portello                = true
+                skip_annotate_paralogs       = true
+                skip_call_paralogs           = true
+                skip_chromograph             = true
+                skip_peddy                   = true
+                skip_prepare_gens_input      = true
+                skip_rank_variants           = true
+                skip_repeat_annotation       = true
+            }
+        }
+
+        then {
+            def versions = removeNextflowVersion("$outputDir/pipeline_info/nallo_software_mqc_versions.yml")
+            // Annotated family SNV and SV VCFs, and their indexes
+            def annotated_vcfs = getAllFilesFromDir(params.outdir, relative: true, include: ['{snvs,svs}/family/**/*_annotated_*.vcf.gz*'])
+            assertAll(
+                { assert workflow.success },
+                // The modkit stub has no haplotypes, so no family has methylation values
+                { assert !versions.containsKey('METHALL_ANNOTATEVCF') },
+                { assert annotated_vcfs.size() == 16 },                 // 2 families, SNVs and SVs, clinical and research, with index
+                { assert !versions.containsKey('GENMOD_SCORE') },       // not ranked
+                { assert snapshot(
+                    workflow.trace.succeeded().size(),
+                    versions,
+                    annotated_vcfs,
                 ).match() }
             )
         }
@@ -57,7 +104,7 @@ nextflow_pipeline {
 
         when {
             params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/8cf6216b9cbf96f6bcfc918610182708e3796ad9/'
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
                 input                        = "$projectDir/assets/samplesheet_multisample_ont_ubam.csv"
                 outdir                       = "$outputDir"
                 preset                       = "ONT_R10"
@@ -90,12 +137,50 @@ nextflow_pipeline {
         }
     }
 
+    test("ONT_R10 preset without methylation_map fails with informative error") {
+        options "-stub"
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
+                input                        = "$projectDir/assets/samplesheet_multisample_ont_ubam.csv"
+                outdir                       = "$outputDir"
+                preset                       = "ONT_R10"
+                // Null out params with exists:true that are not needed for this test
+                sv_call_regions              = null
+                gens_panel_of_normals_female = null
+                gens_panel_of_normals_male   = null
+                // Skip steps irrelevant to methylation annotation
+                skip_genome_assembly         = true
+                skip_portello                = true
+                skip_annotate_paralogs       = true
+                skip_call_paralogs           = true
+                skip_chromograph             = true
+                skip_peddy                   = true
+                skip_prepare_gens_input      = true
+                skip_rank_variants           = true
+                skip_repeat_annotation       = true
+                skip_sv_calling              = true
+                skip_sv_annotation           = true
+                skip_snv_annotation          = true
+                methylation_map              = null
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert (workflow.stdout + workflow.stderr).any { line -> line.contains("--methylation_map must be provided when running without --skip_methylation_annotation") } }
+            )
+        }
+    }
+
     test("ONT_R10 preset with skip_phasing fails with informative error") {
         options "-stub"
 
         when {
             params {
-                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/genomic-medicine-sweden/test-datasets/8cf6216b9cbf96f6bcfc918610182708e3796ad9/'
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
                 input                        = "$projectDir/assets/samplesheet_multisample_ont_ubam.csv"
                 outdir                       = "$outputDir"
                 preset                       = "ONT_R10"
@@ -124,6 +209,42 @@ nextflow_pipeline {
             assertAll(
                 { assert workflow.failed },
                 { assert (workflow.stdout + workflow.stderr).any { line -> line.contains("--skip_phasing is active") && line.contains("--skip_methylation_annotation") } }
+            )
+        }
+    }
+
+    test("ONT_R10 preset with methbat fails with informative error") {
+        options "-stub"
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
+                input                        = "$projectDir/assets/samplesheet_multisample_ont_ubam.csv"
+                outdir                       = "$outputDir"
+                preset                       = "ONT_R10"
+                methylation_callers          = "methbat"
+                sv_call_regions              = null
+                gens_panel_of_normals_female = null
+                gens_panel_of_normals_male   = null
+                skip_genome_assembly         = true
+                skip_portello                = true
+                skip_annotate_paralogs       = true
+                skip_call_paralogs           = true
+                skip_chromograph             = true
+                skip_peddy                   = true
+                skip_prepare_gens_input      = true
+                skip_rank_variants           = true
+                skip_repeat_annotation       = true
+                skip_sv_calling              = true
+                skip_sv_annotation           = true
+                skip_snv_annotation          = true
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert (workflow.stdout + workflow.stderr).any { line -> line.contains("methbat in --methylation_callers is not supported with --preset ONT_R10. Use --methylation_callers modkit") } }
             )
         }
     }

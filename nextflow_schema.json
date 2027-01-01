@@ -189,7 +189,7 @@
                 },
                 "par_regions": {
                     "type": "string",
-                    "description": "Provide a bed file of chrX and chrY PAR regions for DeepVariant",
+                    "description": "Provide a bed file of chrX and chrY PAR regions, used by DeepVariant and to recognise haploid regions in males in the methylation reports",
                     "format": "file-path",
                     "exists": true
                 },
@@ -260,7 +260,8 @@
                     "pattern": "^\\S+\\.tsv$",
                     "format": "file-path",
                     "description": "A tsv file with regions of interest for methylation profiling with methbat and haplotype comparison with modkit dmr: either regions only (example here: https://github.com/PacificBiosciences/MethBat/blob/main/data/cpgIslandExt.sorted.hg38.tsv) or regions with background cohort values (example here: https://github.com/PacificBiosciences/MethBat/blob/main/data/meth_profile_model.tsv), made with methbat build",
-                    "exists": true
+                    "exists": true,
+                    "schema": "assets/schema_methylation_regions.json"
                 },
                 "cramino_regions": {
                     "type": "string",
@@ -735,10 +736,42 @@
                 },
                 "methylation_callers": {
                     "type": "string",
-                    "description": "Which methylation callers to use. Several callers can be specified, separated by commas (e.g. methbat,modkit). Defaults to `methbat` when `--preset revio` is active and `modkit` when `--preset ONT_R10` is active.",
+                    "description": "Which methylation caller to use: `methbat` for PacBio (`--preset revio` or `pacbio`), `modkit` for ONT (`--preset ONT_R10` or `ONT_R10_AS`). Defaults to `methbat` when `--preset revio` is active and `modkit` when `--preset ONT_R10` or `ONT_R10_AS` is active.",
                     "default": "methbat",
                     "fa_icon": "fas fa-dna",
                     "pattern": "(?i)^$|^(methbat|modkit)(,(methbat|modkit))*$"
+                },
+                "methylation_asm_min_delta": {
+                    "type": "number",
+                    "default": 0.5,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Minimum absolute methylation difference between haplotypes to call a region as allele-specific methylation (ASM). Defaults to 0.3 when `--preset ONT_R10` or `ONT_R10_AS` is active. Also passed to methbat profile as `--min-asm-abs-delta-mean`."
+                },
+                "methylation_asm_min_cov": {
+                    "type": "number",
+                    "default": 5,
+                    "minimum": 0,
+                    "description": "Minimum coverage on each haplotype to call allele-specific methylation (median per CpG with methbat, mean per CpG with modkit)."
+                },
+                "methbat_background_min_zscore": {
+                    "type": "number",
+                    "default": 3.0,
+                    "minimum": 0,
+                    "description": "Minimum absolute z-score against the background cohort for methbat profile to flag a region."
+                },
+                "methbat_background_min_delta": {
+                    "type": "number",
+                    "default": 0.2,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Minimum absolute difference from the background cohort mean for methbat profile to flag a region."
+                },
+                "methbat_background_min_samples": {
+                    "type": "integer",
+                    "default": 10,
+                    "minimum": 1,
+                    "description": "Minimum number of background cohort samples for methbat profile to flag a region. For the ASM comparison, the number of phased samples."
                 },
                 "methbat_male_label": {
                     "type": "string",
@@ -1223,10 +1256,11 @@
                     "description": "Which aligner to use for assembly alignment. Supported arguments are mm2plus or minimap2.",
                     "enum": ["mm2plus", "minimap2"]
                 },
-                "methbat_map": {
+                "methylation_map": {
                     "type": "string",
                     "format": "file-path",
-                    "description": "Mapping file that can be used to filter and annotate the methbat output based on regions."
+                    "description": "Mapping file with `chrom`, `start`, `end` and `hgnc_id` columns; its other columns (e.g. gene, region type, region label) are added to the annotated methbat and modkit dmr tables at the same coordinates.",
+                    "schema": "assets/schema_methylation_map.json"
                 },
                 "kivvi_preset": {
                     "type": "string",

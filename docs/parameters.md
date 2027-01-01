@@ -43,7 +43,7 @@ Define where the pipeline should find input data and save output data.
 | `multiqc_title` | MultiQC report title. Printed as page header, used for filename if not otherwise specified. | `string` |  |  |  |
 | `cadd_prescored_indels` | Path to a directory containing prescored indels for CADD. <details><summary>Help</summary><small>This folder contains the compressed files and indexes that would otherwise be in data/prescored folder as described in https://github.com/kircherlab/CADD-scripts/#manual-installation.</small></details>| `string` |  |  |  |
 | `cadd_resources` | Path to a directory containing CADD annotations. <details><summary>Help</summary><small>This folder contains the uncompressed files that would otherwise be in data/annotation folder as described in https://github.com/kircherlab/CADD-scripts/#manual-installation.</small></details>| `string` |  |  |  |
-| `par_regions` | Provide a bed file of chrX and chrY PAR regions for DeepVariant | `string` |  |  |  |
+| `par_regions` | Provide a bed file of chrX and chrY PAR regions, used by DeepVariant and to recognise haploid regions in males in the methylation reports | `string` |  |  |  |
 | `tandem_repeats` | A tandem repeat BED file for sniffles | `string` |  |  |  |
 | `str_bed` | A BED file with repeats to be genotyped with TRGT | `string` |  |  |  |
 | `echtvar_snv_databases` | Path to a CSV/TSV/JSON/YAML file with echtvar databases to annotate SNVs with. | `string` |  |  |  |
@@ -152,7 +152,12 @@ Workflow options specific to genomic-medicine-sweden/nallo
 | `whatshap_pedigree_phasing` | Enable/disable pedigree phasing when phasing with whatshap | `boolean` | True |  |  |
 | `hifiasm_mode` | Run hifiasm in hifi-only or hifi-trio mode (`hifi-only`, `trio-binning`) (accepted: `hifi-only`\|`trio-binning`) | `string` | trio-binning |  |  |
 | `hifiasm_preset` | Hifiasm preset, is set to `--ont` when `--preset ONT_R10` is active. (accepted: ``\|`--ont`) | `string` | None |  |  |
-| `methylation_callers` | Which methylation callers to use. Several callers can be specified, separated by commas (e.g. methbat,modkit). Defaults to `methbat` when `--preset revio` is active and `modkit` when `--preset ONT_R10` is active. | `string` | methbat |  |  |
+| `methylation_callers` | Which methylation caller to use: `methbat` for PacBio (`--preset revio` or `pacbio`), `modkit` for ONT (`--preset ONT_R10` or `ONT_R10_AS`). Defaults to `methbat` when `--preset revio` is active and `modkit` when `--preset ONT_R10` or `ONT_R10_AS` is active. | `string` | methbat |  |  |
+| `methylation_asm_min_delta` | Minimum absolute methylation difference between haplotypes to call a region as allele-specific methylation (ASM). Defaults to 0.3 when `--preset ONT_R10` or `ONT_R10_AS` is active. Also passed to methbat profile as `--min-asm-abs-delta-mean`. | `number` | 0.5 |  |  |
+| `methylation_asm_min_cov` | Minimum coverage on each haplotype to call allele-specific methylation (median per CpG with methbat, mean per CpG with modkit). | `number` | 5 |  |  |
+| `methbat_background_min_zscore` | Minimum absolute z-score against the background cohort for methbat profile to flag a region. | `number` | 3.0 |  |  |
+| `methbat_background_min_delta` | Minimum absolute difference from the background cohort mean for methbat profile to flag a region. | `number` | 0.2 |  |  |
+| `methbat_background_min_samples` | Minimum number of background cohort samples for methbat profile to flag a region. For the ASM comparison, the number of phased samples. | `integer` | 10 |  |  |
 | `methbat_male_label` | Label used for male samples in methbat profile. | `string` | MALE |  |  |
 | `methbat_female_label` | Label used for female samples in methbat profile. | `string` | FEMALE |  |  |
 | `modkit_modified_bases` | Modkit modified bases, separated by space. E.g. '5mC 5hmC' | `string` | 5mC |  |  |
@@ -241,7 +246,7 @@ Workflow options specific to genomic-medicine-sweden/nallo
 | `pbmm2_preset` | Preset to use for pbmm2. Supported arguments are HIFI, CCS, or SUBREAD. (accepted: `HIFI`\|`CCS`\|`SUBREAD`) | `string` | CCS |  |  |
 | `glnexus_config` | Glnexus config to use for merging gVCFs. If no file is provided, the default config `assets/glnexus_config_dp1.yml` will be used. | `string` | None |  |  |
 | `assembly_aligner` | Which aligner to use for assembly alignment. Supported arguments are mm2plus or minimap2. (accepted: `mm2plus`\|`minimap2`) | `string` | minimap2 |  |  |
-| `methbat_map` | Mapping file that can be used to filter and annotate the methbat output based on regions. | `string` |  |  |  |
+| `methylation_map` | Mapping file with `chrom`, `start`, `end` and `hgnc_id` columns; its other columns (e.g. gene, region type, region label) are added to the annotated methbat and modkit dmr tables at the same coordinates. | `string` |  |  |  |
 | `kivvi_preset` | Preset to use for Kivvi. Supported arguments are d4z4 or kiv2. (accepted: `d4z4`\|`kiv2`) | `string` | d4z4 |  |  |
 | `skip_kivvi` | Whether to skip running Kivvi. | `boolean` | False |  |  |
 | `paraphase_config` | Configuration file for Paraphase. | `string` | None |  |  |

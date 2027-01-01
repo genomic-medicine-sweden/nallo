@@ -53,7 +53,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     ch_hgnc_ids
     ch_samplesheet
     ch_cramino_regions
-    ch_methbat_map
+    ch_methylation_map
     ch_methylation_regions
     ch_modkit_call_regions
     ch_mosdepth_regions
@@ -176,7 +176,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
         ch_hgnc_ids,
         ch_samplesheet,
         ch_cramino_regions,
-        ch_methbat_map,
+        ch_methylation_map,
         ch_methylation_regions,
         ch_modkit_call_regions,
         ch_mosdepth_regions,
@@ -314,6 +314,9 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     kivvi_crai                          = NALLO.out.kivvi_crai                          // channel: [ val(meta), path(crai) ]
     kivvi_cram                          = NALLO.out.kivvi_cram                          // channel: [ val(meta), path(cram) ]
     methylation_family_annotated        = NALLO.out.methylation_family_annotated        // channel: [ val(meta), path(methylated_regions_by_family) ]
+    methylation_family_regions_bed      = NALLO.out.methylation_family_regions_bed      // channel: [ val(meta), path(bed.gz) ]
+    methylation_family_regions_index    = NALLO.out.methylation_family_regions_index    // channel: [ val(meta), path(tbi) ]
+    methylation_family_regions_tsv      = NALLO.out.methylation_family_regions_tsv      // channel: [ val(meta), path(tsv) ]
     methylation_methbat_combined_bed    = NALLO.out.methylation_methbat_combined_bed    // channel: [ val(meta), path(bed.gz) ]
     methylation_methbat_combined_bigwig = NALLO.out.methylation_methbat_combined_bigwig // channel: [ val(meta), path(combined.bw) ]
     methylation_methbat_combined_index  = NALLO.out.methylation_methbat_combined_index  // channel: [ val(meta), path(bed.gz.tbi) ]
@@ -328,6 +331,7 @@ workflow GENOMICMEDICINESWEDEN_NALLO {
     methylation_modkit_dmr              = NALLO.out.methylation_modkit_dmr              // channel: [ val(meta), path(bed) ]
     methylation_modkit_bigwig           = NALLO.out.methylation_modkit_bigwig           // channel: [ val(meta), path(bw) ]
     methylation_modkit_tbi              = NALLO.out.methylation_modkit_tbi              // channel: [ val(meta), path(bed.gz.tbi) ]
+    methylation_sample_asm              = NALLO.out.methylation_sample_asm              // channel: [ val(meta), path(tsv) ]
     mosdepth_global_dist                = NALLO.out.mosdepth_global_dist                // channel: [ val(meta), path(txt) ]
     mosdepth_per_base_d4                = NALLO.out.mosdepth_per_base_d4                // channel: [ val(meta), path(d4) ]
     mosdepth_regions_bed                = NALLO.out.mosdepth_regions_bed                // channel: [ val(meta), path(bed.gz)     ]
@@ -437,7 +441,7 @@ workflow {
         params.gens_panel_of_normals_female,
         params.gens_panel_of_normals_male,
         params.input,
-        params.methbat_map,
+        params.methylation_map,
         params.methylation_regions,
         params.methylation_callers,
         params.mitochondrial_caller,
@@ -514,7 +518,7 @@ workflow {
             : channel.value([[id: 'hgnc_ids'], []]),
         PIPELINE_INITIALISATION.out.samplesheet,
         createReferenceChannelFromPath(params.cramino_regions, channel.value([[], []])),
-        createReferenceChannelFromPath(params.methbat_map),
+        createReferenceChannelFromPath(params.methylation_map),
         createReferenceChannelFromPath(params.methylation_regions),
         createReferenceChannelFromPath(params.modkit_call_regions, channel.value([[], []])),
         createReferenceChannelFromPath(params.mosdepth_regions, channel.value([[], []])),
@@ -662,6 +666,10 @@ workflow {
         .mix(GENOMICMEDICINESWEDEN_NALLO.out.kivvi_cram)
         .mix(GENOMICMEDICINESWEDEN_NALLO.out.kivvi_crai)
 
+    ch_methylation_family_regions = GENOMICMEDICINESWEDEN_NALLO.out.methylation_family_regions_tsv
+        .mix(GENOMICMEDICINESWEDEN_NALLO.out.methylation_family_regions_bed)
+        .mix(GENOMICMEDICINESWEDEN_NALLO.out.methylation_family_regions_index)
+
     ch_methylation_pileup = GENOMICMEDICINESWEDEN_NALLO.out.methylation_methbat_combined_bed
         .mix(GENOMICMEDICINESWEDEN_NALLO.out.methylation_methbat_combined_index)
         .mix(GENOMICMEDICINESWEDEN_NALLO.out.methylation_methbat_hap1_bed)
@@ -767,7 +775,9 @@ workflow {
     chromograph_plots              = GENOMICMEDICINESWEDEN_NALLO.out.chromograph_plots             // channel: [ val(meta), path(png) ]
     gens                           = ch_gens                                                       // channel: [ val(meta), path(baf/cov.bed.gz), path(baf/cov.bed.gz.tbi) ]
     kivvi                          = ch_kivvi                                                      // channel: [ val(meta), path(vcf/svg/json/bam.bai) ]
+    methylation_asm_sample         = GENOMICMEDICINESWEDEN_NALLO.out.methylation_sample_asm        // channel: [ val(meta), path(tsv) ]
     methylation_family_annotated   = GENOMICMEDICINESWEDEN_NALLO.out.methylation_family_annotated  // channel: [ val(meta), path(methylated_regions_by_family) ]
+    methylation_family_regions     = ch_methylation_family_regions                                 // channel: [ val(meta), path(tsv/bed.gz/bed.gz.tbi) ]
     methylation_methbat_profiles   = GENOMICMEDICINESWEDEN_NALLO.out.methylation_methbat_profiles  // channel: [ val(meta), path(region_profile) ]
     methylation_modkit_dmr         = GENOMICMEDICINESWEDEN_NALLO.out.methylation_modkit_dmr        // channel: [ val(meta), path(bed) ]
     methylation_pileup             = ch_methylation_pileup                                         // channel: [ val(meta), path(combined.bed.gz/combined.bed.gz.tbi/hap1.bed.gz/hap1.bed.gz.tbi/hap2.bed.gz/hap2.bed.gz.tbi/bed.gz/bed.gz.tbi) ]
@@ -854,8 +864,14 @@ output {
     kivvi {
         path { meta, _file -> "kivvi/${meta.id}/" }
     }
+    methylation_asm_sample {
+        path { meta, _table -> "methylation/asm/sample/${meta.id}/" }
+    }
     methylation_family_annotated {
         path { meta, _methylated_regions -> "methylation/profile/family/${meta.id}/" }
+    }
+    methylation_family_regions {
+        path { meta, _regions -> "methylation/asm/family/${meta.id}/" }
     }
     methylation_methbat_profiles {
         path { meta, _region_profile -> "methylation/profile/sample/${meta.id}/" }

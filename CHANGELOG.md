@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- [#1424](https://github.com/genomic-medicine-sweden/nallo/pull/1424) - Added a per-sample allele-specific methylation table (`{sample}_methylation_asm.tsv`) and a family region report (`{family}_methylation_regions.tsv` and `.bed.gz`) with nf-core `methall/asm` and `methall/report`, for methbat and modkit
+- [#1424](https://github.com/genomic-medicine-sweden/nallo/pull/1424) - Added `--methylation_asm_min_delta`, `--methylation_asm_min_cov`, `--methbat_background_min_zscore`, `--methbat_background_min_delta` and `--methbat_background_min_samples`
+- [#1426](https://github.com/genomic-medicine-sweden/nallo/pull/1426) - Added the phase block of each region (`block`, `ps`) to the per-sample allele-specific methylation table
+- [#1426](https://github.com/genomic-medicine-sweden/nallo/pull/1426) - Added allele-specific methylation (`METHYL_*` fields) to the annotated family SNV and SV VCFs with nf-core `methall/annotatevcf`
+
 ### Changed
 
 - [#1419](https://github.com/genomic-medicine-sweden/nallo/pull/1419) - Updated nf-core `cramino` modules to 2.1.0
+- [#1424](https://github.com/genomic-medicine-sweden/nallo/pull/1424) - Changed `--methylation_callers` to fail at start-up when the caller does not match `--preset` (methbat for PacBio, modkit for ONT)
 
 ### Removed
 
@@ -17,8 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Parameters
 
-| Old parameter | New parameter |
-| ------------- | ------------- |
+| Old parameter | New parameter                      |
+| ------------- | ---------------------------------- |
+|               | `--methylation_asm_min_delta`      |
+|               | `--methylation_asm_min_cov`        |
+|               | `--methbat_background_min_zscore`  |
+|               | `--methbat_background_min_delta`   |
+|               | `--methbat_background_min_samples` |
 
 ## 0.14.0dev - [XXXX-XX-XX]
 
@@ -30,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1363](https://github.com/genomic-medicine-sweden/nallo/pull/1363) - Added `splitubam_compression_level` parameter.
 - [#1374](https://github.com/genomic-medicine-sweden/nallo/pull/1374) - Added `--vep_cache_merged` (default `true`) to add `--merged` to VEP for a merged Ensembl/RefSeq VEP cache; set it to `false` for a non-merged cache
 - [#1383](https://github.com/genomic-medicine-sweden/nallo/pull/1383) - Added a workflow, run on Tuesdays and Fridays, that uses [nf-module-updater](https://github.com/genomic-medicine-sweden/nf-module-updater) to open one PR per tool for outdated nf-core modules, with regenerated container configs, nf-test snapshots and a CHANGELOG line
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Added a per-family annotated table for modkit dmr results (`{family}_modkit_dmr_annotated.tsv`), in the same layout as the methbat table
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Added start-up checks of the `--methylation_regions` and `--methylation_map` file contents
 
 ### Changed
 
@@ -72,8 +85,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1400](https://github.com/genomic-medicine-sweden/nallo/pull/1400) - Updated nf-core `sentieon` modules
 - [#1411](https://github.com/genomic-medicine-sweden/nallo/pull/1411) - Updated nf-core `trgt` modules
 - [#1403](https://github.com/genomic-medicine-sweden/nallo/pull/1403) - Updated nf-core `somalier` modules
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed methbat and modkit dmr to measure each region of `--methylation_regions` once (named `chrom:start-end`); the annotated tables have one row per `--methylation_map` row at the same coordinates, with all its columns
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Changed `--methylation_map` to be required for methylation annotation with any methylation caller
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Replaced the `gawk` and `csvtk` steps of `ANNOTATE_METHYLATION` with nf-core module `methall/annotate`
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Renamed `--methbat_map` to `--methylation_map`, used by both methbat and modkit
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Updated commit hash for test dataset paths, with `reference/methbat_map.tsv` and `reference/methbat_regions.tsv` renamed to `methylation_map.tsv` and `methylation_regions.tsv`
 
 ### Removed
+
+- [#1340](https://github.com/genomic-medicine-sweden/nallo/pull/1340) - Removed region labels (`cpg_label`, `HGNC:NA` filtering) from methylation annotation; labels now come from `--methylation_map` columns
 
 ### Fixed
 
@@ -85,6 +105,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | Old parameter        | New parameter                   |
 | -------------------- | ------------------------------- |
 | `--methbat_regions`  | `--methylation_regions`         |
+| `--methbat_map`      | `--methylation_map`             |
 |                      | `--vep_buffer_size_snv`         |
 |                      | `--vep_buffer_size_sv`          |
 |                      | `--splitubam_compression_level` |
@@ -93,13 +114,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Module updates
 
-| Tool          | Old version | New version |
-| ------------- | ----------- | ----------- |
-| modkit/dmr    |             | 0.6.4       |
-| csvtk/concat  | 0.37.0      | 0.39.0      |
-| csvtk/join    | 0.37.0      | 0.39.0      |
-| csvtk/mutate2 | 0.37.0      | 0.39.0      |
-| csvtk/sort    | 0.37.0      | 0.39.0      |
+| Tool             | Old version | New version |
+| ---------------- | ----------- | ----------- |
+| modkit/dmr       |             | 0.6.4       |
+| csvtk/concat     | 0.37.0      |             |
+| csvtk/join       | 0.37.0      |             |
+| csvtk/mutate2    | 0.37.0      |             |
+| csvtk/sort       | 0.37.0      |             |
+| methall/regions  |             | 0.1.0       |
+| methall/annotate |             | 0.1.0       |
 
 ## 0.13.1 - [2026-12-22]
 
