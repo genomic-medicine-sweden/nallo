@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#1424](https://github.com/genomic-medicine-sweden/nallo/pull/1424) - Added a per-sample allele-specific methylation table (`{sample}_methylation_asm.tsv`) and a family region report (`{family}_methylation_regions.tsv` and `.bed.gz`) with nf-core `methall/asm` and `methall/report`, for methbat and modkit
 - [#1424](https://github.com/genomic-medicine-sweden/nallo/pull/1424) - Added `--methylation_asm_min_delta`, `--methylation_asm_min_cov`, `--methbat_background_min_zscore`, `--methbat_background_min_delta` and `--methbat_background_min_samples`
-- [#PRNUM](https://github.com/genomic-medicine-sweden/nallo/pull/PRNUM) - Added the phase block of each region (`block`, `ps`) to the per-sample allele-specific methylation table
-- [#PRNUM](https://github.com/genomic-medicine-sweden/nallo/pull/PRNUM) - Added allele-specific methylation (`METHYL_*` fields) to the annotated family SNV and SV VCFs with nf-core `methall/annotatevcf`
+- [#1426](https://github.com/genomic-medicine-sweden/nallo/pull/1426) - Added the phase block of each region (`block`, `ps`) to the per-sample allele-specific methylation table
+- [#1426](https://github.com/genomic-medicine-sweden/nallo/pull/1426) - Added allele-specific methylation (`METHYL_*` fields) to the annotated family SNV and SV VCFs with nf-core `methall/annotatevcf`
 
 ### Changed
 
