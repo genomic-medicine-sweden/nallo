@@ -1,7 +1,7 @@
 {
     "samplesheet_ont_bam | bam entry_point | ONT singleton": {
         "content": [
-            162,
+            174,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -134,6 +134,10 @@
                     "xz": "5.8.3"
                 },
                 "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_ANNOTATEVCF": {
+                    "bgzip": 1.25,
                     "methall": "0.1.0"
                 },
                 "METHALL_ASM": {
@@ -741,7 +745,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-31T12:27:57.29550316",
+        "timestamp": "2027-01-01T11:36:43.132716957",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

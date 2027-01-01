@@ -1,7 +1,7 @@
 {
     "stub | bam entry_point | Revio trio": {
         "content": [
-            357,
+            373,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -160,6 +160,10 @@
                     "longphase": "2.1.1"
                 },
                 "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_ANNOTATEVCF": {
+                    "bgzip": 1.25,
                     "methall": "0.1.0"
                 },
                 "METHALL_ASM": {
@@ -772,7 +776,7 @@
                 "visualization_tracks/HG004/HG004_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-31T12:33:43.340622862",
+        "timestamp": "2027-01-01T11:42:55.383764555",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

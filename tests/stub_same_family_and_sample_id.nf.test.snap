@@ -1,7 +1,7 @@
 {
     "Test family id same as sample id": {
         "content": [
-            196,
+            208,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -158,6 +158,10 @@
                     "longphase": "2.1.1"
                 },
                 "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_ANNOTATEVCF": {
+                    "bgzip": 1.25,
                     "methall": "0.1.0"
                 },
                 "METHALL_ASM": {
@@ -539,7 +543,7 @@
                 "visualization_tracks/HG002_Revio/HG002_Revio_pbcpgtools.hap2.bw"
             ]
         ],
-        "timestamp": "2026-12-31T12:40:03.220821193",
+        "timestamp": "2027-01-01T11:46:34.951289967",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

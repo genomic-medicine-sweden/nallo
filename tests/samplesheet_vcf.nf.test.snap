@@ -1,7 +1,7 @@
 {
     "samplesheet_vcf | vcf entry_point | Revio trio": {
         "content": [
-            231,
+            243,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -119,6 +119,10 @@
                     "longphase": "2.1.1"
                 },
                 "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_ANNOTATEVCF": {
+                    "bgzip": 1.25,
                     "methall": "0.1.0"
                 },
                 "METHALL_ASM": {
@@ -1123,7 +1127,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-31T12:32:17.394875825",
+        "timestamp": "2027-01-01T11:41:27.141953288",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

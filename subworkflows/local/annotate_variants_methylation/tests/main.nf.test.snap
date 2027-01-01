@@ -1,0 +1,226 @@
+{
+    "snvs and svs - trio, single sample and family without asm tables - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "FAM_NO_ASM_region",
+                        "family_id": "FAM_NO_ASM",
+                        "variant_type": "snv"
+                    },
+                    "FAM_NO_ASM_region_snv_methylation.vcf.gz"
+                ],
+                [
+                    {
+                        "id": "FAM_NO_ASM",
+                        "family_id": "FAM_NO_ASM",
+                        "variant_type": "sv"
+                    },
+                    "FAM_NO_ASM_sv_methylation.vcf.gz"
+                ],
+                [
+                    {
+                        "id": "FAM_SINGLE_region",
+                        "family_id": "FAM_SINGLE",
+                        "variant_type": "snv"
+                    },
+                    "FAM_SINGLE_region_snv_methylation.vcf.gz"
+                ],
+                [
+                    {
+                        "id": "FAM_SINGLE",
+                        "family_id": "FAM_SINGLE",
+                        "variant_type": "sv"
+                    },
+                    "FAM_SINGLE_sv_methylation.vcf.gz"
+                ],
+                [
+                    {
+                        "id": "FAM_region",
+                        "family_id": "FAM",
+                        "variant_type": "snv"
+                    },
+                    "FAM_region_snv_methylation.vcf.gz"
+                ],
+                [
+                    {
+                        "id": "FAM",
+                        "family_id": "FAM",
+                        "variant_type": "sv"
+                    },
+                    "FAM_sv_methylation.vcf.gz"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "FAM_NO_ASM_region",
+                        "family_id": "FAM_NO_ASM",
+                        "variant_type": "snv"
+                    },
+                    "FAM_NO_ASM_region_snv_methylation.vcf.gz.tbi"
+                ],
+                [
+                    {
+                        "id": "FAM_NO_ASM",
+                        "family_id": "FAM_NO_ASM",
+                        "variant_type": "sv"
+                    },
+                    "FAM_NO_ASM_sv_methylation.vcf.gz.tbi"
+                ],
+                [
+                    {
+                        "id": "FAM_SINGLE_region",
+                        "family_id": "FAM_SINGLE",
+                        "variant_type": "snv"
+                    },
+                    "FAM_SINGLE_region_snv_methylation.vcf.gz.tbi"
+                ],
+                [
+                    {
+                        "id": "FAM_SINGLE",
+                        "family_id": "FAM_SINGLE",
+                        "variant_type": "sv"
+                    },
+                    "FAM_SINGLE_sv_methylation.vcf.gz.tbi"
+                ],
+                [
+                    {
+                        "id": "FAM_region",
+                        "family_id": "FAM",
+                        "variant_type": "snv"
+                    },
+                    "FAM_region_snv_methylation.vcf.gz.tbi"
+                ],
+                [
+                    {
+                        "id": "FAM",
+                        "family_id": "FAM",
+                        "variant_type": "sv"
+                    },
+                    "FAM_sv_methylation.vcf.gz.tbi"
+                ]
+            ]
+        ],
+        "timestamp": "2027-01-01T11:25:50.710312349",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    },
+    "snvs and svs - trio, single sample and family without asm tables": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "FAM_NO_ASM_region",
+                        "family_id": "FAM_NO_ASM",
+                        "variant_type": "snv"
+                    },
+                    "FAM_NO_ASM_region_snv_methylation.vcf.gz",
+                    "c79af0a291014c771d3dfe546fb3d7cf"
+                ],
+                [
+                    {
+                        "id": "FAM_NO_ASM",
+                        "family_id": "FAM_NO_ASM",
+                        "variant_type": "sv"
+                    },
+                    "FAM_NO_ASM_sv_methylation.vcf.gz",
+                    "ec9adcb778415caed2ae9ecd64b9957c"
+                ],
+                [
+                    {
+                        "id": "FAM_SINGLE_region",
+                        "family_id": "FAM_SINGLE",
+                        "variant_type": "snv"
+                    },
+                    "FAM_SINGLE_region_snv_methylation.vcf.gz",
+                    "43a5d688906b320d0c055b831c1a980f"
+                ],
+                [
+                    {
+                        "id": "FAM_SINGLE",
+                        "family_id": "FAM_SINGLE",
+                        "variant_type": "sv"
+                    },
+                    "FAM_SINGLE_sv_methylation.vcf.gz",
+                    "7bfc4be31986b33858775ec1049c3882"
+                ],
+                [
+                    {
+                        "id": "FAM_region",
+                        "family_id": "FAM",
+                        "variant_type": "snv"
+                    },
+                    "FAM_region_snv_methylation.vcf.gz",
+                    "65a4b258ff4bf7fac18b6bb74b3d7087"
+                ],
+                [
+                    {
+                        "id": "FAM",
+                        "family_id": "FAM",
+                        "variant_type": "sv"
+                    },
+                    "FAM_sv_methylation.vcf.gz",
+                    "b5caa3e46e8bd843976fafaaae3aa0d2"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "FAM_NO_ASM_region",
+                        "family_id": "FAM_NO_ASM",
+                        "variant_type": "snv"
+                    },
+                    "FAM_NO_ASM_region_snv_methylation.vcf.gz.tbi"
+                ],
+                [
+                    {
+                        "id": "FAM_NO_ASM",
+                        "family_id": "FAM_NO_ASM",
+                        "variant_type": "sv"
+                    },
+                    "FAM_NO_ASM_sv_methylation.vcf.gz.tbi"
+                ],
+                [
+                    {
+                        "id": "FAM_SINGLE_region",
+                        "family_id": "FAM_SINGLE",
+                        "variant_type": "snv"
+                    },
+                    "FAM_SINGLE_region_snv_methylation.vcf.gz.tbi"
+                ],
+                [
+                    {
+                        "id": "FAM_SINGLE",
+                        "family_id": "FAM_SINGLE",
+                        "variant_type": "sv"
+                    },
+                    "FAM_SINGLE_sv_methylation.vcf.gz.tbi"
+                ],
+                [
+                    {
+                        "id": "FAM_region",
+                        "family_id": "FAM",
+                        "variant_type": "snv"
+                    },
+                    "FAM_region_snv_methylation.vcf.gz.tbi"
+                ],
+                [
+                    {
+                        "id": "FAM",
+                        "family_id": "FAM",
+                        "variant_type": "sv"
+                    },
+                    "FAM_sv_methylation.vcf.gz.tbi"
+                ]
+            ]
+        ],
+        "timestamp": "2027-01-01T11:25:40.78770549",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    }
+}

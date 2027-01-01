@@ -1,7 +1,7 @@
 {
     "test profile": {
         "content": [
-            240,
+            256,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -169,6 +169,10 @@
                     "longphase": "2.1.1"
                 },
                 "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_ANNOTATEVCF": {
+                    "bgzip": 1.25,
                     "methall": "0.1.0"
                 },
                 "METHALL_ASM": {
@@ -907,7 +911,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-31T12:21:03.608744614",
+        "timestamp": "2027-01-01T11:30:24.398303537",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

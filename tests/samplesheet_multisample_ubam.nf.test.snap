@@ -1,7 +1,7 @@
 {
     "samplesheet_multisample_ubam | --sv_callers sniffles1,debreak --sv_callers_to_run sniffles,sniffles1,debreak --phaser whatshap": {
         "content": [
-            421,
+            437,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -160,6 +160,10 @@
                     "kivvi": "1.1.0"
                 },
                 "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_ANNOTATEVCF": {
+                    "bgzip": 1.25,
                     "methall": "0.1.0"
                 },
                 "METHALL_ASM": {
@@ -1380,7 +1384,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-31T12:23:57.931908976",
+        "timestamp": "2027-01-01T11:32:37.601307061",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -1388,7 +1392,7 @@
     },
     "samplesheet_multisample_ubam": {
         "content": [
-            433,
+            449,
             {
                 "BCFTOOLS_CONCAT": {
                     "bcftools": 1.25
@@ -1553,6 +1557,10 @@
                     "kivvi": "1.1.0"
                 },
                 "METHALL_ANNOTATE": {
+                    "methall": "0.1.0"
+                },
+                "METHALL_ANNOTATEVCF": {
+                    "bgzip": 1.25,
                     "methall": "0.1.0"
                 },
                 "METHALL_ASM": {
@@ -2803,7 +2811,7 @@
                 
             ]
         ],
-        "timestamp": "2026-12-31T12:26:21.620527087",
+        "timestamp": "2027-01-01T11:35:06.31765856",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
