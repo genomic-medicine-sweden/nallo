@@ -51,7 +51,7 @@ nextflow_pipeline {
         }
     }
 
-    test("ONT_R10 preset adds methylation to annotated variants without ranking") {
+    test("ONT_R10 preset keeps annotated variants of families without methylation values") {
         options "-stub"
 
         when {
@@ -86,7 +86,9 @@ nextflow_pipeline {
             def annotated_vcfs = getAllFilesFromDir(params.outdir, relative: true, include: ['{snvs,svs}/family/**/*_annotated_*.vcf.gz*'])
             assertAll(
                 { assert workflow.success },
-                { assert versions.containsKey('METHALL_ANNOTATEVCF') },
+                // The modkit stub has no haplotypes, so no family has methylation values
+                { assert !versions.containsKey('METHALL_ANNOTATEVCF') },
+                { assert annotated_vcfs.size() == 16 },                 // 2 families, SNVs and SVs, clinical and research, with index
                 { assert !versions.containsKey('GENMOD_SCORE') },       // not ranked
                 { assert snapshot(
                     workflow.trace.succeeded().size(),
