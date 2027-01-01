@@ -1,0 +1,116 @@
+nextflow_workflow {
+
+    name "Test Workflow ANNOTATE_VARIANTS_METHYLATION"
+    script "../main.nf"
+    config "./nextflow.config"
+    workflow "ANNOTATE_VARIANTS_METHYLATION"
+
+    // Trio FAM, and FAM_SINGLE with only HG002. FAM_NO_ASM has no methylation values
+    setup {
+        run("ANNOTATE_METHYLATION") {
+            script "../../annotate_methylation/main.nf"
+            workflow {
+                """
+                input[0] = channel.of(
+                    [ [ id:'HG002', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG002_methbat_profile.tsv', checkIfExists: true) ],
+                    [ [ id:'HG003', family_id:'FAM', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG003_methbat_profile.tsv', checkIfExists: true) ],
+                    [ [ id:'HG004', family_id:'FAM', sex:2 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG004_methbat_profile.tsv', checkIfExists: true) ],
+                    [ [ id:'HG002', family_id:'FAM_SINGLE', sex:1 ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/tsv/HG002_methbat_profile.tsv', checkIfExists: true) ]
+                )
+                input[1] = channel.empty()
+                input[2] = channel.empty()
+                input[3] = channel.of([ [ id:'methylation_map' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/tsv/methylation_map_small.tsv', checkIfExists: true) ])
+                input[4] = channel.of([ [ id:'par_regions' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/GRCh38_par.bed', checkIfExists: true) ])
+                input[5] = channel.of('FAM', 'FAM_SINGLE', 'FAM_NO_ASM').map { family -> [ [ id:family ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ] }
+                input[6] = channel.of('FAM', 'FAM_SINGLE', 'FAM_NO_ASM').map { family -> [ [ id:family ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ] }
+                """
+            }
+        }
+    }
+
+    test("snvs and svs - trio, single sample and family without asm tables") {
+
+        when {
+            workflow {
+                """
+                ch_families = channel.of('FAM', 'FAM_SINGLE', 'FAM_NO_ASM')
+                input[0] = ch_families
+                    .map { family -> [ [ id:family + '_region', family_id:family, variant_type:'snv' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ] }
+                    .mix(ch_families.map { family -> [ [ id:family, family_id:family, variant_type:'sv' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_svs.vcf.gz', checkIfExists: true) ] })
+                input[1] = ANNOTATE_METHYLATION.out.sample_asm
+                input[2] = ANNOTATE_METHYLATION.out.family_regions_tsv
+                input[3] = ch_families.map { family -> [ [ id:family ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ] }
+                """
+            }
+        }
+
+        then {
+            // Records, records with a linked region, and records with METHYL_ALLELE M or U per sample
+            def counts = workflow.out.vcf.collectEntries { meta, vcf ->
+                def lines = path(vcf).linesGzip
+                def records = lines.findAll { line -> !line.startsWith('#') }.collect { line -> line.split('\t') as List }
+                def alleles = [9, 10, 11].collect { column ->
+                    records.count { record ->
+                        def index = record[8].tokenize(':').indexOf('METHYL_ALLELE')
+                        index >= 0 && record[column].tokenize(':')[index] in ['M', 'U']
+                    }
+                }
+                [ meta.id, [ records.size(), records.count { record -> record[7].contains('METHYL_REGION=') }, alleles ] ]
+            }
+            // Records per family pattern, from the report of the family
+            def patterns = workflow.out.vcf.collectEntries { meta, vcf ->
+                def values = path(vcf).linesGzip.collect { line -> line.startsWith('#') ? null : (line =~ /METHYL_PATTERN=([^;\t]+)/) }.findAll { match -> match }.collect { match -> match[0][1] }
+                [ meta.id, values.countBy { value -> value }.sort() ]
+            }
+            def headers = workflow.out.vcf.collectEntries { meta, vcf ->
+                [ meta.id, path(vcf).linesGzip.count { line -> line.contains('=<ID=METHYL_') } ]
+            }
+            assertAll(
+                { assert workflow.success },
+                { assert counts == [
+                    FAM: [67, 15, [0, 0, 0]],
+                    FAM_region: [726, 279, [77, 30, 45]],
+                    FAM_SINGLE: [67, 15, [0, 0, 0]],
+                    FAM_SINGLE_region: [726, 279, [77, 0, 0]],
+                    FAM_NO_ASM: [67, 0, [0, 0, 0]],
+                    FAM_NO_ASM_region: [726, 0, [0, 0, 0]],
+                ] },
+                { assert patterns.FAM_region == ['.': 114, affected_only: 34, all_members: 71, incomplete: 52, mixed: 8] },
+                { assert patterns.FAM_SINGLE_region == ['.': 279] },
+                { assert headers == [FAM: 8, FAM_region: 8, FAM_SINGLE: 8, FAM_SINGLE_region: 8, FAM_NO_ASM: 0, FAM_NO_ASM_region: 0] },
+                { assert snapshot(
+                    workflow.out.vcf.collect { meta, vcf -> [ meta, file(vcf).name, path(vcf).linesGzip.join('\n').md5() ] }.sort { entry -> entry[1] },
+                    workflow.out.tbi.collect { meta, tbi -> [ meta, file(tbi).name ] }.sort { entry -> entry[1] }
+                ).match() }
+            )
+        }
+    }
+
+    test("snvs and svs - trio, single sample and family without asm tables - stub") {
+        options '-stub'
+
+        when {
+            workflow {
+                """
+                ch_families = channel.of('FAM', 'FAM_SINGLE', 'FAM_NO_ASM')
+                input[0] = ch_families
+                    .map { family -> [ [ id:family + '_region', family_id:family, variant_type:'snv' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_snvs_phased.vcf.gz', checkIfExists: true) ] }
+                    .mix(ch_families.map { family -> [ [ id:family, family_id:family, variant_type:'sv' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004_svs.vcf.gz', checkIfExists: true) ] })
+                input[1] = ANNOTATE_METHYLATION.out.sample_asm
+                input[2] = ANNOTATE_METHYLATION.out.family_regions_tsv
+                input[3] = ch_families.map { family -> [ [ id:family ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/pacbio/vcf/HG002_HG003_HG004.ped', checkIfExists: true) ] }
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(
+                    workflow.out.vcf.collect { meta, vcf -> [ meta, file(vcf).name ] }.sort { entry -> entry[1] },
+                    workflow.out.tbi.collect { meta, tbi -> [ meta, file(tbi).name ] }.sort { entry -> entry[1] }
+                ).match() }
+            )
+        }
+    }
+}

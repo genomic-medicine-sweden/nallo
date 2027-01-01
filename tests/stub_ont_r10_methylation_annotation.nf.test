@@ -51,6 +51,52 @@ nextflow_pipeline {
         }
     }
 
+    test("ONT_R10 preset adds methylation to annotated variants without ranking") {
+        options "-stub"
+
+        when {
+            params {
+                pipelines_testdata_base_path = 'https://raw.githubusercontent.com/aksenia/test-datasets/ab533755a618b57b91e0fe758e1968699be17ad5/'
+                input                        = "$projectDir/assets/samplesheet_multisample_ont_ubam.csv"
+                outdir                       = "$outputDir"
+                preset                       = "ONT_R10"
+                phaser                       = "whatshap"
+                sv_callers                   = "sniffles,debreak"
+                sv_callers_to_run            = "sniffles,debreak"
+                // Null out params with exists:true that are not needed for this test
+                sv_call_regions              = null
+                gens_panel_of_normals_female = null
+                gens_panel_of_normals_male   = null
+                // Skip steps irrelevant to methylation annotation
+                skip_genome_assembly         = true
+                skip_portello                = true
+                skip_annotate_paralogs       = true
+                skip_call_paralogs           = true
+                skip_chromograph             = true
+                skip_peddy                   = true
+                skip_prepare_gens_input      = true
+                skip_rank_variants           = true
+                skip_repeat_annotation       = true
+            }
+        }
+
+        then {
+            def versions = removeNextflowVersion("$outputDir/pipeline_info/nallo_software_mqc_versions.yml")
+            // Annotated family SNV and SV VCFs, and their indexes
+            def annotated_vcfs = getAllFilesFromDir(params.outdir, relative: true, include: ['{snvs,svs}/family/**/*_annotated_*.vcf.gz*'])
+            assertAll(
+                { assert workflow.success },
+                { assert versions.containsKey('METHALL_ANNOTATEVCF') },
+                { assert !versions.containsKey('GENMOD_SCORE') },       // not ranked
+                { assert snapshot(
+                    workflow.trace.succeeded().size(),
+                    versions,
+                    annotated_vcfs,
+                ).match() }
+            )
+        }
+    }
+
     test("ONT_R10 preset without methylation_regions fails with informative error") {
         options "-stub"
 

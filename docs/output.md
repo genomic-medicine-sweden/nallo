@@ -76,6 +76,21 @@ This document describes the pipeline output files and the tools used to generate
 
 `family_pattern` is `all_members`, `affected_only`, `unaffected_only`, `mixed`, `incomplete` (a sample with `low_cov`) or `.` (no ASM, or fewer than two samples to compare). `affected_only` requires that the difference in every unaffected member is below half of the threshold.
 
+The annotated family SNV and SV VCFs (see [SNVs](#snvs) and [SVs](#svs-and-cnvs)) link each variant to these regions, by position or by the gene (`HGNC_ID`) that VEP assigns to it:
+
+| Field                               | Description                                                                                                                             |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `INFO/METHYL_REGION`                | Linked regions, as `symbol\|type\|chrom:start-end`                                                                                      |
+| `INFO/METHYL_LINK`                  | `position`, `gene` or `position&gene` for each region                                                                                   |
+| `INFO/METHYL_ASM_DELTA`             | Largest haplotype difference of the affected samples over the linked regions with ASM                                                   |
+| `INFO/METHYL_OTHER_ALLELE_SILENCED` | 1 if `METHYL_ALLELE` is `U` in an affected sample, else 0                                                                               |
+| `INFO/METHYL_BACKGROUND`            | `background_class` of the linked regions in the affected samples                                                                        |
+| `INFO/METHYL_PATTERN`               | `family_pattern` of the region behind `INFO/METHYL_ASM_DELTA`                                                                           |
+| `FORMAT/METHYL_ASM_DELTA`           | Largest haplotype difference of the sample over the linked regions with ASM                                                             |
+| `FORMAT/METHYL_ALLELE`              | ALT allele on the more (`M`) or less (`U`) methylated haplotype, for phased heterozygous variants in the same phase block as the region |
+
+Variants without a linked region have none of these fields. Mitochondrial variants never have an ASM value, as they are not phased. A family without ASM tables, for example when no reads could be phased, keeps its VCFs without the fields.
+
 modkit leaves out regions without calls on one of the haplotypes. These have no row in the sample table and are `low_cov` in the family report, which includes chromosome X and Y regions outside the PAR in males.
 
 ## MultiQC

@@ -13,6 +13,7 @@ include { ANNOTATE_PARALOGS                                      } from '../subw
 include { ANNOTATE_REPEAT_EXPANSIONS                             } from '../subworkflows/local/annotate_repeat_expansions'
 include { ANNOTATE_SNVS                                          } from '../subworkflows/local/annotate_snvs'
 include { ANNOTATE_SVS                                           } from '../subworkflows/local/annotate_svs'
+include { ANNOTATE_VARIANTS_METHYLATION                          } from '../subworkflows/local/annotate_variants_methylation'
 include { CONVERT_INPUT_FILES as CONVERT_INPUT_FASTQS            } from '../subworkflows/local/convert_input_files'
 include { CONVERT_INPUT_FILES as CONVERT_INPUT_BAMS              } from '../subworkflows/local/convert_input_files'
 include { CHROMOGRAPH                                            } from '../subworkflows/local/chromograph'
@@ -973,6 +974,9 @@ workflow NALLO {
         ch_sv_index_for_annotation = val_skip_sv_calling ? channel.empty() : ch_merge_svs_family_tbi
     }
 
+    ch_snvs_per_family_annotated_vcf_tbi = channel.empty()
+    ch_svs_per_family_annotated_vcf_tbi = channel.empty()
+
     // Annotate SNVs
     if (!val_skip_snv_annotation) {
 
@@ -1160,6 +1164,10 @@ workflow NALLO {
             ch_ann_csq_svs_in,
             ch_variant_consequences_svs,
         )
+
+        ch_svs_per_family_annotated_vcf_tbi = ANN_CSQ_PLI_SVS.out.vcf
+            .join(ANN_CSQ_PLI_SVS.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+            .map { meta, vcf, tbi -> [meta + [family_id: meta.id], vcf, tbi] }
     }
 
     //
@@ -1203,6 +1211,24 @@ workflow NALLO {
             SOMALIER_PED_FAMILY.out.ped,
             PHASING.out.phased_family_snvs,
         )
+
+        // Add allele-specific methylation to the annotated SNVs and SVs, before ranking
+        ANNOTATE_VARIANTS_METHYLATION(
+            ch_snvs_per_family_annotated_vcf_tbi.map { meta, vcf, _tbi -> [meta + [variant_type: 'snv'], vcf] }.mix(ch_svs_per_family_annotated_vcf_tbi.map { meta, vcf, _tbi -> [meta + [variant_type: 'sv'], vcf] }),
+            ANNOTATE_METHYLATION.out.sample_asm,
+            ANNOTATE_METHYLATION.out.family_regions_tsv,
+            SOMALIER_PED_FAMILY.out.ped,
+        )
+
+        ch_variants_methylation = ANNOTATE_VARIANTS_METHYLATION.out.vcf
+            .join(ANNOTATE_VARIANTS_METHYLATION.out.tbi, failOnMismatch: true, failOnDuplicate: true)
+            .branch { meta, _vcf, _tbi ->
+                snvs: meta.variant_type == 'snv'
+                svs: meta.variant_type == 'sv'
+            }
+
+        ch_snvs_per_family_annotated_vcf_tbi = ch_variants_methylation.snvs
+        ch_svs_per_family_annotated_vcf_tbi = ch_variants_methylation.svs
     }
 
     /*
@@ -1212,11 +1238,15 @@ workflow NALLO {
      */
     if (!val_skip_rank_variants) {
 
-        ch_snvs_vcf_nuclear = ANN_CSQ_PLI_SNV.out.vcf.filter { meta, _vcf -> meta.genome != 'mitochondrial' }
-        ch_snvs_vcf_mito = ANN_CSQ_PLI_SNV.out.vcf.filter { meta, _vcf -> meta.genome == 'mitochondrial' }
+        ch_snvs_vcf = ch_snvs_per_family_annotated_vcf_tbi.branch { meta, vcf, _tbi ->
+            mitochondrial: meta.genome == 'mitochondrial'
+            return [meta, vcf]
+            nuclear: true
+            return [meta, vcf]
+        }
 
         ch_snvs_to_rank = buildRankVariantsInputChannel(
-            ch_snvs_vcf_nuclear,
+            ch_snvs_vcf.nuclear,
             SOMALIER_PED_FAMILY.out.ped,
             'snv',
             ch_genmod_score_config_snvs,
@@ -1226,7 +1256,7 @@ workflow NALLO {
         if (!val_skip_mitochondrial_calling) {
             ch_snvs_to_rank = ch_snvs_to_rank.mix(
                 buildRankVariantsInputChannel(
-                    ch_snvs_vcf_mito,
+                    ch_snvs_vcf.mitochondrial,
                     SOMALIER_PED_FAMILY.out.ped,
                     'snv',
                     ch_genmod_score_config_snvs_mito,
@@ -1236,7 +1266,7 @@ workflow NALLO {
         }
 
         ch_svs_to_rank = buildRankVariantsInputChannel(
-            ANN_CSQ_PLI_SVS.out.vcf.map { meta, vcf -> [meta + [family_id: meta.id], vcf] },
+            ch_svs_per_family_annotated_vcf_tbi.map { meta, vcf, _tbi -> [meta, vcf] },
             SOMALIER_PED_FAMILY.out.ped,
             'sv',
             ch_genmod_score_config_svs,
@@ -1297,13 +1327,13 @@ workflow NALLO {
         ch_collect_svs = val_skip_sv_annotation
             ? ch_sv_vcf_for_annotation
             : val_skip_rank_variants
-                ? ANN_CSQ_PLI_SVS.out.vcf
+                ? ch_svs_per_family_annotated_vcf_tbi.map { meta, vcf, _tbi -> [meta, vcf] }
                 : ch_ranked_variants.sv.map { meta, vcf, _tbi -> [meta, vcf] }
 
         ch_collect_tbi = val_skip_sv_annotation
             ? ch_sv_index_for_annotation
             : val_skip_rank_variants
-                ? ANN_CSQ_PLI_SVS.out.tbi
+                ? ch_svs_per_family_annotated_vcf_tbi.map { meta, _vcf, tbi -> [meta, tbi] }
                 : ch_ranked_variants.sv.map { meta, _vcf, tbi -> [meta, tbi] }
     }
 

@@ -369,6 +369,8 @@ Methylation annotation also reports allele-specific methylation (ASM), the diffe
 | `methbat_background_min_delta`   | Minimum absolute difference from the background cohort mean to flag a region (default 0.2, methbat only)                                                                                                    |
 | `methbat_background_min_samples` | Minimum number of background cohort samples to flag a region (default 10, methbat only)                                                                                                                     |
 
+The annotated SNV and SV VCFs of each family get these results as `METHYL_*` fields, before ranking. With `--skip_snv_annotation` or `--skip_sv_annotation`, the VCF of that type does not get them.
+
 These thresholds are passed to methbat profile, so `--min-asm-abs-delta-mean`, `--min-abs-zscore`, `--min-abs-delta` and `--min-datasets` should not be repeated in `--extra_methbat_profile_options`.
 
 If modkit is used, the following optional parameter can be provided:

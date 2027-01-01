@@ -37,6 +37,8 @@ nextflow_pipeline {
             def all_vcf_files    = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore_incompatible_variants', include: ['**/*.vcf.gz'])
             // stable_vcf_files: Vcf files with stable variants - can be snapshot using variantsMD5
             def stable_vcf_files = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore_unstable_variants', include: ['**/*.vcf.gz'])
+            // ranked_vcfs: Annotated and ranked family SNV and SV VCFs
+            def ranked_vcfs      = getAllFilesFromDir(params.outdir, include: ['{snvs,svs}/family/**/*_annotated_ranked_*.vcf.gz'])
             // software versions
             def versions = removeNextflowVersion("$outputDir/pipeline_info/nallo_software_mqc_versions.yml")
             assertAll(
@@ -53,6 +55,9 @@ nextflow_pipeline {
                 { assert versions.containsKey('WHATSHAP_PHASE') },
                 // Methylation annotation runs modkit dmr over methylation_regions
                 { assert versions.containsKey('MODKIT_DMR') },
+                // The ranked family SNVs and SVs have the methylation fields
+                { assert ranked_vcfs.any { vcf -> vcf.name.contains('_snvs_') } && ranked_vcfs.any { vcf -> vcf.name.contains('_svs_') } },
+                { assert ranked_vcfs.every { vcf -> path(vcf.toString()).linesGzip.any { line -> line.startsWith('##INFO=<ID=METHYL_REGION,') } } },
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),
