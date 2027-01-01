@@ -264,6 +264,11 @@
                         "git_sha": "f12e8ef55d65091c0ab4dc201ba746a2f171bb07",
                         "installed_by": ["modules"]
                     },
+                    "methall/annotatevcf": {
+                        "branch": "master",
+                        "git_sha": "e094a22c0c110ed1335b393cff76255fefa64224",
+                        "installed_by": ["modules"]
+                    },
                     "methall/asm": {
                         "branch": "master",
                         "git_sha": "1a1bbacd1cbd676a6bc7befd7f829b7f74fe1cfc",
